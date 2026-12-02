@@ -18,6 +18,7 @@
 | [docs/verification-hook-review.md](docs/verification-hook-review.md) | Verification을 hook으로 합칠지 검토(2026-11-24), 판정 모델을 붙이는 방법(ai-wiki 요청 13). presentation-slides.md에서 옮김 |
 | [docs/concept-function-component-research.md](docs/concept-function-component-research.md) | 새 발표(개념 · 기능 · 구성요소) 조사 |
 | [docs/sources/agent-modules-mapping.md](docs/sources/agent-modules-mapping.md) | analysis-docs의 에이전트 구현 모듈 대응표 사본 |
+| [docs/llm-to-ai-agent-deck.md](docs/llm-to-ai-agent-deck.md) | 발표 "LLM에서 AI Agent로"(구조로 뜯어보는 AI Agent) 덱 26쪽: 구성, 디자인, 주요 결정, HTML · PDF 내보내기 |
 | [docs/hosting.md](docs/hosting.md) | 정적 페이지를 주소로 공개하는 방법과 대안 |
 
 작업 기록은 [logs.md](logs.md)에 있습니다.

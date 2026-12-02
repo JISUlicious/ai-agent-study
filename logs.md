@@ -1,5 +1,6 @@
 # 작업 기록
 
+- 2026-12-02: 사용자 요청으로 "LLM에서 AI Agent로" 덱 표지에 발표자 · 날짜를 넣고 HTML과 PDF로 내보냄(llm-to-ai-agent-slides.html/.pdf) (→ docs/llm-to-ai-agent-deck.md)
 - 2026-11-27: 사용자 요청으로 발표 슬라이드 펜 옆에 지우기 버튼을 더함 (→ docs/presentation-slides.md)
 - 2026-11-27: 사용자 요청으로 발표 슬라이드에 펜 도구를 더함(P로 켜고 끔, C로 지금 장 지우기) (→ docs/presentation-slides.md)
 - 2026-11-26: ai-wiki 요청 31 답을 발표 슬라이드 7쪽 Instruction tuning에 반영하고 '확인 중'을 지움 (→ docs/presentation-fact-checks.md)
