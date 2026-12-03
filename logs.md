@@ -1,5 +1,6 @@
 # 작업 기록
 
+- 2026-12-03: 사용자 지적으로 "LLM에서 AI Agent로" 13쪽 CoT 메모의 few-shot을 few-shot CoT · zero-shot CoT로 나눠 고치고 HTML · PDF를 다시 만듦 (→ docs/llm-to-ai-agent-deck.md)
 - 2026-12-03: 사용자 지적으로 "LLM에서 AI Agent로" HTML에서 화살촉이 안 보이던 문제(장마다 같은 marker id)를 고침 (→ docs/llm-to-ai-agent-deck.md)
 - 2026-12-02: 사용자 요청으로 "LLM에서 AI Agent로" HTML에 agent-evo-graph 덱의 편의 기능(버튼 줄, 목록, 펜 · 지우기, 리허설)을 옮김 (→ docs/llm-to-ai-agent-deck.md)
 - 2026-12-02: 아키텍처 보드의 plugin 테두리 · 범례 색을 보라로 바꿔 hook 띠와 구분함 (→ docs/harness-architecture.md)
