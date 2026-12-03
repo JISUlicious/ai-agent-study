@@ -18,6 +18,16 @@
 | [docs/verification-hook-review.md](docs/verification-hook-review.md) | Verification을 hook으로 합칠지 검토(2026-11-24), 판정 모델을 붙이는 방법(ai-wiki 요청 13). presentation-slides.md에서 옮김 |
 | [docs/concept-function-component-research.md](docs/concept-function-component-research.md) | 새 발표(개념 · 기능 · 구성요소) 조사 |
 | [docs/sources/agent-modules-mapping.md](docs/sources/agent-modules-mapping.md) | analysis-docs의 에이전트 구현 모듈 대응표 사본 |
+| [docs/harness-user-features.md](docs/harness-user-features.md) | 다음 발표용 조사: 에이전트 하니스의 사용자 기능(UI 항목 · slash command) 하니스 × 범주 표, 공통 구조, 특화 기능, 관찰(ai-wiki 요청 32, Grok Build는 33). 화이트보드 링크 |
+| [docs/harness-implementation-evidence.md](docs/harness-implementation-evidence.md) | 하니스 8곳 × 기능 범주 15개를 소스 코드로 확인할 수 있는지: 소스 공개 여부, 판정표, 구현 위치, 구현 방식이 갈리는 지점(ai-wiki 요청 34). 화이트보드 링크 |
+| [docs/harness-extension-points.md](docs/harness-extension-points.md) | 하니스 8곳의 사용자 확장 지점 7개 항목(지시 파일, 서브에이전트 정의, 권한 규칙, 스케줄 정의, UI, 코드 확장 API, 기타)의 판정 · 근거 · 확신도, 위키와 현재 코드의 차이(ai-wiki 요청 36 원문) |
+| [docs/harness-extension-cases.md](docs/harness-extension-cases.md) | 하니스 확장 지점을 써서 사용자가 실제로 만든 사례: 확장 지점별 선별 표, 복합 사례, 패턴 · 주의, ai-wiki 요청 37 원문(46건 + 복합 14건) |
+| [docs/harness-extension-cases-mcp-skills.md](docs/harness-extension-cases-mcp-skills.md) | MCP · Skills · 커스텀 명령 · plugin 활용 사례(analysis-docs 조사에서 16건 선별), 전제 변경 4건(Codex plugin, Claude Code mod, Antigravity plugin 5요소, Grok Build .claude-plugin), 해석 · 공백 |
+| [docs/harness-extension-popular.md](docs/harness-extension-popular.md) | 확장 지점별 인기 · SNS 화제 사례(GitHub 스타 · HN 점수)와 화제가 된 사고 · 보안 · 약관 사건, 인기에서 보이는 것(ai-wiki 요청 38 원문) |
+| [docs/harness-skill-scripts-mcp.md](docs/harness-skill-scripts-mcp.md) | skill에 로컬 스크립트를 넣어 쓰는 사례(용도별)와 skill + MCP 세트 배포 사례, 하니스별 실행 · 의존 선언 방식, MCP 대신 스크립트 찬반, ClawHub 악성 skill 방식 |
+| [docs/harness-builtin-integration.md](docs/harness-builtin-integration.md) | skill · MCP가 하니스 내장 기능(훅 · 승인 · 태스크 · 압축 · 상태줄 · 패널 · 파일 뷰어 · MCP Apps)과 맞물리는 사례, 연동 패턴 5종(호출 · 트리거 · UI 차용 · 대체 · 기록 읽기), 하니스별 개방도 |
+| [docs/harness-architecture.md](docs/harness-architecture.md) | 하니스의 추상 구조: 시스템 지도(세션 · 루프 단계 사이 hook 지점 · 백그라운드 실행기 · 미리보기 · 도구 레지스트리 · plugin)와 턴 흐름별 hook 시점(별도 화이트보드) |
+| [docs/harness-vs-lecture-structure.md](docs/harness-vs-lecture-structure.md) | 에이전트 구성요소 슬라이드 · "LLM에서 AI Agent로" 덱의 최종 구조에 없는 하니스 사용자 기능(사람 쪽 접점 · 세션 바깥 실행 · 확장 포장)과 단위가 다른 것 |
 | [docs/llm-to-ai-agent-deck.md](docs/llm-to-ai-agent-deck.md) | 발표 "LLM에서 AI Agent로"(구조로 뜯어보는 AI Agent) 덱 26쪽: 구성, 디자인, 주요 결정, HTML · PDF 내보내기 |
 | [docs/hosting.md](docs/hosting.md) | 정적 페이지를 주소로 공개하는 방법과 대안 |
 
