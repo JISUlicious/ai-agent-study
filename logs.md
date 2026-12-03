@@ -1,5 +1,6 @@
 # 작업 기록
 
+- 2026-12-03: 사용자 지적으로 "LLM에서 AI Agent로" HTML에서 화살촉이 안 보이던 문제(장마다 같은 marker id)를 고침 (→ docs/llm-to-ai-agent-deck.md)
 - 2026-12-02: 사용자 요청으로 "LLM에서 AI Agent로" HTML에 agent-evo-graph 덱의 편의 기능(버튼 줄, 목록, 펜 · 지우기, 리허설)을 옮김 (→ docs/llm-to-ai-agent-deck.md)
 - 2026-12-02: 사용자 요청으로 "LLM에서 AI Agent로" 덱 표지에 발표자 · 날짜를 넣고 HTML과 PDF로 내보냄(llm-to-ai-agent-slides.html/.pdf) (→ docs/llm-to-ai-agent-deck.md)
 - 2026-11-27: 사용자 요청으로 발표 슬라이드 펜 옆에 지우기 버튼을 더함 (→ docs/presentation-slides.md)
