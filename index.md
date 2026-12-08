@@ -31,6 +31,7 @@
 | [docs/llm-to-ai-agent-deck.md](docs/llm-to-ai-agent-deck.md) | 발표 "LLM에서 AI Agent로"(구조로 뜯어보는 AI Agent) 덱 26쪽: 구성, 디자인, 주요 결정, HTML · PDF 내보내기 |
 | [docs/agent-eval-observability.md](docs/agent-eval-observability.md) | 구현 바깥에서 다룰 평가 · 관측성: 채점 계층과 상태 변화, 궤적 평가 논쟁, 벤치마크 함정, LLM 판정 한계, 비결정성, 효율, 안전, trace 구조 · 도구 · 운영 실패 → 평가셋 루프, 위키 공백, 덱 확장 후보, 세 갈래 별도 발표 구성안(ai-wiki 요청 39), 웹 보완(OTel GenAI 규약 · 관측 도구 · Claude Code 관측 기능 · 마스킹 · 프롬프트 레지스트리) |
 | [docs/agent-in-use-observation.md](docs/agent-in-use-observation.md) | 사람이 에이전트를 쓰면서 보는 것: "직접 읽어라"는 주장(Anthropic, Böckeler, Hashimoto 등), 관행(diff · 승인 · steer · 되감기 · plan · 비용), 읽기의 한계, 자율성 쪽 주장과 위험 사례(ai-wiki 요청 40), 웹 보완(인물 원문 · 실제 사고 · 사람을 잰 연구) |
+| [docs/eval-observation-lecture-plan.md](docs/eval-observation-lecture-plan.md) | 강의 "만든 다음: AI Agent 평가와 관찰" 기획안: 개요, 인터뷰 결정, 핵심 메시지, 수치 원칙, 30쪽 구성(장별 예시 · 근거), 대안, 남은 결정 |
 | [docs/hosting.md](docs/hosting.md) | 정적 페이지를 주소로 공개하는 방법과 대안 |
 
 작업 기록은 [logs.md](logs.md)에 있습니다.

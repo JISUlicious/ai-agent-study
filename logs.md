@@ -1,5 +1,6 @@
 # 작업 기록
 
+- 2026-12-08: 사용자 인터뷰 두 차례로 평가 · 관찰 강의 기획안(청중 FDE, 60분 30쪽, 세 갈래, skill · MCP 평가 포함)을 작성함 (→ docs/eval-observation-lecture-plan.md)
 - 2026-12-08: 사용자 승인으로 위키 공백을 웹에서 보완함(인물 원문, 실제 사고, 사람을 잰 연구, OTel GenAI 규약, 관측 도구, Claude Code 관측 기능, 로그 마스킹, 프롬프트 레지스트리) (→ docs/agent-in-use-observation.md, docs/agent-eval-observability.md)
 - 2026-12-08: 사용자 제안으로 평가 · 관찰 발표를 세 갈래(평가, 관찰(운영), 관찰(실제 사용))로 나누고, 사용 중 관찰 근거를 ai-wiki 요청 40으로 조사해 정리함 (→ docs/agent-in-use-observation.md, docs/agent-eval-observability.md)
 - 2026-12-08: 사용자 요청으로 구현 바깥의 평가 · 관측성 주제를 ai-wiki 요청 39로 조사해 정리하고 덱 확장 후보와 위키 공백을 적음 (→ docs/agent-eval-observability.md)
