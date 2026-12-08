@@ -29,6 +29,7 @@
 | [docs/harness-architecture.md](docs/harness-architecture.md) | 하니스의 추상 구조: 시스템 지도(세션 · 루프 단계 사이 hook 지점 · 백그라운드 실행기 · 미리보기 · 도구 레지스트리 · plugin)와 턴 흐름별 hook 시점(별도 화이트보드) |
 | [docs/harness-vs-lecture-structure.md](docs/harness-vs-lecture-structure.md) | 에이전트 구성요소 슬라이드 · "LLM에서 AI Agent로" 덱의 최종 구조에 없는 하니스 사용자 기능(사람 쪽 접점 · 세션 바깥 실행 · 확장 포장)과 단위가 다른 것 |
 | [docs/llm-to-ai-agent-deck.md](docs/llm-to-ai-agent-deck.md) | 발표 "LLM에서 AI Agent로"(구조로 뜯어보는 AI Agent) 덱 26쪽: 구성, 디자인, 주요 결정, HTML · PDF 내보내기 |
+| [docs/agent-eval-observability.md](docs/agent-eval-observability.md) | 구현 바깥에서 다룰 평가 · 관측성: 채점 계층과 상태 변화, 궤적 평가 논쟁, 벤치마크 함정, LLM 판정 한계, 비결정성, 효율, 안전, trace 구조 · 도구 · 운영 실패 → 평가셋 루프, 위키 공백, 덱 확장 후보(ai-wiki 요청 39) |
 | [docs/hosting.md](docs/hosting.md) | 정적 페이지를 주소로 공개하는 방법과 대안 |
 
 작업 기록은 [logs.md](logs.md)에 있습니다.
