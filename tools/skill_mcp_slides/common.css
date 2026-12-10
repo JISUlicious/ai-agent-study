@@ -1,0 +1,49 @@
+<style>
+:root { --s: 1; --accent: #F0591E; }
+* { margin: 0 }
+html, body { height: 100%; }
+body { background: #2B2B28; overflow: hidden; font: 32px/1.2 sans-serif; }
+/* 슬라이드, 펜 층, 리허설 선은 같은 1920×1080 자리에 같은 배율로 겹친다 */
+#stage, #ink, #rh { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform: scale(var(--s)); }
+#stage > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; box-sizing: border-box; isolation: isolate; display: none; }
+#stage > section.on { display: flex; }
+#stage > section.step.on { display: block; }
+p, h1, h2, h3 { overflow-wrap: break-word; word-break: keep-all; }
+
+/* 조작: 오른쪽 아래 버튼 줄 */
+#hud { position: fixed; right: 14px; bottom: 12px; display: flex; align-items: center; gap: 6px; font: 500 13px/1 'Space Grotesk', 'Noto Sans KR', sans-serif; color: #C9CACC; z-index: 5; }
+#hud button { font: inherit; border: 1px solid #8E8F92; background: #E4E4E1; border-radius: 8px; padding: 4px 10px; cursor: pointer; color: #1A1A18; min-width: 34px; min-height: 30px; }
+#hud button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#hud button[aria-pressed="true"] { background: #F6CDB9; border-color: var(--accent); }
+#cnt { min-width: 58px; text-align: center; }
+/* 목록 */
+#list { position: fixed; inset: 0; background: rgba(26,26,24,.55); display: none; align-items: center; justify-content: center; z-index: 10; }
+#list.open { display: flex; }
+#list .box { background: #EDEDEA; border-radius: 16px; padding: 20px 24px; width: min(860px, 94vw); max-height: 86vh; overflow: auto; columns: 2; column-gap: 28px; }
+#list button { display: flex; gap: 10px; width: 100%; text-align: left; font: 15px/1.3 'Space Grotesk', 'Noto Sans KR', sans-serif; background: none; border: none; padding: 5px 4px; cursor: pointer; color: #1A1A18; break-inside: avoid; }
+#list button span { color: #55554F; min-width: 24px; }
+#list button:hover { background: #E0E0DB; }
+/* 리허설 모드: 장마다 정한 시간만큼 줄어드는 아래 선, 화면 오른쪽 가장자리에 남긴 · 넘긴 시간 게이지 */
+#rh { pointer-events: none; z-index: 4; display: none; }
+#rh.on { display: block; }
+#rh .line { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--accent); opacity: .55; transform-origin: left center; }
+#rhb { position: fixed; right: 0; top: 0; bottom: 0; width: 3px; pointer-events: none; z-index: 4; display: none; }
+#rhb i { position: absolute; left: 0; right: 0; }
+#rhb .pos { bottom: 50%; background: var(--accent); opacity: .45; }
+#rhb .neg { top: 50%; background: var(--accent); opacity: .45; }
+#rhv { position: fixed; right: 8px; bottom: 48px; font: 500 11px 'Space Grotesk', monospace; color: #8E8F92; pointer-events: none; z-index: 4; display: none; }
+body.rh #rhb, body.rh #rhv { display: block; }
+/* 펜: 슬라이드와 같은 자리에 얹는 그리기 층. 장마다 따로 남음 */
+#ink { z-index: 3; pointer-events: none; }
+body.pen #ink { pointer-events: auto; cursor: crosshair; touch-action: none; }
+
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: none; overflow: visible; }
+  #stage { position: static; transform: none !important; margin: 0; width: auto; height: auto; }
+  #stage > section { position: relative; display: block; break-after: page; }
+  #stage > section.cover { display: flex; }
+  #hud, #list, #rh, #rhb, #rhv, #ink { display: none !important; }
+}
+</style>

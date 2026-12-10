@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>엑셀부터 Blender까지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --s: 1; --accent: #F0591E; }
+* { margin: 0 }
+html, body { height: 100%; }
+body { background: #2B2B28; overflow: hidden; font: 32px/1.2 sans-serif; }
+/* 슬라이드, 펜 층, 리허설 선은 같은 1920×1080 자리에 같은 배율로 겹친다 */
+#stage, #ink, #rh { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform: scale(var(--s)); }
+#stage > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; box-sizing: border-box; isolation: isolate; display: none; }
+#stage > section.on { display: flex; }
+#stage > section.step.on { display: block; }
+p, h1, h2, h3 { overflow-wrap: break-word; word-break: keep-all; }
+
+/* 조작: 오른쪽 아래 버튼 줄 */
+#hud { position: fixed; right: 14px; bottom: 12px; display: flex; align-items: center; gap: 6px; font: 500 13px/1 'Space Grotesk', 'Noto Sans KR', sans-serif; color: #C9CACC; z-index: 5; }
+#hud button { font: inherit; border: 1px solid #8E8F92; background: #E4E4E1; border-radius: 8px; padding: 4px 10px; cursor: pointer; color: #1A1A18; min-width: 34px; min-height: 30px; }
+#hud button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#hud button[aria-pressed="true"] { background: #F6CDB9; border-color: var(--accent); }
+#cnt { min-width: 58px; text-align: center; }
+/* 목록 */
+#list { position: fixed; inset: 0; background: rgba(26,26,24,.55); display: none; align-items: center; justify-content: center; z-index: 10; }
+#list.open { display: flex; }
+#list .box { background: #EDEDEA; border-radius: 16px; padding: 20px 24px; width: min(860px, 94vw); max-height: 86vh; overflow: auto; columns: 2; column-gap: 28px; }
+#list button { display: flex; gap: 10px; width: 100%; text-align: left; font: 15px/1.3 'Space Grotesk', 'Noto Sans KR', sans-serif; background: none; border: none; padding: 5px 4px; cursor: pointer; color: #1A1A18; break-inside: avoid; }
+#list button span { color: #55554F; min-width: 24px; }
+#list button:hover { background: #E0E0DB; }
+/* 리허설 모드: 장마다 정한 시간만큼 줄어드는 아래 선, 화면 오른쪽 가장자리에 남긴 · 넘긴 시간 게이지 */
+#rh { pointer-events: none; z-index: 4; display: none; }
+#rh.on { display: block; }
+#rh .line { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--accent); opacity: .55; transform-origin: left center; }
+#rhb { position: fixed; right: 0; top: 0; bottom: 0; width: 3px; pointer-events: none; z-index: 4; display: none; }
+#rhb i { position: absolute; left: 0; right: 0; }
+#rhb .pos { bottom: 50%; background: var(--accent); opacity: .45; }
+#rhb .neg { top: 50%; background: var(--accent); opacity: .45; }
+#rhv { position: fixed; right: 8px; bottom: 48px; font: 500 11px 'Space Grotesk', monospace; color: #8E8F92; pointer-events: none; z-index: 4; display: none; }
+body.rh #rhb, body.rh #rhv { display: block; }
+/* 펜: 슬라이드와 같은 자리에 얹는 그리기 층. 장마다 따로 남음 */
+#ink { z-index: 3; pointer-events: none; }
+body.pen #ink { pointer-events: auto; cursor: crosshair; touch-action: none; }
+
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: none; overflow: visible; }
+  #stage { position: static; transform: none !important; margin: 0; width: auto; height: auto; }
+  #stage > section { position: relative; display: block; break-after: page; }
+  #stage > section.cover { display: flex; }
+  #hud, #list, #rh, #rhb, #rhv, #ink { display: none !important; }
+}
+</style>
+
+<style>
+/* 시안 D("LLM에서 AI Agent로"와 같은 디자인): 밝은 회색 바탕, 포인트 컬러 하나, 알약 노드 */
+body { font-family: 'Space Grotesk', 'Noto Sans KR', Arial, sans-serif; color: #1A1A18; }
+section { background: #EDEDEA; padding: 64px 120px 90px; }
+code, .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .88em; }
+
+/* 머리: 제목 왼쪽, 장 이름과 쪽 번호 오른쪽 */
+.sh { display: flex; justify-content: space-between; align-items: flex-end; gap: 36px; }
+.sh h2 { font-size: 58px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: #1A1A18; }
+.sh .meta { font-size: 24px; font-weight: 500; line-height: 1.3; color: #55554F; margin-bottom: 10px; white-space: nowrap; }
+
+/* 본문 자리: 머리와 꼬리 사이 */
+.bd { position: absolute; left: 120px; top: 196px; width: 1680px; height: 622px; display: flex; flex-direction: column; gap: 26px; }
+.bd.c { justify-content: center; }
+
+/* 꼬리: 짧은 포인트 컬러 선과 설명 문장 */
+.nl { position: absolute; left: 120px; top: 850px; width: 72px; height: 4px; background: #F0591E; }
+.cap { position: absolute; left: 120px; top: 874px; width: 1500px; font-size: 30px; line-height: 1.5; color: #3A3A36; }
+.src { position: absolute; right: 120px; bottom: 34px; font-size: 17px; line-height: 1.3; color: #8A8A84; text-align: right; }
+
+/* 알약 노드: 모델 · 에이전트(주황), 하니스 장치(회색), 외부 자원(검은 테두리), 입출력(회색 테두리), 나중에 붙는 것(점선) */
+.n { box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 256px; padding: 14px 30px; min-height: 72px; text-align: center; }
+.n p { font-size: 24px; font-weight: 500; line-height: 1.25; color: #1A1A18; }
+.n p small { display: block; font-size: 19px; font-weight: 400; color: #55554F; margin-top: 2px; }
+.n.b { background: #F0591E; }
+.n.b p { font-weight: 700; }
+.n.b p small { color: #3A1A0A; }
+.n.w { background: #EDEDEA; border: 2px solid #8A8A84; }
+.n.pe { background: #EDEDEA; border: 2px solid #1A1A18; }
+.n.pu { background: #D9D9D3; }
+.n.lt { background: #DCDCD6; border: 2px dashed #8A8A84; }
+.n.lt p { color: #55554F; }
+.n.sm { min-height: 52px; padding: 8px 22px; }
+.n.sm p { font-size: 21px; }
+
+/* 흐름: 노드를 화살표로 잇는 가로줄 */
+.flow { display: flex; align-items: center; gap: 0; }
+.flow > .n { flex: 0 1 auto; }
+.ar { flex: 0 0 auto; width: 64px; height: 2px; background: #1A1A18; position: relative; margin: 0 10px; }
+.ar::after { content: ''; position: absolute; right: -2px; top: -7px; border: 8px solid transparent; border-left: 13px solid #1A1A18; border-right: 0; }
+.ar.lg { width: 110px; }
+.ar.both::before { content: ''; position: absolute; left: -2px; top: -7px; border: 8px solid transparent; border-right: 13px solid #1A1A18; border-left: 0; }
+.ar.dash { background: none; border-top: 2px dashed #8A8A84; height: 0; }
+.ar.dash::after { border-left-color: #8A8A84; top: -9px; }
+.al { font-size: 19px; line-height: 1.3; color: #55554F; text-align: center; }
+
+/* 세로 흐름 */
+.vflow { display: flex; flex-direction: column; align-items: flex-start; }
+.ard { width: 2px; height: 30px; background: #1A1A18; position: relative; margin: 6px 0 14px 80px; }
+.ard::after { content: ''; position: absolute; left: -7px; bottom: -2px; border: 8px solid transparent; border-top: 13px solid #1A1A18; border-bottom: 0; }
+
+/* 칸 */
+.row { display: flex; gap: 28px; }
+.row > * { flex: 1 1 0; min-width: 0; }
+.col { display: flex; flex-direction: column; gap: 18px; }
+.card { box-sizing: border-box; border: 2px solid #8A8A84; border-radius: 28px; padding: 26px 30px; background: #EDEDEA; }
+.card.k { border-color: #1A1A18; }
+.card.o { border: 3px solid #F0591E; }
+.card.f { background: #E2E2DD; border-color: transparent; }
+.card h3 { font-size: 28px; font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
+.card h3 .tag { font-size: 19px; font-weight: 500; color: #B8380A; margin-left: 10px; }
+.card .lab { font-size: 19px; font-weight: 500; color: #B8380A; letter-spacing: .02em; margin-bottom: 6px; }
+.card p, .card li { font-size: 23px; line-height: 1.45; color: #2A2A27; }
+.card ul { padding-left: 1.1em; }
+.card li + li { margin-top: 4px; }
+.card .num { font-size: 64px; font-weight: 700; line-height: 1; color: #F0591E; letter-spacing: -0.02em; margin: 4px 0 10px; }
+
+/* 곁들임: 점선 상자 */
+.aside { box-sizing: border-box; border: 2px dashed #8A8A84; background: #E4E4DF; border-radius: 22px; padding: 16px 26px; display: flex; gap: 18px; align-items: baseline; }
+.aside .lab { font-size: 19px; font-weight: 700; color: #55554F; white-space: nowrap; }
+.aside p { font-size: 22px; line-height: 1.45; color: #3A3A36; }
+.warn { border-color: #F0591E; background: #F3E2D8; }
+.warn .lab { color: #B8380A; }
+
+/* 표 */
+.tbl { width: 100%; border-collapse: collapse; font-size: 23px; line-height: 1.35; }
+.tbl th { text-align: left; font-weight: 700; font-size: 20px; color: #55554F; padding: 10px 16px; border-bottom: 2px solid #1A1A18; }
+.tbl td { padding: 14px 16px; border-bottom: 1px solid #C4C4BE; vertical-align: top; color: #2A2A27; }
+.tbl td:first-child { font-weight: 700; color: #1A1A18; white-space: nowrap; }
+.tbl tr.hi td { background: #F3E2D8; }
+/* 열이 많은 표(일곱 갈래 지도) */
+.tbl.sm { font-size: 21px; }
+.tbl.sm td:nth-child(2), .tbl.sm td:nth-child(5), .tbl.sm td:nth-child(6) { white-space: nowrap; }
+.tbl.sm td:nth-child(4) { color: #55554F; }
+.tbl .r { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* 큰 수치 */
+.stat .v { font-size: 92px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: #1A1A18; }
+.stat .v.o { color: #F0591E; }
+.stat .k { font-size: 22px; line-height: 1.35; color: #55554F; margin-top: 10px; }
+
+/* 파일 트리 */
+.tree { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 22px; line-height: 1.6; color: #1A1A18; white-space: pre; }
+.tree i { font-style: normal; color: #8A8A84; }
+.tree b { color: #B8380A; font-weight: 600; }
+
+/* 칩 */
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip { font-size: 21px; line-height: 1; padding: 12px 20px; border-radius: 99px; border: 2px solid #8A8A84; color: #2A2A27; }
+.chip.b { background: #F0591E; border-color: #F0591E; font-weight: 700; color: #1A1A18; }
+.chip.pu { background: #D9D9D3; border-color: #D9D9D3; }
+
+/* 표지 */
+section.cover { padding: 108px 120px; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .kicker, .cover .by { font-size: 26px; font-weight: 500; line-height: 1.3; color: #55554F; }
+.cover .tl { display: flex; flex-direction: column; gap: 32px; }
+.cover .bar { width: 180px; height: 6px; background: #F0591E; }
+.cover h1 { font-size: 126px; font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; color: #1A1A18; }
+.cover .sub { font-size: 36px; line-height: 1.4; color: #55554F; }
+.keys { display: flex; gap: 40px; margin-top: 16px; }
+.key { display: flex; align-items: center; gap: 14px; }
+.sw { width: 56px; height: 30px; border-radius: 15px; box-sizing: border-box; }
+.sw.b { background: #F0591E; } .sw.pu { background: #D9D9D3; } .sw.pe { border: 2px solid #1A1A18; } .sw.w { border: 2px solid #8A8A84; } .sw.lt { background: #DCDCD6; border: 2px dashed #8A8A84; }
+.key p { font-size: 24px; line-height: 1.3; color: #3A3A36; }
+
+/* 장 표지: 큰 장 번호, 분야, 사례 이름, 수치 */
+section.div { padding: 108px 120px; display: flex; flex-direction: column; justify-content: space-between; }
+.div .no { font-size: 30px; font-weight: 700; color: #F0591E; letter-spacing: .04em; }
+.div .tl { display: flex; flex-direction: column; gap: 26px; }
+.div .bar { width: 120px; height: 6px; background: #F0591E; }
+.div .field { font-size: 34px; font-weight: 500; color: #55554F; }
+.div h1 { font-size: 104px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+.div .sub { font-size: 34px; line-height: 1.4; color: #3A3A36; max-width: 1500px; }
+.div .facts { display: flex; gap: 64px; }
+.div .facts .v { font-size: 56px; font-weight: 700; line-height: 1; }
+.div .facts .k { font-size: 21px; color: #55554F; margin-top: 8px; }
+.div .repo { font-size: 22px; color: #55554F; }
+
+/* 맺음 */
+.big { font-size: 84px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.big em { font-style: normal; color: #F0591E; }
+
+/* 점 격자(도구 263개) */
+.dots { display: grid; grid-template-columns: repeat(21, 22px); gap: 9px; }
+.dots i { width: 22px; height: 22px; border-radius: 50%; background: #C9C9C3; }
+.dots i.on { background: #F0591E; }
+/* 인쇄: 장 표지도 표지처럼 flex로 */
+@media print { #stage > section.div { display: flex; } }
+</style>
+
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="cover">
+<p class="kicker">발표 보조 자료</p>
+<div class="tl">
+<div class="bar"></div>
+<h1>엑셀부터 Blender까지</h1>
+<p class="sub">구현 방식별 Agent Skills · MCP 활용</p>
+<div class="keys">
+<div class="key"><div class="sw b"></div><p>모델 · 에이전트</p></div>
+<div class="key"><div class="sw pu"></div><p>Skill · 하네스 장치</p></div>
+<div class="key"><div class="sw pe"></div><p>바깥 시스템 · 앱</p></div>
+<div class="key"><div class="sw w"></div><p>입출력 · 파일</p></div>
+</div>
+</div>
+<p class="by">Jisu Hong · Dec. 2026</p>
+</section>
+<section id="s02" class="step">
+<div class="sh"><h2>같은 모델로 무엇까지 할 수 있을까?</h2><p class="meta">도입 · 02</p></div>
+<div class="bd c">
+<div class="row"><div class="card k"><p class="lab">연구 · 학습</p><h3>지식 위키</h3><p>자료를 넣으면 서로 연결된 위키 페이지를 쓰고 고친다</p></div><div class="card k"><p class="lab">개발 · 문서화</p><h3>아키텍처 다이어그램</h3><p>아이디어나 코드베이스를 검사까지 마친 HTML 도식으로</p></div><div class="card k"><p class="lab">영상</p><h3>HTML로 쓰는 영상</h3><p>장면을 HTML로 쓰고 사람이 검토한 뒤 MP4로</p></div><div class="card k"><p class="lab">회사 공통 업무</p><h3>메일 · 문서 · 일정</h3><p>Gmail, Drive, Calendar 등 Workspace 전체를 명령으로</p></div></div><div class="row" style="margin-top:24px"><div class="card k"><p class="lab">인프라</p><h3>클라우드 계정 관리</h3><p>API 2,594개를 코드로 찾아 부른다</p></div><div class="card k"><p class="lab">공학 · 창작</p><h3>PCB 설계 · 3D 장면</h3><p>KiCad와 Blender를 채팅에서 직접 조작</p></div><div class="card k"><p class="lab">마케팅</p><h3>사이트 SEO 감사</h3><p>관점별 에이전트와 데이터 연동으로 점검</p></div></div>
+</div>
+<div class="nl"></div><p class="cap">모두 같은 범용 에이전트가 한다. 달라진 것은 붙인 Skill과 MCP다.</p>
+</section>
+<section id="s03" class="step">
+<div class="sh"><h2>모델과 확장</h2><p class="meta">도입 · 03</p></div>
+<div class="bd c">
+<div class="flow" style="justify-content:center;gap:0;margin-top:40px"><div class="col" style="flex:0 0 430px"><div class="n pu"><p>Skill<small>언제 · 어떻게를 적은 폴더</small></p></div><div class="n pe"><p>MCP<small>바깥 시스템과의 연결</small></p></div><div class="n pu"><p>CLI · 스크립트<small>Skill이 부르는 실행 도구</small></p></div></div><div class="ar lg"></div><div class="n b"><p>같은 모델 · 에이전트</p></div><div class="ar lg"></div><div class="col" style="flex:0 0 430px"><div class="n w"><p>위키 · 다이어그램 · 영상</p></div><div class="n w"><p>Workspace · 클라우드 업무</p></div><div class="n w"><p>PCB · 3D</p></div><div class="n w"><p>SEO 감사</p></div></div></div>
+</div>
+<div class="nl"></div><p class="cap">바뀐 건 모델이 아니라 붙인 확장이다. 오늘은 확장을 붙이는 방식 일곱 가지를 본다.</p>
+</section>
+<section id="s04" class="step">
+<div class="sh"><h2>Agent Skills</h2><p class="meta">Skill · MCP · 04</p></div>
+<div class="bd">
+<div class="row" style="align-items:stretch"><div class="card k" style="flex:0 0 700px"><p class="lab">폴더 구성</p><div class="tree">my-skill/
+  <b>SKILL.md</b>     <i>이름 · 설명 + 본문</i>
+  scripts/     <i>실행할 코드</i>
+  references/  <i>필요할 때 읽는 문서</i>
+  assets/      <i>템플릿 · 데이터</i></div></div><div class="col"><div class="card "><p class="lab">항상</p><h3>1. 설명</h3><p>이름과 description만 컨텍스트에 있다. 이걸 보고 부를지 정한다.</p></div><div class="card "><p class="lab">부를 때</p><h3>2. 본문</h3><p>SKILL.md 본문(절차 · 판단 기준)을 읽는다.</p></div><div class="card "><p class="lab">필요할 때만</p><h3>3. 자원</h3><p>scripts를 실행하고 references를 골라 읽는다.</p></div></div></div>
+</div>
+<div class="nl"></div><p class="cap">Skill은 언제 · 어떻게를 적은 폴더다. 설명만 늘 보이고 나머지는 필요할 때 읽는다.</p>
+</section>
+<section id="s05" class="step">
+<div class="sh"><h2>MCP</h2><p class="meta">Skill · MCP · 05</p></div>
+<div class="bd c">
+<div class="flow"><div class="n b"><p>에이전트</p></div><div class="ar both"></div><div class="n pu"><p>MCP 서버<small>도구 목록 · 호출 처리</small></p></div><div class="ar both"></div><div class="n pe"><p>앱 · SaaS · DB<small>Cloudflare, KiCad, Blender, Figma …</small></p></div></div><div class="row" style="margin-top:30px"><div class="card "><h3>도구 목록</h3><p>서버가 쓸 수 있는 도구와 인자를 알려 준다. 이 목록이 컨텍스트에 들어간다.</p></div><div class="card "><h3>호출</h3><p>에이전트가 도구를 고르고 인자를 채워 부르면, 서버가 실제 시스템에서 실행한다.</p></div><div class="card "><h3>상태가 있는 대상</h3><p>실행 중인 앱, 로그인한 계정처럼 살아 있는 대상에 붙을 때 강하다.</p></div></div>
+</div>
+<div class="nl"></div><p class="cap">MCP는 에이전트와 바깥 시스템을 잇는 표준 연결이다.</p>
+</section>
+<section id="s06" class="step">
+<div class="sh"><h2>Skill과 MCP의 역할</h2><p class="meta">Skill · MCP · 06</p></div>
+<div class="bd c">
+<div class="row"><div class="card f"><p class="lab">절차 · 판단 · 지식</p><h3>Skill = 머리</h3><p>무엇을 어떤 순서로, 무엇을 보고 판단할지 적는다. 스크립트를 실어 손을 겸하기도 한다.</p></div><div class="card f"><p class="lab">연결 · 실행</p><h3>MCP = 손</h3><p>바깥 앱과 계정에 실제로 손을 대는 통로. 도구 목록이 컨텍스트를 차지한다.</p></div></div>
+</div>
+<div class="nl"></div><p class="cap">Skill은 머리, MCP는 손. 실제 사례는 둘을 섞는 비율이 다 다르다.</p>
+</section>
+<section id="s07" class="step">
+<div class="sh"><h2>일곱 갈래</h2><p class="meta">Skill · MCP · 07</p></div>
+<div class="bd">
+<table class="tbl sm"><thead><tr><th></th><th>갈래</th><th>대표 사례</th><th>보조 사례</th><th>분야</th><th>일이 일어나는 곳</th></tr></thead><tbody><tr><td>01</td><td>문서 중심 Skill</td><td>LLM Wiki</td><td>humanizer · K-Dense</td><td>연구 · 학습</td><td>글: 절차와 참조 문서</td></tr><tr><td>02</td><td>스크립트 탑재 Skill</td><td>Archify</td><td>UI/UX Pro Max · anthropics xlsx · docx</td><td>개발 · 문서화</td><td>Skill 안 스크립트, 한 번 돌고 끝</td></tr><tr><td>03</td><td>앱 탑재 Skill</td><td>HyperFrames</td><td>skill-creator 평가 뷰어 · MoNooNoM</td><td>영상</td><td>Skill이 띄운 로컬 화면</td></tr><tr><td>04</td><td>CLI 연동 Skill</td><td>Google Workspace CLI</td><td>Playwright CLI · Chrome DevTools · Marketing Skills</td><td>회사 공통 업무</td><td>셸의 CLI → 원격 API</td></tr><tr><td>05</td><td>API 연동 MCP</td><td>Cloudflare MCP</td><td>Docker MCP Gateway · Composio</td><td>인프라</td><td>MCP 서버 → 원격 API</td></tr><tr><td>06</td><td>앱 조종 MCP</td><td>KiCad · Blender · Figma</td><td>Unity · Ableton · Ghidra</td><td>공학 · 창작</td><td>MCP → 실행 중인 앱</td></tr><tr><td>07</td><td>Skill · MCP 결합</td><td>claude-seo</td><td>n8n-mcp + n8n-skills · Knowledge Work Plugins</td><td>마케팅</td><td>Skill이 MCP와 스크립트를 함께 부림</td></tr></tbody></table>
+</div>
+<div class="nl"></div><p class="cap">위로 갈수록 Skill 안에서 끝나고, 아래로 갈수록 바깥 시스템에 손을 댄다.</p>
+</section>
+<section id="s08" class="div">
+<p class="no">01</p>
+<div class="tl">
+<div class="bar"></div>
+<p class="field">문서 중심 Skill</p>
+<h1>LLM Wiki</h1>
+<p class="sub">Skill에는 절차만 적고, 지식은 에이전트가 위키로 쌓는다</p>
+</div>
+<div class="facts"><div><p class="v">5개</p><p class="k">Skill 파일 · 스크립트 0</p></div><div><p class="v">1,590쪽</p><p class="k">발표자 위키 페이지</p></div><div><p class="v">158개</p><p class="k">커밋 · 2026-05 ~ 12</p></div></div>
+<p class="repo">Andrej Karpathy "LLM Wiki" gist(2026-04-04) · 구현: github.com/JISUlicious/wiki-on-ai-and-agents</p>
+</section>
+<section id="s09" class="step">
+<div class="sh"><h2>LLM Wiki 구조</h2><p class="meta">문서 중심 Skill · 09</p></div>
+<div class="bd">
+<div class="flow"><div class="n w"><p><code>sources/</code><small>원본 자료 · 사람이 넣음 · 고치지 않음</small></p></div><div class="ar lg"></div><div class="n b"><p>에이전트<small><code>/wiki ingest</code></small></p></div><div class="ar lg"></div><div class="n pe"><p><code>wiki/</code><small>요약 · 개념 · 인물 페이지 · LLM이 씀</small></p></div></div><div class="row" style="margin-top:30px"><div class="card k"><p class="lab">넣기</p><h3>ingest</h3><p>자료 하나가 여러 페이지를 고친다(원문의 예: 10~15쪽). 색인과 로그도 갱신한다.</p></div><div class="card k"><p class="lab">묻기</p><h3>query</h3><p>색인을 먼저 읽고 페이지를 찾아 답한다. 좋은 답은 다시 위키 페이지가 된다.</p></div><div class="card k"><p class="lab">점검</p><h3>lint</h3><p>모순, 낡은 주장, 고아 페이지, 빠진 연결을 찾는다.</p></div></div><div class="aside"><p class="lab">규칙 문서</p><p><code>CLAUDE.md</code>(스키마)가 페이지 종류와 절차를 정한다. <code>index.md</code>는 목록, <code>log.md</code>는 시간순 기록.</p></div>
+</div>
+<div class="nl"></div><p class="cap">질문 때마다 원문에서 다시 찾지 않는다. 한 번 정리한 지식을 계속 고쳐 쓴다.</p>
+</section>
+<section id="s10" class="step">
+<div class="sh"><h2>지식을 싣는 Skill, 쌓는 Skill</h2><p class="meta">문서 중심 Skill · 10</p></div>
+<div class="bd c">
+<div class="row"><div class="card k"><p class="lab">★79k · 지식을 싣는다</p><h3>humanizer</h3><ul><li>AI 글투 패턴 목록을 SKILL.md 한 파일에</li><li>설치하면 지식이 함께 온다</li><li>실행 스크립트 없이 글만</li></ul></div><div class="card o"><p class="lab">발표자 구현 · 지식을 쌓는다</p><h3>LLM Wiki</h3><ul><li>Skill에는 init · ingest · query · lint 절차만</li><li>지식은 사용자 폴더 <code>wiki/</code>에 쌓인다</li><li>1,220줄의 지시문, 스크립트 0</li></ul></div></div><div class="aside"><p class="lab">곁들임</p><p>K-Dense Scientific Agent Skills: DB 조회 Skill 하나에 참조 문서 82개. 질문에 맞는 문서만 골라 연다.</p></div>
+</div>
+<div class="nl"></div><p class="cap">글만으로도 일한다. 지식을 Skill에 실을지, 에이전트가 쌓게 할지가 갈린다.</p>
+</section>
+<section id="s11" class="div">
+<p class="no">02</p>
+<div class="tl">
+<div class="bar"></div>
+<p class="field">스크립트 탑재 Skill</p>
+<h1>Archify</h1>
+<p class="sub">모델은 JSON 초안만 쓰고, 그리기와 검사는 스크립트가 한다</p>
+</div>
+<div class="facts"><div><p class="v">★107k</p><p class="k">GitHub 스타</p></div><div><p class="v">10종</p><p class="k">다이어그램</p></div><div><p class="v">11개</p><p class="k">조건부 참고 문서</p></div></div>
+<p class="repo">github.com/tt-a1i/archify · v3.3.5 기준</p>
+</section>
+<section id="s12" class="step">
+<div class="sh"><h2>Archify 파이프라인</h2><p class="meta">스크립트 탑재 Skill · 12</p></div>
+<div class="bd c">
+<div class="flow"><div class="n w"><p>요청<small>아이디어 · 코드베이스</small></p></div><div class="ar"></div><div class="n b"><p>모델<small><code>candidate.json</code> 초안</small></p></div><div class="ar"></div><div class="n pu"><p><code>finalize</code><small>스키마 → 생성 → 정적 검사 → 브라우저 검사</small></p></div><div class="ar"></div><div class="n pe"><p>HTML 한 장<small>+ receipt JSON</small></p></div></div><div class="row" style="margin-top:34px"><div class="card "><h3>라우터 SKILL.md</h3><p>160줄. 참고 문서 11개(2,517줄)는 "이럴 때만 읽어라"는 조건이 붙어 있다.</p></div><div class="card "><h3>수리 절차</h3><p>검사에 실패하면 정해진 수리 순서와 반복 상한을 따른다.</p></div><div class="card "><h3>보고 규칙</h3><p>자동 검사와 사람 눈 검토를 구분한다. 과정은 답에 늘어놓지 않고 receipt에 둔다.</p></div></div>
+</div>
+<div class="nl"></div><p class="cap">결정적인 검사는 스크립트로 뺀다. 모델의 감에 맡기지 않는다.</p>
+</section>
+<section id="s13" class="step">
+<div class="sh"><h2>입력 쪽 스크립트, 출력 쪽 스크립트</h2><p class="meta">스크립트 탑재 Skill · 13</p></div>
+<div class="bd c">
+<div class="row"><div class="card k"><p class="lab">★161k · 지식을 찾는다</p><h3>UI/UX Pro Max</h3><ul><li>스타일 80 · 팔레트 194 · 폰트 짝 74 · UX 규칙 141을 CSV로</li><li><code>search.py</code>(BM25)로 맞는 줄만 꺼냄</li><li>"가장 작은 검색 모드부터"라는 쿼리 계약</li></ul></div><div class="card o"><p class="lab">★107k · 결과를 검사한다</p><h3>Archify</h3><ul><li>모델 초안을 스키마로 검사</li><li>생성한 HTML을 실제 브라우저로 확인</li><li>결과와 함께 receipt를 남김</li></ul></div></div><div class="aside"><p class="lab">곁들임</p><p>anthropics/skills의 xlsx · docx: openpyxl · OOXML로 파일을 고치고 <code>recalc.py</code>로 수식을 다시 계산한다. XSD 117개를 싣는다.</p></div>
+</div>
+<div class="nl"></div><p class="cap">스크립트는 모델 앞에서 지식을 찾거나, 모델 뒤에서 결과를 검사한다.</p>
+</section>
+<section id="s14" class="div">
+<p class="no">03</p>
+<div class="tl">
+<div class="bar"></div>
+<p class="field">앱 탑재 Skill</p>
+<h1>HyperFrames</h1>
+<p class="sub">HTML로 쓴 영상을 로컬 Studio에서 사람이 검토한 뒤 굽는다</p>
+</div>
+<div class="facts"><div><p class="v">★97k</p><p class="k">GitHub 스타</p></div><div><p class="v">HTML</p><p class="k">장면 형식</p></div><div><p class="v">Studio</p><p class="k">로컬 검토 화면</p></div></div>
+<p class="repo">github.com/heygen-com/hyperframes</p>
+</section>
+<section id="s15" class="step">
+<div class="sh"><h2>HTML 영상 제작</h2><p class="meta">앱 탑재 Skill · 15</p></div>
+<div class="bd c">
+<div class="flow"><div class="n w"><p>HTML · CSS · JS 장면<small>에이전트가 씀</small></p></div><div class="ar"></div><div class="n pu"><p>lint · check · snapshot<small>PNG로 확인</small></p></div><div class="ar"></div><div class="n pe"><p>Studio 검토<small>사람이 보고 고침</small></p></div><div class="ar"></div><div class="n b"><p>render → MP4</p></div></div><div class="row" style="margin-top:34px"><div class="card "><h3>Studio 주소를 주고 기다린다</h3><p>확인을 통과해도 바로 렌더하지 않는다. 사람에게 <code>localhost</code> 주소를 주고 검토를 기다린다.</p></div><div class="card "><h3>클릭한 요소를 읽는다</h3><p>"이거 고쳐 줘"는 스크린샷 추측 대신 <code>preview --context</code>로 사람이 고른 요소를 받는다.</p></div></div>
+</div>
+<div class="nl"></div><p class="cap">영상을 편집기로 자르지 않고 HTML로 쓴다. 렌더 전에 사람이 Studio에서 검토한다.</p>
+</section>
+<section id="s16" class="step">
+<div class="sh"><h2>검토 화면</h2><p class="meta">앱 탑재 Skill · 16</p></div>
+<div class="bd">
+<table class="tbl"><thead><tr><th>화면</th><th>서버</th><th>사람이 하는 일</th><th>에이전트에 돌아가는 길</th></tr></thead><tbody><tr><td>HyperFrames Studio</td><td><code>hyperframes preview</code></td><td>타임라인 · 코드 편집, 요소 클릭</td><td>원본 HTML에 저장, 클릭한 요소를 CLI로 읽음</td></tr><tr><td>skill-creator 평가 뷰어</td><td><code>generate_review.py</code></td><td>결과마다 피드백 작성</td><td><code>feedback.json</code> → 다음 반복이 읽음</td></tr><tr class="hi"><td>MoNooNoM</td><td><code>xl.py serve</code></td><td>같은 통합 문서를 직접 편집</td><td>같은 문서를 함께 씀</td></tr></tbody></table><div class="aside"><p class="lab">02와 다른 점</p><p>모두 <code>127.0.0.1</code>에 서버를 띄우고, 사람이 화면을 보며 함께 고치는 동안 에이전트가 기다린다. Archify의 브라우저 검사는 에이전트 혼자 하는 확인이다.</p></div>
+</div>
+<div class="nl"></div><p class="cap">사람이 보는 화면도 Skill 안에 들어간다. MoNooNoM은 제작 사례에서 자세히 본다.</p>
+</section>
+<section id="s17" class="div">
+<p class="no">04</p>
+<div class="tl">
+<div class="bar"></div>
+<p class="field">CLI 연동 Skill</p>
+<h1>Google Workspace CLI</h1>
+<p class="sub">Workspace 전체를 명령으로, 그 명령의 Skill까지 스스로 만든다</p>
+</div>
+<div class="facts"><div><p class="v">★33k</p><p class="k">GitHub 스타</p></div><div><p class="v">953점</p><p class="k">Hacker News</p></div><div><p class="v">95개</p><p class="k">생성되는 Skill</p></div></div>
+<p class="repo">github.com/googleworkspace/cli · README가 "Community CLI"라고 밝힘(공식 gwscli는 따로)</p>
+</section>
+<section id="s18" class="step">
+<div class="sh"><h2>명령 생성</h2><p class="meta">CLI 연동 Skill · 18</p></div>
+<div class="bd c">
+<div class="flow"><div class="n pe"><p>Google Discovery 문서<small>API 설명서</small></p></div><div class="ar lg"></div><div class="n pu"><p><code>gws</code> 실행<small>실행 시점에 읽음 · 24시간 캐시</small></p></div><div class="ar lg"></div><div class="n w"><p>Workspace 명령<small>Gmail · Drive · Calendar · Sheets …</small></p></div></div><div class="row" style="margin-top:34px"><div class="card "><h3>고정 목록이 없다</h3><p>API가 늘면 명령도 따라 는다. 손으로 쓴 도우미 명령은 <code>+</code> 접두어로 구분한다.</p></div><div class="card "><h3>응답 검사 옵션</h3><p>API 응답을 Model Armor로 검사해 프롬프트 주입을 걸러 낸 뒤 에이전트에게 넘길 수 있다.</p></div></div>
+</div>
+<div class="nl"></div><p class="cap">명령 목록이 고정돼 있지 않다. Workspace API 전체가 실행 시점에 명령이 된다.</p>
+</section>
+<section id="s19" class="step">
+<div class="sh"><h2>Skill 자동 생성</h2><p class="meta">CLI 연동 Skill · 19</p></div>
+<div class="bd">
+<div class="flow"><div class="col" style="flex:0 0 360px"><div class="n w"><p>CLI 명령 메타데이터</p></div><div class="n w"><p><code>personas.toml</code> · <code>recipes.toml</code></p></div></div><div class="ar"></div><div class="n pu"><p><code>gws generate-skills</code><small>GitHub Actions 매시간</small></p></div><div class="ar"></div><div class="col" style="flex:0 0 420px"><div class="n w"><p>서비스 Skill 44개</p></div><div class="n w"><p>페르소나 10개</p></div><div class="n w"><p>레시피 41개</p></div></div></div><div class="aside warn"><p class="lab">제외</p><p>위험한 메서드는 Skill을 만들지 않는다: <code>drive files delete</code>, <code>emptyTrash</code>, <code>people batchDeleteContacts</code> 등</p></div><div class="aside"><p class="lab">CLI + Skill</p><p>Playwright는 <code>playwright-cli</code>(★16k)와 그 Skill을, Chrome DevTools MCP(★63k)는 같은 저장소에 CLI와 Skill을 함께 싣는다. Marketing Skills(★65k)는 CLI가 없는 마케팅 도구용 단일 파일 CLI 69개를 싣는다.</p></div>
+</div>
+<div class="nl"></div><p class="cap">CLI가 자기 Skill을 매시간 다시 쓴다. Skill과 CLI 버전이 어긋나지 않는다.</p>
+<p class="src">workflow cron "0 * * * *"</p>
+</section>
+<section id="s20" class="div">
+<p class="no">05</p>
+<div class="tl">
+<div class="bar"></div>
+<p class="field">API 연동 MCP</p>
+<h1>Cloudflare MCP</h1>
+<p class="sub">API 2,594개를 도구 3개로: 코드를 써서 찾고 부른다</p>
+</div>
+<div class="facts"><div><p class="v">2,594개</p><p class="k">API 엔드포인트</p></div><div><p class="v">3개</p><p class="k">MCP 도구</p></div><div><p class="v">약 1,100</p><p class="k">도구 목록 토큰</p></div></div>
+<p class="repo">github.com/cloudflare/mcp · 벤더 공식(★1.2k)</p>
+</section>
+<section id="s21" class="step">
+<div class="sh"><h2>Code Mode</h2><p class="meta">API 연동 MCP · 21</p></div>
+<div class="bd">
+<div class="flow"><div class="n b"><p>에이전트</p></div><div class="ar"></div><div class="n pu"><p><code>search</code><small>JS로 API 명세 검색</small></p></div><div class="ar"></div><div class="n pu"><p><code>execute</code><small>JS로 <code>cloudflare.request()</code></small></p></div><div class="ar"></div><div class="n pe"><p>결과만 돌려받음<small>한 번에 약 6,000토큰 상한</small></p></div></div><div class="row" style="margin-top:30px"><div class="stat"><p class="v">약 200만</p><p class="k">OpenAPI 명세 원문(토큰)</p></div><div class="stat"><p class="v">1,170,523</p><p class="k">엔드포인트마다 도구 하나(전체 스키마)</p></div><div class="stat"><p class="v o">약 1,100</p><p class="k">Code Mode 도구 3개(<code>docs</code> 포함)</p></div></div><div class="aside"><p class="lab">곁들임</p><p>Docker MCP Gateway(★1.7k): 실행 중에 <code>mcp-find</code> · <code>mcp-add</code>로 서버를 찾아 붙인다. Composio(★31k): 앱 1,000개 이상(README)을 메타 도구로 찾고 인증 · 실행한다.</p></div>
+</div>
+<div class="nl"></div><p class="cap">도구를 다 펼쳐 놓지 않는다. 명세는 서버에 두고 코드로 찾아 부른다.</p>
+<p class="src">cloudflare/mcp README 표</p>
+</section>
+<section id="s22" class="div">
+<p class="no">06</p>
+<div class="tl">
+<div class="bar"></div>
+<p class="field">앱 조종 MCP</p>
+<h1>KiCad · Blender · Figma</h1>
+<p class="sub">이미 쓰는 앱에 붙어 채팅에서 조종한다</p>
+</div>
+<div class="facts"><div><p class="v">★3.8k</p><p class="k">KiCad MCP</p></div><div><p class="v">★38k</p><p class="k">MCP for Blender</p></div><div><p class="v">★7.1k</p><p class="k">Figma talk-to</p></div></div>
+<p class="repo">github.com/mixelpixx/KiCAD-MCP-Server · github.com/ahujasid/mcp-for-blender · github.com/grab/cursor-talk-to-figma-mcp</p>
+</section>
+<section id="s23" class="step">
+<div class="sh"><h2>KiCad MCP 기능</h2><p class="meta">앱 조종 MCP · 23</p></div>
+<div class="bd c">
+<div class="flow"><div class="n w"><p>회로도 작성</p></div><div class="ar"></div><div class="n w"><p>배치 · 배선<small>Freerouting 자동 배선</small></p></div><div class="ar"></div><div class="n w"><p>ERC · DRC 검사</p></div><div class="ar"></div><div class="n w"><p>부품 · 제조 출력<small>JLCPCB 부품 · 제조 파일</small></p></div></div><div class="row" style="margin-top:34px"><div class="card "><h3>어떻게 조작하나</h3><ul><li>KiCad 공식 IPC API와 <code>kicad-cli</code></li><li>KiCad 안에서 도는 플러그인(<code>gui_driver_plugin</code>)</li></ul></div><div class="card "><h3>도구 263개를 다루는 법</h3><ul><li>21개 분류로 나눔</li><li><code>search_tools</code> · <code>get_category_tools</code>로 필요한 것만 찾아 호출</li></ul></div></div>
+</div>
+<div class="nl"></div><p class="cap">말로 PCB를 설계한다. 도구가 많으면 한꺼번에 보여 주지 않고 찾아 쓰게 한다.</p>
+</section>
+<section id="s24" class="step">
+<div class="sh"><h2>Blender 조종</h2><p class="meta">앱 조종 MCP · 24</p></div>
+<div class="bd c">
+<div class="row"><div class="card k"><h3>코드 실행</h3><p><code>execute_blender_code</code>로 Blender Python(bpy) 전체에 접근</p></div><div class="card k"><h3>눈</h3><p><code>look</code>으로 렌더 결과를 보고 다시 고친다</p></div><div class="card k"><h3>재료</h3><p>Poly Haven · Sketchfab 에셋 검색, Meshy · Tripo · Hunyuan3D 3D 생성</p></div></div><div class="card o"><p class="lab">채팅 안 뷰포트(MCP Apps)</p><p>대화 화면에 3D 뷰포트가 뜨고, 객체를 클릭하면 그 객체가 다음 메시지에 붙는다. "이거 더 크게"가 통한다.</p></div>
+</div>
+<div class="nl"></div><p class="cap">채팅 안에서 3D 장면을 만들고 본다. 코드 실행과 렌더 확인이 짝이다.</p>
+</section>
+<section id="s25" class="step">
+<div class="sh"><h2>플러그인 + MCP 중계 구조</h2><p class="meta">앱 조종 MCP · 25</p></div>
+<div class="bd">
+<p class="al" style="text-align:left;font-size:22px">Blender</p><div class="flow"><div class="n b"><p>에이전트</p></div><div class="ar"></div><div class="n pu"><p>MCP 서버<small>얇은 중계</small></p></div><div class="ar"></div><div class="n w"><p>로컬 소켓 9876</p></div><div class="ar"></div><div class="n pe"><p>Blender 안 <code>addon.py</code><small>bpy 실행</small></p></div></div><p class="al" style="text-align:left;font-size:22px;margin-top:10px">Figma</p><div class="flow"><div class="n b"><p>에이전트</p></div><div class="ar"></div><div class="n pu"><p>MCP 서버<small>얇은 중계</small></p></div><div class="ar"></div><div class="n w"><p>WebSocket 중계<small><code>socket.ts</code></small></p></div><div class="ar"></div><div class="n pe"><p>Figma 플러그인<small>캔버스를 직접 고침</small></p></div></div><div class="aside warn"><p class="lab">주의</p><p>Blender 소켓 서버에는 인증이 없다(README). 같은 PC의 다른 프로그램도 붙을 수 있다.</p></div>
+</div>
+<div class="nl"></div><p class="cap">앱 안 플러그인이 서버를 열고 MCP는 얇게 중계한다. Unity · Ableton · Ghidra도 같은 구조다.</p>
+</section>
+<section id="s26" class="div">
+<p class="no">07</p>
+<div class="tl">
+<div class="bar"></div>
+<p class="field">Skill · MCP 결합</p>
+<h1>claude-seo</h1>
+<p class="sub">Skill이 판단하고, 데이터원마다 MCP나 스크립트를 골라 붙인다</p>
+</div>
+<div class="facts"><div><p class="v">★35k</p><p class="k">GitHub 스타</p></div><div><p class="v">11종</p><p class="k">데이터 확장</p></div><div><p class="v">20개</p><p class="k">서브에이전트</p></div></div>
+<p class="repo">github.com/AgriciDaniel/claude-seo</p>
+</section>
+<section id="s27" class="step">
+<div class="sh"><h2>확장 11종</h2><p class="meta">Skill · MCP 결합 · 27</p></div>
+<div class="bd">
+<div class="row" style="align-items:center"><div style="flex:0 0 360px"><div class="n pu"><p>claude-seo Skill<small>판단 · 절차</small></p></div></div><div class="col"><p class="al" style="text-align:left;font-size:22px">MCP 서버를 등록하는 확장 5종</p><div class="chips"><span class="chip pe">Ahrefs</span><span class="chip pe">DataForSEO</span><span class="chip pe">Firecrawl</span><span class="chip pe">PostHog</span><span class="chip pe">이미지 생성</span></div><p class="al" style="text-align:left;font-size:22px;margin-top:14px">스크립트로 API를 부르는 확장 6종</p><div class="chips"><span class="chip pu">Bing Webmaster</span><span class="chip pu">Matomo</span><span class="chip pu">Profound</span><span class="chip pu">SE Ranking</span><span class="chip pu">Shopify</span><span class="chip pu">Unlighthouse</span></div></div></div><div class="aside"><p class="lab">공통</p><p>확장마다 자기 Skill이 하나씩 따라온다. 설치 스크립트가 MCP 설정(<code>~/.claude.json</code>)이나 API 키 파일을 대신 써 준다.</p></div>
+</div>
+<div class="nl"></div><p class="cap">같은 Skill 아래서 데이터원마다 MCP와 스크립트를 골라 쓴다.</p>
+<p class="src">extensions/*/install.sh, 2026-12-10 확인</p>
+</section>
+<section id="s28" class="step">
+<div class="sh"><h2>감사 분담</h2><p class="meta">Skill · MCP 결합 · 28</p></div>
+<div class="bd">
+<div class="flow"><div class="n w"><p>SEO 감사 요청</p></div><div class="ar"></div><div class="n b"><p>에이전트</p></div><div class="ar lg"></div><div class="chips" style="flex:0 0 780px"><span class="chip pu">seo-technical</span><span class="chip pu">seo-schema</span><span class="chip pu">seo-geo</span><span class="chip pu">seo-local</span><span class="chip pu">seo-backlinks</span><span class="chip pu">seo-sxo</span><span class="chip pu">seo-drift</span><span class="chip">외 13개</span></div></div><div class="row" style="margin-top:34px"><div class="card "><h3>서브에이전트 정의</h3><p><code>agents/seo-*.md</code> 20개. 각자 한 관점만 맡아 병렬로 점검한다.</p></div><div class="card "><h3>규모</h3><p>스크립트 313개, 테스트 206개가 함께 들어 있다.</p></div></div><div class="aside"><p class="lab">곁들임</p><p>n8n-mcp(★23k) + n8n-skills(★6.8k): 노드 DB를 넣은 MCP와 그 사용법 Skill을 짝으로 낸다. Knowledge Work Plugins: <code>~~CRM</code> 같은 자리표시자를 회사 MCP로 채운다.</p></div>
+</div>
+<div class="nl"></div><p class="cap">판단은 Skill과 서브에이전트가 나눠 맡고, 데이터는 확장이 가져온다.</p>
+</section>
+<section id="s29" class="step">
+<div class="sh"><h2>판단 · 실행 · 지식의 자리</h2><p class="meta">공통 패턴 · 29</p></div>
+<div class="bd">
+<table class="tbl"><thead><tr><th>갈래</th><th>사례</th><th>판단(글)</th><th>실행(도구)</th><th>지식</th></tr></thead><tbody><tr><td>01</td><td>LLM Wiki</td><td>init · ingest · query · lint 지시문</td><td>에이전트의 파일 편집</td><td>쌓이는 <code>wiki/</code></td></tr><tr><td>02</td><td>Archify</td><td>라우터 SKILL.md</td><td><code>finalize</code> 검사 단계</td><td>조건부 참고 문서 11개</td></tr><tr><td>03</td><td>HyperFrames</td><td>영상 문법 Skill</td><td>CLI · 렌더러 · Studio</td><td>블록 레지스트리</td></tr><tr><td>04</td><td>Workspace CLI</td><td>생성된 Skill 95개</td><td><code>gws</code> CLI</td><td>Discovery 문서</td></tr><tr><td>05</td><td>Cloudflare</td><td>에이전트가 쓰는 코드</td><td><code>search</code> · <code>execute</code></td><td>서버에 둔 API 명세</td></tr><tr><td>06</td><td>KiCad · Blender</td><td>번들 Skill · 대화</td><td>MCP + 앱 안 플러그인</td><td>도구 분류 · 렌더 확인</td></tr><tr><td>07</td><td>claude-seo</td><td>SKILL.md + 서브에이전트 20개</td><td>MCP 5종 · 스크립트 6종</td><td>관점별 에이전트 정의</td></tr></tbody></table>
+</div>
+<div class="nl"></div><p class="cap">판단은 글에, 실행은 도구에 둔다. 갈래마다 다른 것은 도구가 어디 있느냐다.</p>
+</section>
+<section id="s30" class="step">
+<div class="sh"><h2>규모 대응 방식</h2><p class="meta">공통 패턴 · 30</p></div>
+<div class="bd c">
+<div class="row"><div class="card k"><p class="lab">도구가 많을 때</p><h3>찾게 한다</h3><ul><li>KiCad: 도구 263개 → <code>search_tools</code></li><li>Cloudflare: API 2,594개 → <code>search</code></li></ul></div><div class="card k"><p class="lab">지식이 클 때</p><h3>검색하게 한다</h3><ul><li>UI/UX Pro Max: CSV + BM25</li><li>LLM Wiki: 색인 먼저, 커지면 검색 도구</li></ul></div><div class="card k"><p class="lab">문서가 길 때</p><h3>조건을 붙인다</h3><ul><li>Archify: 참고 문서마다 읽을 조건</li><li>K-Dense: 참조 문서 82개 중 고른 것만</li></ul></div><div class="card k"><p class="lab">자주 바뀔 때</p><h3>생성한다</h3><ul><li>Workspace CLI: Skill 95개를 매시간</li><li>명령도 Discovery로 실행 시점에</li></ul></div></div>
+</div>
+<div class="nl"></div><p class="cap">도구와 지식이 커질수록 한 번에 다 넣지 않는다.</p>
+</section>
+<section id="s31" class="step">
+<div class="sh"><h2>갈래를 옮겨 가는 Skill</h2><p class="meta">공통 패턴 · 31</p></div>
+<div class="bd c">
+<div class="flow"><div class="n pu"><p><code>index.md</code>만<small>01 · 문서 중심</small></p></div><div class="ar"></div><div class="n pu"><p>검색 스크립트<small>02 · 스크립트 탑재</small></p></div><div class="ar"></div><div class="n pe"><p>qmd CLI · MCP<small>04 · 05 · 로컬 검색 엔진</small></p></div><div class="ar"></div><div class="n pe"><p>위키 MCP 서비스<small>05 · 07 · 여러 사람이 함께</small></p></div></div><div class="row" style="margin-top:34px"><div class="card "><h3>원문의 권고</h3><p>Karpathy의 LLM Wiki gist: 작을 때는 색인 파일로 충분하다. 커지면 검색을 붙이는데, qmd(CLI · MCP)나 직접 짠 간단한 검색 스크립트 중 고른다. 모두 선택 사항이다.</p></div><div class="card "><h3>발표자 구현</h3><p>그래프 뷰어 스크립트, 압축 전 대화를 남기는 hook, 서버 쪽 위키 에이전트를 MCP로 여는 설계 초안(2026-06).</p></div></div>
+</div>
+<div class="nl"></div><p class="cap">처음부터 큰 도구를 붙이지 않는다. 글로 시작해 막히는 곳에 도구를 더한다.</p>
+</section>
+<section id="s32" class="div">
+<p class="no">+</p>
+<div class="tl">
+<div class="bar"></div>
+<p class="field">제작 사례</p>
+<h1>직접 만든 Skill</h1>
+<p class="sub">03 갈래로 만든 엑셀 Skill MoNooNoM과 Skill을 만드는 Skill skill-creator</p>
+</div>
+<div class="facts"><div><p class="v">42개</p><p class="k">MoNooNoM 커밋</p></div><div><p class="v">64개</p><p class="k">Skill 폴더 파일</p></div><div><p class="v">18개</p><p class="k">skill-creator 파일</p></div></div>
+<p class="repo">github.com/JISUlicious/monoonom · github.com/anthropics/skills</p>
+</section>
+<section id="s33" class="step">
+<div class="sh"><h2>xlsx와 MoNooNoM</h2><p class="meta">제작 사례 · 33</p></div>
+<div class="bd">
+<div class="row"><div class="card k"><p class="lab">anthropics/skills · 02 스크립트 탑재</p><h3>xlsx</h3><ul><li>openpyxl로 파일을 직접 고침</li><li>LibreOffice로 수식 재계산(<code>recalc.py</code>)</li><li>결과는 파일로 확인</li></ul></div><div class="card o"><p class="lab">발표자 프로젝트 · 03 앱 탑재</p><h3>MoNooNoM</h3><ul><li>로컬 서버(<code>127.0.0.1</code>)가 통합 문서를 엶</li><li>사람은 미리보기 화면에서, 에이전트는 <code>xl.py</code>로 같은 문서를 고침</li><li>서로의 변경이 바로 보임</li></ul></div></div><div class="aside"><p class="lab">실제로</p><p>화면 언급 없는 단순 편집 요청에서 Sonnet · Opus는 xlsx를 골랐다. 두 Skill은 발동을 두고 경쟁한다.</p></div>
+</div>
+<div class="nl"></div><p class="cap">같은 엑셀 일, 두 갈래. 파일을 고칠지, 같은 화면에서 함께 고칠지.</p>
+</section>
+<section id="s34" class="step">
+<div class="sh"><h2>MoNooNoM 구성</h2><p class="meta">제작 사례 · 34</p></div>
+<div class="bd">
+<div class="row" style="flex:0 0 auto"><div class="stat"><p class="v">한 달</p><p class="k">2026-11-04 ~ 12-02, 커밋 42개</p></div><div class="stat"><p class="v">64개</p><p class="k">Skill 폴더 안 파일</p></div><div class="stat"><p class="v">1.75만</p><p class="k">코드 줄 수(Python 서버 · 웹 화면 JS · 수식 엔진)</p></div></div><div class="flow"><div class="n pu"><p>원본 <code>.agents/skills/monoonom</code><small>Codex · Cursor · Gemini CLI 등이 읽음</small></p></div><div class="ar lg"></div><div class="col" style="flex:0 0 640px"><div class="n w"><p><code>.claude/skills</code> 링크 → Claude Code</p></div><div class="n w"><p><code>.claude-plugin</code> → plugin 마켓플레이스</p></div><div class="n w"><p><code>npx skills add</code> → 여러 하니스</p></div></div></div><div class="aside"><p class="lab">두 판</p><p>SKILL.md는 이식판과 Claude Code판(<code>allowed-tools</code> 포함) 두 개. Claude Code판은 스크립트가 생성한다.</p></div>
+</div>
+<div class="nl"></div><p class="cap">Skill 폴더 하나에 웹앱 전체가 들어 있다. 원본 하나를 링크와 생성으로 여러 하니스에 배포한다.</p>
+</section>
+<section id="s35" class="step">
+<div class="sh"><h2>MoNooNoM 평가</h2><p class="meta">제작 사례 · 35</p></div>
+<div class="bd">
+<div class="row" style="align-items:flex-start"><div style="flex:0 0 760px"><table class="tbl"><thead><tr><th>모델</th><th>발동(10개)</th><th>오발동 없음(10개)</th><th>기대 항목(23개)</th></tr></thead><tbody><tr><td>Haiku</td><td>5</td><td>10</td><td>12</td></tr><tr><td>Sonnet</td><td>8</td><td>10</td><td>21</td></tr><tr><td>Opus</td><td>8</td><td>10</td><td>21</td></tr></tbody></table></div><div class="col"><div class="card o"><h3>Skill을 안 부르면</h3><p>Haiku는 xlsx 안의 XML을 직접 고치고, 묻지 않고 원본 파일을 덮어썼다.</p></div><div class="card o"><h3>권한 설정 하나로</h3><p><code>allowed-tools</code> 때문에 Skill 호출이 권한 요청이 됐고, <code>-p</code> 실행에서 조용히 거부됐다.</p></div></div></div>
+</div>
+<div class="nl"></div><p class="cap">Skill을 안 부르면 원본을 덮어쓰고, 권한 설정 하나로 Skill이 조용히 꺼진다.</p>
+<p class="src">자체 평가 실행기, 2026-11-05, 모델별 1회</p>
+</section>
+<section id="s36" class="step">
+<div class="sh"><h2>skill-creator 구성</h2><p class="meta">제작 사례 · 36</p></div>
+<div class="bd">
+<div class="row" style="align-items:center"><div class="card k" style="flex:0 0 900px"><div class="tree">skill-creator/
+  <b>SKILL.md</b>          <i>485줄: 만들기 · 평가 · 개선 절차</i>
+  agents/           <i>서브에이전트 지시서 3개</i>
+    grader · comparator · analyzer
+  scripts/          <i>8개</i>
+    run_eval · run_loop · improve_description
+    aggregate_benchmark · generate_report · …
+  eval-viewer/      <i>결과를 보는 화면</i></div></div><div class="col"><div class="stat"><p class="v o">18개</p><p class="k">파일</p></div><div class="stat"><p class="v">약 5,650줄</p><p class="k">공개판(anthropics/skills) 기준</p></div></div></div>
+</div>
+<div class="nl"></div><p class="cap">Skill을 만드는 Skill. 하위 에이전트 지시서, 평가 스크립트, 검토 화면까지 폴더 하나에 있다.</p>
+</section>
+<section id="s37" class="step">
+<div class="sh"><h2>평가 루프</h2><p class="meta">제작 사례 · 37</p></div>
+<div class="bd c">
+<p class="al" style="text-align:left;font-size:22px">품질 루프: 결과가 좋아졌나</p><div class="flow"><div class="n w"><p>테스트 질문</p></div><div class="ar"></div><div class="n pu"><p>Skill 있음 / 없음<small>서브에이전트로 동시 실행</small></p></div><div class="ar"></div><div class="n pu"><p>채점<small>grader</small></p></div><div class="ar"></div><div class="n w"><p>벤치마크<small>통과율 · 시간 · 토큰</small></p></div><div class="ar"></div><div class="n pe"><p>사람 피드백<small>평가 뷰어</small></p></div></div><p class="al" style="text-align:left;font-size:22px;margin-top:14px">발동 루프: 제때 불리나</p><div class="flow"><div class="n w"><p>질문 20개<small>써야 할 것 · 헷갈리는 것</small></p></div><div class="ar"></div><div class="n pu"><p>질문마다 3회</p></div><div class="ar"></div><div class="n pu"><p>학습 60% · 검증 40%</p></div><div class="ar"></div><div class="n pu"><p>설명 개선 최대 5회</p></div><div class="ar"></div><div class="n b"><p>검증 점수로 선택</p></div></div>
+</div>
+<div class="nl"></div><p class="cap">결과가 좋아졌는지와 제때 불리는지를 따로 잰다.</p>
+</section>
+<section id="s38" class="step">
+<div class="sh"><h2>측정 오류</h2><p class="meta">제작 사례 · 38</p></div>
+<div class="bd">
+<div class="row" style="align-items:stretch"><div class="card k"><p class="lab">처음</p><h3>병렬 10개</h3><p class="num">6%</p><p>발동 루프가 실행마다 임시 명령 파일을 같은 폴더에 만들었다. 사본 10개가 동시에 보여, 다른 사본을 부르면 미발동으로 셌다.</p></div><div class="flow" style="flex:0 0 auto"><div class="ar lg"></div></div><div class="card o"><p class="lab">고친 뒤</p><h3>실행마다 별도 폴더</h3><p class="num">35 / 36</p><p>학습 질문 12개 모두 통과, 검증 8개 중 7개, 오발동 0. 설명은 고칠 필요가 없었다.</p></div></div>
+</div>
+<div class="nl"></div><p class="cap">평가 도구도 검증한다. 병렬 실행만으로 결과가 뒤집혔다.</p>
+<p class="src">MoNooNoM 발동 루프, Sonnet, 2026-12-08, 질문마다 3회. 6%는 처음 실행의 recall</p>
+</section>
+<section id="s39" class="step">
+<div class="sh"><h2>작성 요령</h2><p class="meta">제작 사례 · 39</p></div>
+<div class="bd c">
+<div class="row"><div class="card k"><h3>설명은 들이밀듯이</h3><p>Claude는 Skill을 덜 부르는 쪽으로 기운다. 언제 써야 하는지를 넉넉히 적는다.</p></div><div class="card k"><h3>MUST 대신 이유</h3><p>대문자 명령보다 왜 그래야 하는지를 설명한다.</p></div><div class="card k"><h3>반복되는 코드는 번들</h3><p>테스트 실행마다 비슷한 스크립트를 새로 짜면, 그 스크립트를 Skill에 넣는다.</p></div><div class="card k"><h3>듣는 사람의 말로</h3><p>이제 배관공도 터미널을 연다. 용어를 사용자에 맞춘다.</p></div></div>
+</div>
+<div class="nl"></div><p class="cap">skill-creator의 SKILL.md가 권하는 쓰는 법. 셋째가 01에서 02로 옮겨 가는 순간이다.</p>
+</section>
+<section id="s40" class="step">
+<div class="sh"><h2>내 업무 Skill 양식</h2><p class="meta">맺음 · 40</p></div>
+<div class="bd">
+<table class="tbl"><thead><tr><th>칸</th><th>적을 것</th><th>예: 주간 매출 보고</th></tr></thead><tbody><tr><td>이름 · 설명</td><td>무엇을 하고, 언제 불러야 하나</td><td>주간 매출 엑셀을 요약해 보고서 초안을 만든다. "이번 주 매출" 요청에 쓴다</td></tr><tr><td>출력 형식</td><td>결과물의 모양</td><td>표 1개 + 세 줄 요약 + 차트 1개</td></tr><tr><td>절차</td><td>순서대로 할 일</td><td>파일 확인 → 지난주와 비교 → 이상치 표시 → 초안</td></tr><tr><td>판단 기준</td><td>무엇을 보고 정하나</td><td>전주 대비 ±20%는 이상치로 표시</td></tr><tr><td>필요한 도구</td><td>글만? 스크립트? CLI? MCP?</td><td>처음엔 글만. 반복되면 집계 스크립트, 사내 드라이브는 MCP</td></tr><tr><td>테스트 질문</td><td>불려야 할 말과 아닌 말</td><td>"매출 요약해 줘" / "매출 파일 이름 바꿔 줘"</td></tr></tbody></table>
+</div>
+<div class="nl"></div><p class="cap">skill-creator의 첫 질문(무엇 · 언제 · 출력 형식 · 테스트)에서 출발해 칸을 채운다. 도구 칸은 01부터.</p>
+</section>
+<section id="s41" class="step">
+<div class="sh"><h2>같은 모델, 다른 일</h2><p class="meta">맺음 · 41</p></div>
+<div class="bd c">
+<p class="big">에이전트를 바꾸는 건<br><em>모델보다 확장</em>이다</p>
+<p style="font-size:34px;line-height:1.5;color:#3A3A36;margin-top:24px">글로 시작하고, 반복되면 스크립트로, 바깥에 닿아야 하면 CLI나 MCP로. 사람이 볼 자리는 화면으로.</p>
+</div>
+<div class="nl"></div><p class="cap">질의응답</p>
+</section>
+<section id="a1" class="step">
+<div class="sh"><h2>배포 · 이식</h2><p class="meta">부록 · A1</p></div>
+<div class="bd">
+<table class="tbl"><thead><tr><th>사례</th><th>방식</th></tr></thead><tbody><tr><td>npx skills (Vercel)</td><td>하니스 약 80종 설치기. npm 주 530만</td></tr><tr><td>spec-kit (GitHub)</td><td>명령 원본을 하니스 41종 형식으로 생성, hook 이벤트 이름까지 변환</td></tr><tr><td>Impeccable</td><td>하니스 폴더 20여 개를 생성하고 hook까지 이식</td></tr><tr><td>Financial Services (Anthropic)</td><td>한 원본을 Cowork plugin과 Managed Agent로 배포</td></tr><tr><td>MoNooNoM</td><td>원본 하나 → Claude Code 링크 · plugin · npx skills</td></tr></tbody></table>
+</div>
+<div class="nl"></div><p class="cap">원본 하나를 두고 하니스마다 맞는 모양으로 만들어 낸다.</p>
+</section>
+<section id="a2" class="step">
+<div class="sh"><h2>hook 활용</h2><p class="meta">부록 · A2</p></div>
+<div class="bd c">
+<div class="row"><div class="card k"><p class="lab">★35k</p><h3>context-mode</h3><p>hook이 큰 도구 출력을 막고 MCP 샌드박스로 돌려 컨텍스트를 아낀다.</p></div><div class="card k"><p class="lab">★122k</p><h3>claude-mem</h3><p>관찰자 LLM이 작업 기록으로 기억을 만들고, MCP로 단계적으로 꺼낸다.</p></div><div class="card k"><p class="lab">★28k</p><h3>planning-with-files</h3><p>계획 파일을 마치기 전에는 종료를 막는 stop hook.</p></div></div>
+</div>
+<div class="nl"></div><p class="cap">Skill과 MCP 바깥에서 에이전트의 길을 돌리는 장치가 hook이다.</p>
+</section>
+<section id="a3" class="step">
+<div class="sh"><h2>보안 주의</h2><p class="meta">부록 · A3</p></div>
+<div class="bd">
+<div class="row"><div class="card k"><h3>로컬 서버</h3><ul><li>Blender MCP 소켓: 인증 없음(README)</li><li>MoNooNoM: URL 토큰</li><li>HyperFrames Studio: <code>127.0.0.1</code> + Host 허용 목록</li></ul></div><div class="card k"><h3>코드 실행</h3><ul><li>Cloudflare workerd 취약점 5건(Check Point, 2026-08, 고쳐짐)</li><li>앱 조종 MCP는 앱 안에서 임의 코드를 실행</li></ul></div><div class="card k"><h3>Skill의 바깥 연결</h3><ul><li>Archify: 생성마다 업데이트 확인, 업데이트 때 외부 <code>llms.txt</code> 절차를 따름</li><li>모드 변경 요청 시 전역 <code>CLAUDE.md</code>에 직접 씀</li></ul></div></div><div class="aside warn"><p class="lab">뺀 것</p><p>약관 위험: slack-mcp-server stealth mode, LinkedIn MCP, notebooklm-skill, 탐지 회피 브라우저 Skill</p></div>
+</div>
+<div class="nl"></div><p class="cap">로컬 서버, 코드 실행, 바깥 연결은 편한 만큼 열리는 문도 넓다.</p>
+</section>
+<section id="a4" class="step">
+<div class="sh"><h2>출처</h2><p class="meta">부록 · A4</p></div>
+<div class="bd">
+<div class="row" style="align-items:flex-start"><div class="card f"><p class="lab">갈래별 대표(★는 2026-12-08 ~ 10 기준)</p><div class="tree" style="font-size:18px;line-height:1.55">github.com/JISUlicious/wiki-on-ai-and-agents
+github.com/tt-a1i/archify
+github.com/heygen-com/hyperframes
+github.com/googleworkspace/cli
+github.com/cloudflare/mcp
+github.com/mixelpixx/KiCAD-MCP-Server
+github.com/ahujasid/mcp-for-blender
+github.com/grab/cursor-talk-to-figma-mcp
+github.com/AgriciDaniel/claude-seo</div></div><div class="card f"><p class="lab">곁들임 · 제작 사례 · 부록</p><div class="tree" style="font-size:18px;line-height:1.55">github.com/blader/humanizer
+github.com/K-Dense-AI/scientific-agent-skills
+github.com/nextlevelbuilder/ui-ux-pro-max-skill
+github.com/coreyhaines31/marketingskills
+github.com/docker/mcp-gateway · ComposioHQ/composio
+github.com/czlonkowski/n8n-mcp
+github.com/anthropics/knowledge-work-plugins
+github.com/JISUlicious/monoonom
+github.com/anthropics/skills (xlsx, skill-creator)</div></div></div>
+</div>
+<div class="nl"></div><p class="cap">평가 수치: MoNooNoM docs/dev/skill-evals.md(2026-11-05), 발동 루프 재실행(2026-12-08). Archify는 v3.3.5 소스 기준.</p>
+</section>
+</div>
+<nav id="hud" aria-label="슬라이드 이동">
+  <button id="prev" type="button" aria-label="이전 슬라이드">‹</button>
+  <span id="cnt"></span>
+  <button id="next" type="button" aria-label="다음 슬라이드">›</button>
+  <button id="openList" type="button" title="목록 (G)">목록</button>
+  <button id="pen" type="button" aria-pressed="false" title="펜 (P) · 지우기 (C)">펜</button>
+  <button id="inkClear" type="button" title="이 장의 그림 지우기 (C)">지우기</button>
+  <button id="rehearse" type="button" aria-pressed="false" title="리허설 모드 (R)">리허설</button>
+</nav>
+<canvas id="ink" width="1920" height="1080" aria-hidden="true"></canvas>
+<div id="rh" aria-hidden="true"><div class="line"></div></div>
+<div id="rhb" aria-hidden="true"><i class="pos"></i><i class="neg"></i></div>
+<div id="rhv" aria-hidden="true"></div>
+<div id="list" role="dialog" aria-label="슬라이드 목록"><div class="box"></div></div>
+<script>
+const W = 1920, H = 1080;
+const stage = document.getElementById('stage');
+const slides = [...stage.children];
+const cnt = document.getElementById('cnt'), list = document.getElementById('list');
+let cur = 0;
+function go(i) {
+  i = Math.max(0, Math.min(slides.length - 1, i | 0));
+  const prev = cur;
+  slides[cur].classList.remove('on'); cur = i; slides[cur].classList.add('on');
+  if (i !== prev) { rhNext(); inkDraw(); }
+  cnt.textContent = (cur + 1) + ' / ' + slides.length;
+  /* 샌드박스 미리보기(origin null)에서는 주소를 바꿀 수 없어 SecurityError가 나므로 실패해도 넘어간다 */
+  if (location.hash !== '#' + (cur + 1)) { try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {} }
+}
+function fit() {
+  const s = Math.min(innerWidth / W, innerHeight / H) * 0.96;
+  document.documentElement.style.setProperty('--s', s.toFixed(4));
+}
+/* 목록: 장마다 제목(표지는 h1, 나머지는 h2) */
+const esc = t => t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+list.querySelector('.box').innerHTML = slides.map((s, i) => {
+  const h = s.querySelector('h1, h2');
+  return '<button type="button" data-go="' + (i + 1) + '"><span>' + (i + 1) + '</span>' + esc(h ? h.textContent : '') + '</button>';
+}).join('');
+function toggleList(open) { list.classList.toggle('open', open ?? !list.classList.contains('open')); }
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g) { go(+g.dataset.go - 1); toggleList(false); return; }
+  if (e.target === list) toggleList(false);
+});
+document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('next').onclick = () => go(cur + 1);
+document.getElementById('openList').onclick = () => toggleList();
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { toggleList(false); return; }
+  if (list.classList.contains('open') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(slides.length - 1);
+  else if (e.key === 'g' || e.key === 'G') toggleList();
+});
+/* 화면 클릭으로 넘기기는 넣지 않는다(펜으로 그릴 때 장이 넘어가므로). 넘기기는 버튼, 키보드, 목록으로 */
+addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n) go(n - 1); });
+
+/* 리허설 모드: 쪽마다 60초(발표 45분 · 표지 뒤 40쪽, 장 표지는 빨리 넘기는 기준). 일찍 넘기면 남은 시간이 오른쪽 게이지에 쌓이고, 60초를 넘기면 쌓인 시간에서 빠짐 */
+const RH_SEC = 60, RH_MAX = 300;
+const rhEl = document.getElementById('rh'), rhBtn = document.getElementById('rehearse');
+const rhLine = rhEl.querySelector('.line'), rhPos = document.querySelector('#rhb .pos'), rhNeg = document.querySelector('#rhb .neg'), rhVal = document.getElementById('rhv');
+let rhOn = false, rhStart = 0, rhBank = 0, rhRaf = 0;
+function rhElapsed() { return (performance.now() - rhStart) / 1000; }
+function rhNext() { if (!rhOn) return; rhBank += RH_SEC - rhElapsed(); rhStart = performance.now(); }
+function rhDraw() {
+  if (!rhOn) return;
+  const t = rhElapsed(), left = Math.max(0, 1 - t / RH_SEC), bank = rhBank - Math.max(0, t - RH_SEC);
+  rhLine.style.transform = 'scaleX(' + left + ')';
+  const f = Math.min(1, Math.abs(bank) / RH_MAX) * 50;
+  rhPos.style.height = (bank > 0 ? f : 0) + '%'; rhNeg.style.height = (bank < 0 ? f : 0) + '%';
+  rhVal.textContent = (bank >= 0 ? '+' : '−') + Math.round(Math.abs(bank)) + 's';
+  rhVal.style.color = bank < 0 ? '#8E8F92' : '#C2552A';
+  rhRaf = requestAnimationFrame(rhDraw);
+}
+function rhToggle(on) {
+  rhOn = on ?? !rhOn; rhBtn.setAttribute('aria-pressed', String(rhOn)); rhEl.classList.toggle('on', rhOn); document.body.classList.toggle('rh', rhOn);
+  cancelAnimationFrame(rhRaf);
+  if (rhOn) { rhBank = 0; rhStart = performance.now(); rhDraw(); }
+}
+rhBtn.onclick = () => rhToggle();
+addEventListener('keydown', e => { if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey && !e.altKey && !list.classList.contains('open')) rhToggle(); });
+
+/* 펜: P로 켜고 끔, C로 이 장의 그림 지움. 그림은 장마다 따로 남고 펜을 꺼도 보임 */
+const ink = document.getElementById('ink'), penBtn = document.getElementById('pen'), ictx = ink.getContext('2d');
+const inkStrokes = new Map(); let penOn = false, inkCur = null;
+function inkSize() {
+  const s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s')) || 1;
+  const r = Math.min(2, Math.max(0.5, (window.devicePixelRatio || 1) * s));
+  ink.width = Math.round(W * r); ink.height = Math.round(H * r); ictx.setTransform(r, 0, 0, r, 0, 0); inkDraw();
+}
+function inkDraw() {
+  ictx.clearRect(0, 0, W, H);
+  ictx.lineCap = 'round'; ictx.lineJoin = 'round'; ictx.strokeStyle = '#F0591E'; ictx.lineWidth = 6;
+  for (const st of inkStrokes.get(cur) || []) {
+    ictx.beginPath(); st.forEach(([x, y], k) => k ? ictx.lineTo(x, y) : ictx.moveTo(x, y));
+    if (st.length === 1) ictx.lineTo(st[0][0] + 0.1, st[0][1]);
+    ictx.stroke();
+  }
+}
+function inkPt(e) { const r = ink.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+ink.addEventListener('pointerdown', e => { if (!penOn) return; e.preventDefault(); ink.setPointerCapture(e.pointerId); inkCur = [inkPt(e)]; if (!inkStrokes.has(cur)) inkStrokes.set(cur, []); inkStrokes.get(cur).push(inkCur); inkDraw(); });
+ink.addEventListener('pointermove', e => { if (!inkCur) return; inkCur.push(inkPt(e)); inkDraw(); });
+const inkEnd = () => { inkCur = null; };
+ink.addEventListener('pointerup', inkEnd); ink.addEventListener('pointercancel', inkEnd);
+function penToggle(on) { penOn = on ?? !penOn; penBtn.setAttribute('aria-pressed', String(penOn)); document.body.classList.toggle('pen', penOn); }
+penBtn.onclick = () => penToggle();
+function inkClear() { inkStrokes.delete(cur); inkDraw(); }
+document.getElementById('inkClear').onclick = inkClear;
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || list.classList.contains('open')) return;
+  if (e.key === 'p' || e.key === 'P') penToggle();
+  else if (e.key === 'c' || e.key === 'C') inkClear();
+  else if (e.key === 'Escape' && penOn) penToggle(false);
+});
+addEventListener('resize', () => { fit(); requestAnimationFrame(inkSize); });
+fit();
+inkSize();
+slides[0].classList.add('on');
+go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+
+</body>
+</html>

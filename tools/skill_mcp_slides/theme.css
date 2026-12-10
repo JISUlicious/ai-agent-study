@@ -1,0 +1,139 @@
+<style>
+/* 시안 D("LLM에서 AI Agent로"와 같은 디자인): 밝은 회색 바탕, 포인트 컬러 하나, 알약 노드 */
+body { font-family: 'Space Grotesk', 'Noto Sans KR', Arial, sans-serif; color: #1A1A18; }
+section { background: #EDEDEA; padding: 64px 120px 90px; }
+code, .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .88em; }
+
+/* 머리: 제목 왼쪽, 장 이름과 쪽 번호 오른쪽 */
+.sh { display: flex; justify-content: space-between; align-items: flex-end; gap: 36px; }
+.sh h2 { font-size: 58px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: #1A1A18; }
+.sh .meta { font-size: 24px; font-weight: 500; line-height: 1.3; color: #55554F; margin-bottom: 10px; white-space: nowrap; }
+
+/* 본문 자리: 머리와 꼬리 사이 */
+.bd { position: absolute; left: 120px; top: 196px; width: 1680px; height: 622px; display: flex; flex-direction: column; gap: 26px; }
+.bd.c { justify-content: center; }
+
+/* 꼬리: 짧은 포인트 컬러 선과 설명 문장 */
+.nl { position: absolute; left: 120px; top: 850px; width: 72px; height: 4px; background: #F0591E; }
+.cap { position: absolute; left: 120px; top: 874px; width: 1500px; font-size: 30px; line-height: 1.5; color: #3A3A36; }
+.src { position: absolute; right: 120px; bottom: 34px; font-size: 17px; line-height: 1.3; color: #8A8A84; text-align: right; }
+
+/* 알약 노드: 모델 · 에이전트(주황), 하니스 장치(회색), 외부 자원(검은 테두리), 입출력(회색 테두리), 나중에 붙는 것(점선) */
+.n { box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 256px; padding: 14px 30px; min-height: 72px; text-align: center; }
+.n p { font-size: 24px; font-weight: 500; line-height: 1.25; color: #1A1A18; }
+.n p small { display: block; font-size: 19px; font-weight: 400; color: #55554F; margin-top: 2px; }
+.n.b { background: #F0591E; }
+.n.b p { font-weight: 700; }
+.n.b p small { color: #3A1A0A; }
+.n.w { background: #EDEDEA; border: 2px solid #8A8A84; }
+.n.pe { background: #EDEDEA; border: 2px solid #1A1A18; }
+.n.pu { background: #D9D9D3; }
+.n.lt { background: #DCDCD6; border: 2px dashed #8A8A84; }
+.n.lt p { color: #55554F; }
+.n.sm { min-height: 52px; padding: 8px 22px; }
+.n.sm p { font-size: 21px; }
+
+/* 흐름: 노드를 화살표로 잇는 가로줄 */
+.flow { display: flex; align-items: center; gap: 0; }
+.flow > .n { flex: 0 1 auto; }
+.ar { flex: 0 0 auto; width: 64px; height: 2px; background: #1A1A18; position: relative; margin: 0 10px; }
+.ar::after { content: ''; position: absolute; right: -2px; top: -7px; border: 8px solid transparent; border-left: 13px solid #1A1A18; border-right: 0; }
+.ar.lg { width: 110px; }
+.ar.both::before { content: ''; position: absolute; left: -2px; top: -7px; border: 8px solid transparent; border-right: 13px solid #1A1A18; border-left: 0; }
+.ar.dash { background: none; border-top: 2px dashed #8A8A84; height: 0; }
+.ar.dash::after { border-left-color: #8A8A84; top: -9px; }
+.al { font-size: 19px; line-height: 1.3; color: #55554F; text-align: center; }
+
+/* 세로 흐름 */
+.vflow { display: flex; flex-direction: column; align-items: flex-start; }
+.ard { width: 2px; height: 30px; background: #1A1A18; position: relative; margin: 6px 0 14px 80px; }
+.ard::after { content: ''; position: absolute; left: -7px; bottom: -2px; border: 8px solid transparent; border-top: 13px solid #1A1A18; border-bottom: 0; }
+
+/* 칸 */
+.row { display: flex; gap: 28px; }
+.row > * { flex: 1 1 0; min-width: 0; }
+.col { display: flex; flex-direction: column; gap: 18px; }
+.card { box-sizing: border-box; border: 2px solid #8A8A84; border-radius: 28px; padding: 26px 30px; background: #EDEDEA; }
+.card.k { border-color: #1A1A18; }
+.card.o { border: 3px solid #F0591E; }
+.card.f { background: #E2E2DD; border-color: transparent; }
+.card h3 { font-size: 28px; font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
+.card h3 .tag { font-size: 19px; font-weight: 500; color: #B8380A; margin-left: 10px; }
+.card .lab { font-size: 19px; font-weight: 500; color: #B8380A; letter-spacing: .02em; margin-bottom: 6px; }
+.card p, .card li { font-size: 23px; line-height: 1.45; color: #2A2A27; }
+.card ul { padding-left: 1.1em; }
+.card li + li { margin-top: 4px; }
+.card .num { font-size: 64px; font-weight: 700; line-height: 1; color: #F0591E; letter-spacing: -0.02em; margin: 4px 0 10px; }
+
+/* 곁들임: 점선 상자 */
+.aside { box-sizing: border-box; border: 2px dashed #8A8A84; background: #E4E4DF; border-radius: 22px; padding: 16px 26px; display: flex; gap: 18px; align-items: baseline; }
+.aside .lab { font-size: 19px; font-weight: 700; color: #55554F; white-space: nowrap; }
+.aside p { font-size: 22px; line-height: 1.45; color: #3A3A36; }
+.warn { border-color: #F0591E; background: #F3E2D8; }
+.warn .lab { color: #B8380A; }
+
+/* 표 */
+.tbl { width: 100%; border-collapse: collapse; font-size: 23px; line-height: 1.35; }
+.tbl th { text-align: left; font-weight: 700; font-size: 20px; color: #55554F; padding: 10px 16px; border-bottom: 2px solid #1A1A18; }
+.tbl td { padding: 14px 16px; border-bottom: 1px solid #C4C4BE; vertical-align: top; color: #2A2A27; }
+.tbl td:first-child { font-weight: 700; color: #1A1A18; white-space: nowrap; }
+.tbl tr.hi td { background: #F3E2D8; }
+/* 열이 많은 표(일곱 갈래 지도) */
+.tbl.sm { font-size: 21px; }
+.tbl.sm td:nth-child(2), .tbl.sm td:nth-child(5), .tbl.sm td:nth-child(6) { white-space: nowrap; }
+.tbl.sm td:nth-child(4) { color: #55554F; }
+.tbl .r { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* 큰 수치 */
+.stat .v { font-size: 92px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: #1A1A18; }
+.stat .v.o { color: #F0591E; }
+.stat .k { font-size: 22px; line-height: 1.35; color: #55554F; margin-top: 10px; }
+
+/* 파일 트리 */
+.tree { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 22px; line-height: 1.6; color: #1A1A18; white-space: pre; }
+.tree i { font-style: normal; color: #8A8A84; }
+.tree b { color: #B8380A; font-weight: 600; }
+
+/* 칩 */
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip { font-size: 21px; line-height: 1; padding: 12px 20px; border-radius: 99px; border: 2px solid #8A8A84; color: #2A2A27; }
+.chip.b { background: #F0591E; border-color: #F0591E; font-weight: 700; color: #1A1A18; }
+.chip.pu { background: #D9D9D3; border-color: #D9D9D3; }
+
+/* 표지 */
+section.cover { padding: 108px 120px; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .kicker, .cover .by { font-size: 26px; font-weight: 500; line-height: 1.3; color: #55554F; }
+.cover .tl { display: flex; flex-direction: column; gap: 32px; }
+.cover .bar { width: 180px; height: 6px; background: #F0591E; }
+.cover h1 { font-size: 126px; font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; color: #1A1A18; }
+.cover .sub { font-size: 36px; line-height: 1.4; color: #55554F; }
+.keys { display: flex; gap: 40px; margin-top: 16px; }
+.key { display: flex; align-items: center; gap: 14px; }
+.sw { width: 56px; height: 30px; border-radius: 15px; box-sizing: border-box; }
+.sw.b { background: #F0591E; } .sw.pu { background: #D9D9D3; } .sw.pe { border: 2px solid #1A1A18; } .sw.w { border: 2px solid #8A8A84; } .sw.lt { background: #DCDCD6; border: 2px dashed #8A8A84; }
+.key p { font-size: 24px; line-height: 1.3; color: #3A3A36; }
+
+/* 장 표지: 큰 장 번호, 분야, 사례 이름, 수치 */
+section.div { padding: 108px 120px; display: flex; flex-direction: column; justify-content: space-between; }
+.div .no { font-size: 30px; font-weight: 700; color: #F0591E; letter-spacing: .04em; }
+.div .tl { display: flex; flex-direction: column; gap: 26px; }
+.div .bar { width: 120px; height: 6px; background: #F0591E; }
+.div .field { font-size: 34px; font-weight: 500; color: #55554F; }
+.div h1 { font-size: 104px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+.div .sub { font-size: 34px; line-height: 1.4; color: #3A3A36; max-width: 1500px; }
+.div .facts { display: flex; gap: 64px; }
+.div .facts .v { font-size: 56px; font-weight: 700; line-height: 1; }
+.div .facts .k { font-size: 21px; color: #55554F; margin-top: 8px; }
+.div .repo { font-size: 22px; color: #55554F; }
+
+/* 맺음 */
+.big { font-size: 84px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.big em { font-style: normal; color: #F0591E; }
+
+/* 점 격자(도구 263개) */
+.dots { display: grid; grid-template-columns: repeat(21, 22px); gap: 9px; }
+.dots i { width: 22px; height: 22px; border-radius: 50%; background: #C9C9C3; }
+.dots i.on { background: #F0591E; }
+/* 인쇄: 장 표지도 표지처럼 flex로 */
+@media print { #stage > section.div { display: flex; } }
+</style>

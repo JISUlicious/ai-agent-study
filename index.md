@@ -25,6 +25,11 @@
 | [docs/harness-extension-cases-mcp-skills.md](docs/harness-extension-cases-mcp-skills.md) | MCP · Skills · 커스텀 명령 · plugin 활용 사례(analysis-docs 조사에서 16건 선별), 전제 변경 4건(Codex plugin, Claude Code mod, Antigravity plugin 5요소, Grok Build .claude-plugin), 해석 · 공백 |
 | [docs/harness-extension-popular.md](docs/harness-extension-popular.md) | 확장 지점별 인기 · SNS 화제 사례(GitHub 스타 · HN 점수)와 화제가 된 사고 · 보안 · 약관 사건, 인기에서 보이는 것(ai-wiki 요청 38 원문) |
 | [docs/harness-skill-scripts-mcp.md](docs/harness-skill-scripts-mcp.md) | skill에 로컬 스크립트를 넣어 쓰는 사례(용도별)와 skill + MCP 세트 배포 사례, 하니스별 실행 · 의존 선언 방식, MCP 대신 스크립트 찬반, ClawHub 악성 skill 방식 |
+| [docs/skill-mcp-deck.md](docs/skill-mcp-deck.md) | 발표 "엑셀부터 Blender까지"의 구현 방식 일곱 갈래로 짠 쪽별 구성안(본문 41쪽 + 부록 4쪽), 만드는 방식, HTML · PDF 초안 |
+| [docs/skill-mcp-talk-plan.md](docs/skill-mcp-talk-plan.md) | 사례로 짤 새 발표 "엑셀부터 Blender까지"의 인터뷰 답, 정한 것과 대안, 구현 방식별 장 구성안(일곱 갈래)과 재구성 근거, 9장 자료 분석, 화면을 띄우는 skill 비교 |
+| [docs/skill-mcp-creative-cases.md](docs/skill-mcp-creative-cases.md) | skill · MCP 독창 활용 사례 31건(앱 수준 skill, 하니스 이식, 배포 · 확장, MCP 독창 사례, 개발 밖 분야), 패턴 7개, 분야별 대표, 두 답을 합친 방법과 뺀 것(ai-wiki 요청 39 · analysis-docs). 보드 "Skill · MCP 독창 사례" |
+| [docs/sources/ai-wiki-req39-skill-mcp-cases.md](docs/sources/ai-wiki-req39-skill-mcp-cases.md) | ai-wiki 요청 39(skill · MCP 사례) 답 사본 |
+| [docs/sources/analysis-docs-skill-mcp-cases.md](docs/sources/analysis-docs-skill-mcp-cases.md) | analysis-docs의 Skills · MCP 독창 사례 구현 구조 사본(1/2, 2/2는 [-2](docs/sources/analysis-docs-skill-mcp-cases-2.md)) |
 | [docs/harness-builtin-integration.md](docs/harness-builtin-integration.md) | skill · MCP가 하니스 내장 기능(훅 · 승인 · 태스크 · 압축 · 상태줄 · 패널 · 파일 뷰어 · MCP Apps)과 맞물리는 사례, 연동 패턴 5종(호출 · 트리거 · UI 차용 · 대체 · 기록 읽기), 하니스별 개방도 |
 | [docs/harness-architecture.md](docs/harness-architecture.md) | 하니스의 추상 구조: 시스템 지도(세션 · 루프 단계 사이 hook 지점 · 백그라운드 실행기 · 미리보기 · 도구 레지스트리 · plugin)와 턴 흐름별 hook 시점(별도 화이트보드) |
 | [docs/harness-vs-lecture-structure.md](docs/harness-vs-lecture-structure.md) | 에이전트 구성요소 슬라이드 · "LLM에서 AI Agent로" 덱의 최종 구조에 없는 하니스 사용자 기능(사람 쪽 접점 · 세션 바깥 실행 · 확장 포장)과 단위가 다른 것 |
@@ -32,6 +37,7 @@
 | [docs/agent-eval-observability.md](docs/agent-eval-observability.md) | 구현 바깥에서 다룰 평가 · 관측성: 채점 계층과 상태 변화, 궤적 평가 논쟁, 벤치마크 함정, LLM 판정 한계, 비결정성, 효율, 안전, trace 구조 · 도구 · 운영 실패 → 평가셋 루프, 위키 공백, 덱 확장 후보, 세 갈래 별도 발표 구성안(ai-wiki 요청 39), 웹 보완(OTel GenAI 규약 · 관측 도구 · Claude Code 관측 기능 · 마스킹 · 프롬프트 레지스트리) |
 | [docs/agent-in-use-observation.md](docs/agent-in-use-observation.md) | 사람이 에이전트를 쓰면서 보는 것: "직접 읽어라"는 주장(Anthropic, Böckeler, Hashimoto 등), 관행(diff · 승인 · steer · 되감기 · plan · 비용), 읽기의 한계, 자율성 쪽 주장과 위험 사례(ai-wiki 요청 40), 웹 보완(인물 원문 · 실제 사고 · 사람을 잰 연구) |
 | [docs/eval-observation-lecture-plan.md](docs/eval-observation-lecture-plan.md) | 강의 "만든 다음: AI Agent 평가와 관찰" 기획안: 개요, 인터뷰 결정, 핵심 메시지, 수치 원칙, 30쪽 구성(장별 예시 · 근거), 대안, 남은 결정 |
+| [docs/sources/ai-wiki-req45-skill-mcp-deck-factcheck.md](docs/sources/ai-wiki-req45-skill-mcp-deck-factcheck.md) | ai-wiki 요청 45 원 답변 사본: 구현 방식별 덱에 새로 넣은 사실 확인 |
 | [docs/hosting.md](docs/hosting.md) | 정적 페이지를 주소로 공개하는 방법과 대안 |
 
 작업 기록은 [logs.md](logs.md)에 있습니다.
