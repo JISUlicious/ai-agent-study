@@ -1,5 +1,6 @@
 # 작업 기록
 
+- 2026-12-10: 사용자 요청으로 "엑셀부터 Blender까지" HTML 덱을 아티팩트로 올림(비공개) (→ docs/skill-mcp-deck.md)
 - 2026-12-10: 사용자 선택으로 덱의 새 사실을 ai-wiki 요청 45로 확인하고, 위키에 없는 항목은 저장소에서 다시 봄. LLM Wiki 표현, CLI + Skill 문구, Marketing Skills 69개, Composio 수치를 고치고 PDF를 다시 내보냄 (→ docs/skill-mcp-talk-plan.md, docs/sources/ai-wiki-req45-skill-mcp-deck-factcheck.md)
 - 2026-12-10: 사용자 요청으로 덱 7쪽 일곱 갈래 표에 갈래별 보조 사례 열을 더하고 PDF를 다시 내보냄 (→ docs/skill-mcp-deck.md)
 - 2026-12-10: 사용자 제안으로 발표 장을 분야별에서 구현 방식 일곱 갈래(문서 중심 · 스크립트 탑재 · 앱 탑재 · CLI 연동 Skill, API 연동 · 앱 조종 MCP, 결합)로 다시 나누고 덱을 45쪽으로 다시 만듦. LLM Wiki · Archify를 대표로 넣고 claude-seo 확장 11종의 MCP · 스크립트 구분을 확인함 (→ docs/skill-mcp-talk-plan.md, docs/skill-mcp-deck.md)

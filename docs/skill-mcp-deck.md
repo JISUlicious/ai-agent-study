@@ -6,6 +6,7 @@
 
 - 2026-12-09: 초안 완성. [skill-mcp-slides.html](../skill-mcp-slides.html), [skill-mcp-slides.pdf](../skill-mcp-slides.pdf) (본문 34쪽 + 부록 5쪽 = 39쪽).
 - 2026-12-10: 장을 구현 방식 일곱 갈래로 다시 나눔. 본문 41쪽 + 부록 4쪽 = 45쪽.
+- 2026-12-10: 사용자 요청으로 같은 HTML을 아티팩트 "엑셀부터 Blender까지"로 올림(비공개): https://claude.ai/artifact/6oMmPsTEawfEvMpVNbLrWA . 아티팩트 규칙에 따라 `<meta name="claude:search">`를 더했습니다. 덱을 고치면 `build.py` 실행 후 같은 아티팩트에 다시 올립니다.
 - 2026-12-10: 재구성 때 새로 넣은 사실을 ai-wiki 요청 45로 확인하고 고침(→ talk-plan "사실 확인 (요청 45)"). 분야별 판에 있던 수치 전체를 다시 확인한 것은 아닙니다. 사례 화면 이미지 대신 도식을 썼습니다.
 
 ## 만드는 방식
@@ -88,6 +89,7 @@
 
 ## 변경 이력
 
+- 2026-12-10: HTML 덱을 아티팩트로 올리고 링크를 적음
 - 2026-12-10: 요청 45 확인으로 9 · 19 · 21 · 31쪽 문구를 고침(LLM Wiki 출처와 표현, CLI + Skill, Marketing Skills 69개, Composio 앱 1,000개 이상)
 - 2026-12-10: 사용자 요청("보조 사례들을 표에 같이 보여줘")으로 7쪽 일곱 갈래 표에 보조 사례 열을 더함. 06의 보조 사례는 본문 꼬리 문장에만 있던 Unity · Ableton · Ghidra
 - 2026-12-10: 장을 구현 방식 일곱 갈래로 다시 나눔(본문 41쪽 + 부록 4쪽 = 45쪽). LLM Wiki · Archify · Cloudflare 쪽 추가, claude-seo를 결합 장으로, 검토 화면을 03으로, 리허설 60초

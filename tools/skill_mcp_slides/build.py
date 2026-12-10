@@ -550,6 +550,7 @@ html = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>엑셀부터 Blender까지</title>
+<meta name="claude:search" content="Agent Skills와 MCP 활용 사례를 구현 방식 일곱 갈래로 나눠 소개하는 45쪽 발표 슬라이드입니다. 키보드나 버튼으로 넘기고, 목록 · 펜 · 리허설 타이머를 쓸 수 있습니다. 밝은 회색 바탕에 주황 포인트, 알약 모양 노드 도식과 표로 구성된 HTML 덱입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
