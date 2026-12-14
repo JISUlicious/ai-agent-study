@@ -1,5 +1,6 @@
 # 작업 기록
 
+- 2026-12-14: 새 덱 "최신 AI 에이전트 구성요소 둘러보기" 기획 문서 작성 (→ docs/agent-components-walkthrough-plan.md)
 - 2026-11-26: 목차대로 슬라이드 35쪽 작성, agent-evo-graph 덱 디자인 사용 (→ docs/agent-presentation-outline.md)
 - 2026-11-26: 1시간 · 초중급 엔지니어(웹, ML, 제조) 조건으로 발표 목차 35쪽 작성 (→ docs/agent-presentation-outline.md)
 - 2026-12-04: 사용자 선택(1안)으로 "LLM에서 AI Agent로" hooks · sandbox · 범용 에이전트 장에 model hook(context → model hook → LLM)을 더하고 HTML · PDF를 다시 만듦 (→ docs/llm-to-ai-agent-deck.md)
