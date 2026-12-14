@@ -1,5 +1,6 @@
 # 작업 기록
 
+- 2026-12-14: 사용자 결정으로 새 덱 순서를 B안(핵심 → 확장 → 루프 바깥)으로 바꿈 (→ docs/agent-components-walkthrough-plan.md)
 - 2026-12-14: 새 덱 "최신 AI 에이전트 구성요소 둘러보기" 기획 문서 작성 (→ docs/agent-components-walkthrough-plan.md)
 - 2026-11-26: 목차대로 슬라이드 35쪽 작성, agent-evo-graph 덱 디자인 사용 (→ docs/agent-presentation-outline.md)
 - 2026-11-26: 1시간 · 초중급 엔지니어(웹, ML, 제조) 조건으로 발표 목차 35쪽 작성 (→ docs/agent-presentation-outline.md)
