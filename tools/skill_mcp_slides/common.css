@@ -1,7 +1,7 @@
 <style>
 :root { --s: 1; --accent: #F0591E; }
 * { margin: 0 }
-html, body { height: 100%; }
+html, body { height: 100%; overscroll-behavior: none; } /* 확대한 채 끌 때 당겨서 새로고침이 걸리지 않게 */
 body { background: #2B2B28; overflow: hidden; font: 32px/1.2 sans-serif; }
 /* 슬라이드, 펜 층, 리허설 선은 같은 1920×1080 자리에 같은 배율로 겹친다 */
 #stage, #ink, #rh { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform: scale(var(--s)); }

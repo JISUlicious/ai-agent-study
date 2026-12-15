@@ -25,10 +25,15 @@
 | [docs/harness-extension-cases-mcp-skills.md](docs/harness-extension-cases-mcp-skills.md) | MCP · Skills · 커스텀 명령 · plugin 활용 사례(analysis-docs 조사에서 16건 선별), 전제 변경 4건(Codex plugin, Claude Code mod, Antigravity plugin 5요소, Grok Build .claude-plugin), 해석 · 공백 |
 | [docs/harness-extension-popular.md](docs/harness-extension-popular.md) | 확장 지점별 인기 · SNS 화제 사례(GitHub 스타 · HN 점수)와 화제가 된 사고 · 보안 · 약관 사건, 인기에서 보이는 것(ai-wiki 요청 38 원문) |
 | [docs/harness-skill-scripts-mcp.md](docs/harness-skill-scripts-mcp.md) | skill에 로컬 스크립트를 넣어 쓰는 사례(용도별)와 skill + MCP 세트 배포 사례, 하니스별 실행 · 의존 선언 방식, MCP 대신 스크립트 찬반, ClawHub 악성 skill 방식 |
-| [docs/skill-mcp-deck.md](docs/skill-mcp-deck.md) | 발표 "엑셀부터 Blender까지"의 구현 방식 일곱 갈래로 짠 쪽별 구성안(본문 41쪽 + 부록 4쪽), 만드는 방식, HTML · PDF 초안 |
+| [docs/skill-mcp-deck.md](docs/skill-mcp-deck.md) | 발표 "AI 에이전트 활용"(옛 제목 "엑셀부터 Blender까지")의 구현 방식 일곱 갈래로 짠 쪽별 구성안(본문 41쪽 + 부록 4쪽), 만드는 방식, HTML · PDF 초안, 07 대표 후보 조사와 n8n 교체 |
+| [docs/demo-screenshots.md](docs/demo-screenshots.md) | 덱 주요 사례의 동작 예시 그림(`docs/demo-shots/`): 그림별 출처, 정한 것, 덱에 넣기 전 확인할 것, 설치 위치 |
 | [docs/skill-mcp-talk-plan.md](docs/skill-mcp-talk-plan.md) | 사례로 짤 새 발표 "엑셀부터 Blender까지"의 인터뷰 답, 정한 것과 대안, 구현 방식별 장 구성안(일곱 갈래)과 재구성 근거, 9장 자료 분석, 화면을 띄우는 skill 비교 |
 | [docs/skill-mcp-creative-cases.md](docs/skill-mcp-creative-cases.md) | skill · MCP 독창 활용 사례 31건(앱 수준 skill, 하니스 이식, 배포 · 확장, MCP 독창 사례, 개발 밖 분야), 패턴 7개, 분야별 대표, 두 답을 합친 방법과 뺀 것(ai-wiki 요청 39 · analysis-docs). 보드 "Skill · MCP 독창 사례" |
 | [docs/sources/ai-wiki-req39-skill-mcp-cases.md](docs/sources/ai-wiki-req39-skill-mcp-cases.md) | ai-wiki 요청 39(skill · MCP 사례) 답 사본 |
+| [docs/sources/ai-wiki-cli-skill-examples.md](docs/sources/ai-wiki-cli-skill-examples.md) | ai-wiki 답 사본: CLI와 Skill을 함께 제공하는 사례 5개 + 예비 1개(2026-12-15) |
+| [docs/sources/ai-wiki-n8n-mcp-db-location.md](docs/sources/ai-wiki-n8n-mcp-db-location.md) | ai-wiki 답 사본: n8n-mcp 노드 · 템플릿 DB 위치와 플러그인이 등록하는 서버(2026-12-15) |
+| [docs/sources/ai-wiki-gws-human-or-agent.md](docs/sources/ai-wiki-gws-human-or-agent.md) | ai-wiki 답 사본: Google Workspace CLI(gws)의 대상(사람 · 에이전트), 출력, 인증, 에이전트 기능(2026-12-15) |
+| [docs/sources/ai-wiki-cloudflare-mcp-token-table.md](docs/sources/ai-wiki-cloudflare-mcp-token-table.md) | ai-wiki 답 사본: cloudflare/mcp README 토큰 비교 표 수치의 의미와 결과 크기 상한(2026-12-15) |
 | [docs/sources/analysis-docs-skill-mcp-cases.md](docs/sources/analysis-docs-skill-mcp-cases.md) | analysis-docs의 Skills · MCP 독창 사례 구현 구조 사본(1/2, 2/2는 [-2](docs/sources/analysis-docs-skill-mcp-cases-2.md)) |
 | [docs/harness-builtin-integration.md](docs/harness-builtin-integration.md) | skill · MCP가 하니스 내장 기능(훅 · 승인 · 태스크 · 압축 · 상태줄 · 패널 · 파일 뷰어 · MCP Apps)과 맞물리는 사례, 연동 패턴 5종(호출 · 트리거 · UI 차용 · 대체 · 기록 읽기), 하니스별 개방도 |
 | [docs/harness-architecture.md](docs/harness-architecture.md) | 하니스의 추상 구조: 시스템 지도(세션 · 루프 단계 사이 hook 지점 · 백그라운드 실행기 · 미리보기 · 도구 레지스트리 · plugin)와 턴 흐름별 hook 시점(별도 화이트보드) |

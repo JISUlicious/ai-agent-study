@@ -27,8 +27,11 @@ function go(i) {
   /* 샌드박스 미리보기(origin null)에서는 주소를 바꿀 수 없어 SecurityError가 나므로 실패해도 넘어간다 */
   if (location.hash !== '#' + (cur + 1)) { try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {} }
 }
+/* 손가락 확대(핀치 줌)에도 배율이 따라 바뀌지 않도록, 확대와 무관한 레이아웃 뷰포트 크기(clientWidth · clientHeight)로 맞춘다.
+   innerWidth는 모바일에서 확대한 만큼 줄어들어, 확대하자마자 슬라이드가 다시 작아졌다 */
 function fit() {
-  const s = Math.min(innerWidth / W, innerHeight / H) * 0.96;
+  const de = document.documentElement;
+  const s = Math.min(de.clientWidth / W, de.clientHeight / H) * 0.96;
   document.documentElement.style.setProperty('--s', s.toFixed(4));
 }
 /* 목록: 장마다 제목(표지는 h1, 나머지는 h2) */

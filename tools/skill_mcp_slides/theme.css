@@ -65,6 +65,12 @@ code, .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; 
 .card li + li { margin-top: 4px; }
 .card .num { font-size: 64px; font-weight: 700; line-height: 1; color: #F0591E; letter-spacing: -0.02em; margin: 4px 0 10px; }
 
+/* 크게 보이는 두 칸(Skill과 MCP의 역할) */
+.card.big2 { padding: 40px 44px; }
+.card.big2 h3 { font-size: 44px; margin-bottom: 16px; }
+.card.big2 .lab { font-size: 24px; }
+.card.big2 p { font-size: 30px; }
+
 /* 곁들임: 점선 상자 */
 .aside { box-sizing: border-box; border: 2px dashed #8A8A84; background: #E4E4DF; border-radius: 22px; padding: 16px 26px; display: flex; gap: 18px; align-items: baseline; }
 .aside .lab { font-size: 19px; font-weight: 700; color: #55554F; white-space: nowrap; }
@@ -136,4 +142,6 @@ section.div { padding: 108px 120px; display: flex; flex-direction: column; justi
 .dots i.on { background: #F0591E; }
 /* 인쇄: 장 표지도 표지처럼 flex로 */
 @media print { #stage > section.div { display: flex; } }
+/* 동작 예시 그림 (2026-12-15) */
+.shot { display: block; box-sizing: border-box; align-self: center; flex: 0 0 auto; border-radius: 18px; border: 2px solid #C9C9C3; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
 </style>
