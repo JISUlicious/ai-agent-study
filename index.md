@@ -34,6 +34,8 @@
 | [docs/sources/ai-wiki-n8n-mcp-db-location.md](docs/sources/ai-wiki-n8n-mcp-db-location.md) | ai-wiki 답 사본: n8n-mcp 노드 · 템플릿 DB 위치와 플러그인이 등록하는 서버(2026-12-15) |
 | [docs/sources/ai-wiki-gws-human-or-agent.md](docs/sources/ai-wiki-gws-human-or-agent.md) | ai-wiki 답 사본: Google Workspace CLI(gws)의 대상(사람 · 에이전트), 출력, 인증, 에이전트 기능(2026-12-15) |
 | [docs/sources/ai-wiki-cloudflare-mcp-token-table.md](docs/sources/ai-wiki-cloudflare-mcp-token-table.md) | ai-wiki 답 사본: cloudflare/mcp README 토큰 비교 표 수치의 의미와 결과 크기 상한(2026-12-15) |
+| [docs/sources/ai-wiki-gws-generate-skills.md](docs/sources/ai-wiki-gws-generate-skills.md) | ai-wiki 답 사본: `gws generate-skills`의 매시간 PR 생성, ClawHub 배포, 로컬 실행 옵션, Discovery 캐시(2026-12-15) |
+| [docs/sources/ai-wiki-clawhavoc-factcheck.md](docs/sources/ai-wiki-clawhavoc-factcheck.md) | ai-wiki 답 사본: ClawHub 악성 Skill(ClawHavoc 341 → 824개) 원 출처 · 정의, 'Twitter' Skill 출처, Cisco · Snyk 사례(2026-12-15) |
 | [docs/sources/analysis-docs-skill-mcp-cases.md](docs/sources/analysis-docs-skill-mcp-cases.md) | analysis-docs의 Skills · MCP 독창 사례 구현 구조 사본(1/2, 2/2는 [-2](docs/sources/analysis-docs-skill-mcp-cases-2.md)) |
 | [docs/harness-builtin-integration.md](docs/harness-builtin-integration.md) | skill · MCP가 하니스 내장 기능(훅 · 승인 · 태스크 · 압축 · 상태줄 · 패널 · 파일 뷰어 · MCP Apps)과 맞물리는 사례, 연동 패턴 5종(호출 · 트리거 · UI 차용 · 대체 · 기록 읽기), 하니스별 개방도 |
 | [docs/harness-architecture.md](docs/harness-architecture.md) | 하니스의 추상 구조: 시스템 지도(세션 · 루프 단계 사이 hook 지점 · 백그라운드 실행기 · 미리보기 · 도구 레지스트리 · plugin)와 턴 흐름별 hook 시점(별도 화이트보드) |

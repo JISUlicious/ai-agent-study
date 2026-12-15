@@ -349,9 +349,10 @@ P("명령 생성", M,
 P("Skill 자동 생성", M,
   flow('<div class="col" style="flex:0 0 360px">' + n("CLI 명령 메타데이터", "w") + n("<code>personas.toml</code> · <code>recipes.toml</code>", "w") + "</div>",
        AR, n("<code>gws generate-skills</code>", "pu", "GitHub Actions 매시간"), AR,
+       n("변경 시 PR", "pu", "병합 후 main 반영"), AR,
        '<div class="col" style="flex:0 0 420px">' + n("서비스 Skill 44개", "w") + n("페르소나 10개", "w") + n("레시피 41개", "w") + "</div>")
   + aside("제외", "위험한 메서드는 Skill 생성에서 제외: <code>drive files delete</code>, <code>emptyTrash</code>, <code>people batchDeleteContacts</code> 등", warn=True),
-  "CLI가 자기 Skill을 매시간 다시 생성해 CLI와 Skill 버전을 일치", src="workflow cron \"0 * * * *\"", center=True)
+  "매시간 Skill을 다시 생성하고, 바뀐 내용은 PR로 올려 CLI와 Skill 버전을 일치", src="generate-skills.yml: cron \"0 * * * *\", 변경 없으면 건너뜀, 변경 시 chore/sync-skills PR. 2026-12-15 확인", center=True)
 
 # ── 05. API 연동 MCP ──────────────────────────────────
 M = "API 연동 MCP"
@@ -363,9 +364,9 @@ P("Code Mode", M,
   flow(n("에이전트", "b"), AR, n("<code>search</code>", "pu", "JS로 API 명세 검색"), AR,
        n("<code>execute</code>", "pu", "JS로 <code>cloudflare.request()</code>"), AR, n("결과만 반환", "pe", "한 번에 약 6,000토큰 상한"))
   + '<div class="row" style="margin-top:30px">'
-  + '<div class="stat"><p class="v">약 200만</p><p class="k">OpenAPI 명세 원문(토큰)</p></div>'
-  + '<div class="stat"><p class="v">1,170,523</p><p class="k">엔드포인트마다 도구 하나(2,594개, 전체 스키마)</p></div>'
-  + '<div class="stat"><p class="v o">약 3,000</p><p class="k">Code Mode 도구 4개</p></div>'
+  + '<div class="stat"><p class="v">약 200만</p><p class="k">토큰(OpenAPI 명세 원문)</p></div>'
+  + '<div class="stat"><p class="v">1,170,523</p><p class="k">토큰(전체 도구 스키마)</p></div>'
+  + '<div class="stat"><p class="v o">약 3,000</p><p class="k">토큰(Code Mode 도구 4개)</p></div>'
   + "</div>",
   "도구를 모두 펼치지 않고, 명세는 서버에 둔 채 코드로 검색 · 호출.<br>여러 호출건을 묶어 하나의 코드로 작성하고 실행", src="앞의 두 값: cloudflare/mcp README 표. Code Mode 값: 2026-12-15 소스의 도구 4개 정의로 잰 근사", center=True)
 
@@ -407,7 +408,7 @@ D("07", M, "n8n-mcp + n8n-skills", "워크플로 자동화 도구 n8n의 노드 
   "github.com/czlonkowski/n8n-mcp · github.com/czlonkowski/n8n-skills")
 
 P("플러그인 구성", M,
-  flow(n("n8n-skills 플러그인", "pu", "Skill 15개 · hook"), AR,
+  flow(n("n8n-skills 플러그인", "pu", "Skill 15개"), AR,
        n("n8n-mcp 서버", "pe", "도구 29개"), AR,
        n("n8n 인스턴스", "w", "워크플로 · 실행 기록"))
   + '<div class="row" style="margin-top:30px">'
@@ -420,18 +421,17 @@ P("플러그인 구성", M,
   + aside("데이터", "노드 4,104개 · 템플릿 2,352개 DB를 미리 만들어 서버에 포함. 플러그인의 <code>mcp.json</code>은 개발자 호스팅 서버(api.n8n-mcp.com)를 등록하고, 로컬 실행(npx/Docker)도 가능"),
   "Skill은 작성 절차와 규칙, MCP는 노드 지식과 워크플로 조작", src="README · mcp.json · src/mcp/tools*.ts, 2026-12-11 확인. DB 수치 · 위치는 2026-12-15 확인")
 
-P("호출 시점의 Skill 연결", M,
+P("라우터 Skill과 선택적 hook", M,
   flow(n("워크플로 요청", "w"), AR, n("라우터 Skill", "pu", "<code>using-n8n-mcp-skills</code>"), ARL,
        '<div class="chips" style="flex:0 0 700px">' + "".join(
            f'<span class="chip pu">n8n-{x}</span>' for x in ["workflow-patterns", "node-configuration", "expression-syntax", "code-javascript", "validation-expert", "error-handling"])
        + '<span class="chip">외 8개</span></div>')
   + '<div class="row" style="margin-top:34px">'
-  + card("hook", text="세션 시작 때 라우터 Skill 주입. MCP 도구 7종 호출 직전에 맞는 Skill 안내(예: <code>n8n_create_workflow</code> 앞 패턴 Skill)")
+  + card("hook(선택)", lab="Claude Code · Codex 플러그인 설치 시에만", text="세션 시작 때 라우터 Skill 주입, MCP 도구 호출 전후에 맞는 Skill 안내(예: <code>n8n_create_workflow</code> 앞 패턴 Skill). 호출 차단 없음")
   + card("규칙", text="활성화 전 검증, 생성 · 수정 뒤 <code>n8n_get_workflow</code>로 연결 재확인, 비밀값은 자격 증명으로만")
   + card("평가", text="Skill별 평가 사례 68개 포함")
-  + "</div>"
-  + aside("보조 사례", "claude-seo: SEO 감사 Skill이 MCP 5종 · 스크립트 6종 확장과 서브에이전트 20개를 사용. Knowledge Work Plugins: <code>~~CRM</code> 같은 자리표시자를 회사 MCP로 연결"),
-  "Skill이 MCP 도구의 사용 절차를 안내하고, hook이 호출 시점에 Skill을 연결")
+  + "</div>",
+  "Skill이 MCP 도구의 사용 절차를 안내. hook은 플러그인 설치 시 더해지는 선택 기능", src="README · hooks/hooks.json, 2026-12-15 확인. Claude.ai에 Skill만 올리면 hook 없이 설명 기반으로 동작", center=True)
 
 P("n8n 워크플로 화면", M,
   '<div class="row" style="align-items:center">'
@@ -449,32 +449,31 @@ P("판단 · 실행 · 지식의 위치", M,
   table(["구현 방향", "사례", "판단(글)", "실행(도구)", "지식"], [
       ["01", "LLM Wiki", "init · ingest · query · lint 지시문", "에이전트의 파일 편집", "쌓이는 <code>wiki/</code>"],
       ["02", "Archify", "라우터 SKILL.md", "<code>finalize</code> 검사 단계", "조건부 참고 문서 11개"],
-      ["03", "HyperFrames", "영상 문법 Skill", "CLI · 렌더러 · Studio", "블록 레지스트리"],
+      ["03", "HyperFrames", "영상 문법 Skill", "CLI · 렌더러 · Studio", "사전 정의된 장면 및 효과 에셋"],
       ["04", "Workspace CLI", "생성된 Skill 95개", "<code>gws</code> CLI", "Discovery 문서"],
       ["05", "Cloudflare", "에이전트가 쓰는 코드", "<code>search</code> · <code>execute</code>", "서버에 둔 API 명세"],
-      ["06", "Blender", "대화", "MCP + 앱 안 플러그인", "렌더 확인 · 에셋 검색"],
-      ["07", "n8n", "Skill 15개 + hook", "n8n-mcp 도구 29개", "노드 · 템플릿 DB"],
+      ["06", "Blender", "대화", "MCP + 앱 안 플러그인", "렌더 규칙 · 에셋 검색"],
+      ["07", "n8n", "Skill 15개", "n8n-mcp 도구 29개", "노드 · 템플릿 DB"],
   ]),
-  "판단은 문서에, 실행은 도구에. 구현 방향마다 다른 것은 도구의 위치")
+  "절차와 판단 근거는 문서, 실행은 스크립트와 MCP 도구")
 
 P("규모 대응 방식", M,
   '<div class="row">'
   + card("도구 검색", ["n8n: 노드 4,104개 → <code>search_nodes</code>", "Cloudflare: API 2,594개 → <code>search</code>"], cls="k", lab="도구가 많을 때")
-  + card("지식 검색", ["UI/UX Pro Max: CSV + BM25", "LLM Wiki: 색인 먼저, 커지면 검색 도구"], cls="k", lab="지식이 클 때")
-  + card("조건부 읽기", ["Archify: 참고 문서마다 읽을 조건", "K-Dense: 참조 문서 82개 중 고른 것만"], cls="k", lab="문서가 길 때")
-  + card("자동 생성", ["Workspace CLI: Skill 95개를 매시간", "명령도 Discovery로 실행 시점에"], cls="k", lab="자주 바뀔 때")
+  + card("지식 검색", ["LLM Wiki: 색인 먼저, 커지면 검색 도구", "HyperFrames: 장면 · 효과 에셋을 <code>catalog</code>로 검색", "Blender: 3D 에셋 검색"], cls="k", lab="지식이 클 때")
+  + card("조건부 읽기", ["Archify: 참고 문서마다 읽을 조건", "n8n: 라우터 Skill이 작업별 Skill 안내"], cls="k", lab="문서가 길 때")
+  + card("자동 생성", ["Workspace CLI: Skill 95개를 매시간 재생성 · PR", "명령도 Discovery로 실행 시점에"], cls="k", lab="자주 바뀔 때")
   + "</div>",
   "도구와 지식이 커질수록 필요한 것만 골라 컨텍스트에 포함", center=True)
 
-P("Skill의 단계적 확장", M,
-  flow(n("<code>index.md</code>만", "pu", "01 · 문서 중심"), AR,
-       n("검색 스크립트", "pu", "02 · 스크립트 탑재"), AR,
-       n("qmd CLI · MCP", "pe", "04 · 05 · 로컬 검색 엔진"), AR,
-       n("위키 MCP 서비스", "pe", "05 · 07 · 여러 사람이 함께"))
-  + '<div class="row" style="margin-top:34px">'
-  + card("원문의 권고", text="Karpathy의 LLM Wiki gist: 규모가 작을 때는 색인 파일로 충분. 커지면 qmd(CLI · MCP)나 직접 작성한 검색 스크립트를 골라 추가. 모두 선택 사항")
-  + card("발표자 구현", text="그래프 뷰어 스크립트, 대화 압축 전 기록을 남기는 hook, 서버 쪽 위키 에이전트를 MCP로 여는 설계 초안(2026-06)")
-  + "</div>",
+P("단계적 확장", M,
+  flow(n("Skill 문서화", "pu", "자주 하는 작업"), AR,
+       n("스크립트 추가", "pu", "규칙 · 반복 기능"), AR,
+       '<div class="col" style="flex:0 0 auto;gap:10px">'
+       + n("CLI · API 스크립트로 확장", "pe")
+       + '<p class="al" style="font-size:20px;color:#55554F;text-align:center">또는</p>'
+       + n("로컬 서버 · MCP 연결", "pe") + "</div>", AR,
+       n("외부 MCP 연결", "b")),
   "처음에는 문서로 시작하고, 한계가 생기는 지점에 도구를 추가", center=True)
 
 # ── 제작 사례 ─────────────────────────────────────────
@@ -491,40 +490,31 @@ P("xlsx와 MoNooNoM", M,
   "같은 엑셀 작업의 두 가지 구현: 파일 직접 수정과 같은 화면에서 함께 편집")
 
 P("MoNooNoM 구성", M,
-  '<div class="row" style="flex:0 0 auto">'
-  + '<div class="stat"><p class="v">한 달</p><p class="k">2026-11-04 ~ 12-02, 커밋 42개</p></div>'
-  + '<div class="stat"><p class="v">64개</p><p class="k">Skill 폴더 안 파일</p></div>'
-  + '<div class="stat"><p class="v">1.75만</p><p class="k">코드 줄 수(Python 서버 · 웹 화면 JS · 수식 엔진)</p></div>'
-  + "</div>"
-  + flow(n("원본 <code>.agents/skills/monoonom</code>", "pu", "Codex · Cursor · Gemini CLI 등이 읽음"), ARL,
-         '<div class="col" style="flex:0 0 640px">'
-         + n("<code>.claude/skills</code> 링크 → Claude Code", "w")
-         + n("<code>.claude-plugin</code> → plugin 마켓플레이스", "w")
-         + n("<code>npx skills add</code> → 여러 하니스", "w") + "</div>")
-  + aside("SKILL.md 두 벌", "이식용과 Claude Code용(<code>allowed-tools</code> 포함). Claude Code용은 스크립트로 생성"),
-  "Skill 폴더 하나에 웹앱 전체를 포함. 원본 하나를 링크와 생성으로 여러 하니스에 배포")
-
-P("MoNooNoM 평가", M,
-  '<div class="row" style="align-items:flex-start">'
-  + '<div style="flex:0 0 760px">' + table(["모델", "발동(10개)", "오발동 없음(10개)", "기대 항목(23개)"], [
-      ["Haiku", "5", "10", "12"], ["Sonnet", "8", "10", "21"], ["Opus", "8", "10", "21"]]) + "</div>"
-  + '<div class="col">'
-  + card("Skill 미사용 시", text="Haiku는 xlsx 안의 XML을 직접 수정하고, 확인 없이 원본 파일을 덮어씀", cls="o")
-  + card("권한 설정 문제", text="<code>allowed-tools</code> 때문에 Skill 호출이 권한 요청으로 바뀌어 <code>-p</code> 실행에서 조용히 거부됨", cls="o")
+  '<div class="row" style="align-items:center">'
+  + shot("monoonom.jpg", 470)
+  + '<style>.tight .card{padding:16px 24px}.tight .card h3{font-size:25px;margin-bottom:4px}.tight .card p{font-size:21px;line-height:1.38}</style>'
+  + '<div class="col tight" style="gap:12px">'
+  + card("문서", text="<code>SKILL.md</code>: 적은 호출로 끝내는 절차. <code>references/</code>: 명령 · 일괄 편집 형식 · 문제 해결", cls="k")
+  + card("에이전트 CLI", text="<code>xl.py</code>: <code>describe</code>로 한 번 보고, <code>apply</code>로 편집을 한 번에 전송", cls="k")
+  + card("내장 서버 스크립트", text="<code>scripts/server/</code>: 로컬 서버가 통합 문서를 보유. 사람과 에이전트의 편집을 순서대로 반영해 양쪽 화면에 전달", cls="k")
+  + card("OOXML 스크립트", text="<code>xlsx_io.py</code>: openpyxl로 xlsx 읽기 · 쓰기. 원본에 덧씌워 저장해 조건부 서식 · 이미지 · 매크로 유지", cls="k")
   + "</div></div>",
-  "Skill 미사용 시 원본 덮어쓰기, 권한 설정 하나로 Skill이 조용히 비활성화",
-  src="자체 평가 실행기, 2026-11-05, 모델별 1회")
+  "Skill 폴더 하나에 웹앱 전체를 포함", src="github.com/JISUlicious/monoonom, .agents/skills/monoonom, 2026-12-08 커밋 기준. 그림: 에이전트가 편집 중인 미리보기 화면")
 
 P("skill-creator 구성", M,
-  '<div class="row" style="align-items:center">'
-  + '<div class="card k" style="flex:0 0 900px"><div class="tree">'
-  + 'skill-creator/\n  <b>SKILL.md</b>          <i>485줄: 만들기 · 평가 · 개선 절차</i>\n  agents/           <i>서브에이전트 지시서 3개</i>\n    grader · comparator · analyzer\n  scripts/          <i>8개</i>\n    run_eval · run_loop · improve_description\n    aggregate_benchmark · generate_report · …\n  eval-viewer/      <i>결과를 보는 화면</i>'
+  '<div class="row eq" style="align-items:stretch">'
+  + '<style>.eq > .card{flex:1 1 0;min-width:0}</style><div class="card k"><div class="tree">'
+  + 'skill-creator/\n  <b>SKILL.md</b>          <i>만들기 · 평가 · 개선 절차</i>\n  agents/           <i>서브에이전트 지시서</i>\n    grader · comparator · analyzer\n  scripts/          <i>평가 · 설명 개선 · 패키징</i>\n    run_eval · run_loop · improve_description\n    aggregate_benchmark · package_skill · …\n  eval-viewer/      <i>결과를 보는 화면</i>\n  references/       <i>평가 파일 형식</i>'
   + "</div></div>"
-  + '<div class="col">'
-  + '<div class="stat"><p class="v o">18개</p><p class="k">파일</p></div>'
-  + '<div class="stat"><p class="v">약 5,650줄</p><p class="k">공개판(anthropics/skills) 기준</p></div>'
-  + "</div></div>",
-  "Skill을 만드는 Skill. 하위 에이전트 지시서, 평가 스크립트, 검토 화면까지 폴더 하나에 포함")
+  + card("주요 기능", items=["인터뷰로 의도를 정리해 <code>SKILL.md</code> 초안 작성",
+                          "테스트 질문을 Skill 있음 · 없음으로 동시 실행, 채점 · 벤치마크",
+                          "평가 뷰어에서 사람이 결과 검토 · 피드백",
+                          "피드백 반영 반복, 두 버전 블라인드 비교",
+                          "설명 문구 최적화로 발동 정확도 개선",
+                          "<code>.skill</code> 파일로 패키징"], cls="o")
+  + "</div>",
+  "Skill을 만드는 Skill. 하위 에이전트 지시서, 평가 스크립트, 검토 화면까지 폴더 하나에 포함",
+  src="anthropics/skills main, skill-creator 마지막 내용 변경 2026-03-06")
 
 P("평가 루프", M,
   '<p class="al" style="text-align:left;font-size:22px">품질 루프: 결과 개선 여부</p>'
@@ -558,15 +548,13 @@ P("작성 요령", M,
 # ── 맺음 ──────────────────────────────────────────────
 M = "맺음"
 P("내 업무 Skill 양식", M,
-  table(["칸", "적을 것", "예: 주간 매출 보고"], [
-      ["이름 · 설명", "무엇을 하고, 언제 불러야 하나", "주간 매출 엑셀을 요약해 보고서 초안을 만든다. \"이번 주 매출\" 요청에 쓴다"],
-      ["출력 형식", "결과물의 모양", "표 1개 + 세 줄 요약 + 차트 1개"],
-      ["절차", "순서대로 할 일", "파일 확인 → 지난주와 비교 → 이상치 표시 → 초안"],
-      ["판단 기준", "무엇을 보고 정하나", "전주 대비 ±20%는 이상치로 표시"],
-      ["필요한 도구", "글만? 스크립트? CLI? MCP?", "처음엔 글만. 반복되면 집계 스크립트, 사내 드라이브는 MCP"],
-      ["테스트 질문", "불려야 할 말과 아닌 말", "\"매출 요약해 줘\" / \"매출 파일 이름 바꿔 줘\""],
-  ]),
-  "skill-creator의 첫 질문(무엇 · 언제 · 출력 형식 · 테스트)을 출발점으로 칸을 채움. 도구 칸은 문서만으로 시작")
+  '<style>#cyc .flow > .n{flex:0 0 auto}#cyc .n p{white-space:nowrap}</style><div id="cyc" style="width:1359px;margin:0 auto">'
+  + flow(n("반복되는 에이전트 프롬프트 발생", "w"), AR, n("Skill 작성", "pu"), AR, n("MCP 작성", "lt", "기능이 더 필요하면"), AR, n("평가", "pu"), AR, n("Skill 배포", "b"))
+  + '<div style="position:relative;height:96px;margin:0 79px 0 196px;border:3px solid #8A8A84;border-top:none;border-radius:0 0 28px 28px">'
+  + '<span style="position:absolute;left:-13px;top:-14px;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:18px solid #8A8A84"></span>'
+  + '<p style="position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);background:#EDEDEA;padding:0 18px;font-size:24px;color:#3A3A36">다시 처음으로</p>'
+  + "</div></div>",
+  "반복되는 프롬프트에서 출발해 Skill 작성 · 평가 · 배포를 반복", center=True)
 
 _no[0] += 1
 slides.append(f"""<section id="s{_no[0]:02d}" class="step">
@@ -589,11 +577,13 @@ page("a1", "배포 · 이식", f"{MA} · A1",
 
 page("a2", "보안 주의", f"{MA} · A2",
      '<div class="row">'
-     + card("로컬 서버", ["Blender MCP 소켓: 인증 없음(README)", "MoNooNoM: URL 토큰", "HyperFrames Studio: <code>127.0.0.1</code> + Host 허용 목록"], cls="k")
+     + card("로컬 서버", ["Blender MCP 소켓: 인증 없음(README)", "HyperFrames Studio: <code>127.0.0.1</code> + Host 허용 목록"], cls="k")
      + card("코드 실행", ["Cloudflare workerd 취약점 5건(Check Point, 2026-08, 고쳐짐)", "앱 조종 MCP는 앱 안에서 임의 코드를 실행"], cls="k")
      + card("Skill의 바깥 연결", ["Archify: 생성마다 업데이트 확인, 업데이트 때 외부 <code>llms.txt</code> 절차를 따름", "모드 변경 요청 시 전역 <code>CLAUDE.md</code>에 직접 기록"], cls="k")
+     + card("악의적 지시문", ["외부 명령 실행을 유도하는 악성 지시사항이 포함된 Skill이 ClawHub에 다수 배포됨", "Skill 설치 및 실행 전에 반드시 검증 필요"], cls="o")
      + "</div>",
-     "로컬 서버, 코드 실행, 외부 연결은 편리한 만큼 보안 노출도 확대", center=True)
+     "로컬 서버, 코드 실행, 외부 연결, Skill 지시문은 편리한 만큼 보안 노출도 확대",
+     src="ClawHub 사례: Koi Security ClawHavoc 조사(2026-02), 2026-12-15 ai-wiki 확인", center=True)
 
 # ── 묶기 ──────────────────────────────────────────────
 common = (HERE / "common.css").read_text(encoding="utf-8")
@@ -605,7 +595,7 @@ html = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 에이전트 활용</title>
-<meta name="claude:search" content="Agent Skills와 MCP 활용 사례를 구현 방향 일곱 가지로 나눠 소개하는 47쪽 발표 슬라이드입니다. 키보드나 버튼으로 넘기고, 목록 · 펜 · 리허설 타이머를 쓸 수 있습니다. 밝은 회색 바탕에 주황 포인트, 알약 모양 노드 도식과 표로 구성된 HTML 덱입니다.">
+<meta name="claude:search" content="Agent Skills와 MCP 활용 사례를 구현 방향 일곱 가지로 나눠 소개하는 46쪽 발표 슬라이드입니다. 키보드나 버튼으로 넘기고, 목록 · 펜 · 리허설 타이머를 쓸 수 있습니다. 밝은 회색 바탕에 주황 포인트, 알약 모양 노드 도식과 표로 구성된 HTML 덱입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
