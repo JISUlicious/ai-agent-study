@@ -1,5 +1,6 @@
 # 작업 기록
 
+- 2026-12-15: 사용자 요청으로 analysis-docs의 "ADK 프롬프트 파이프라인" 덱(43쪽)을 HTML · PDF로 추가. PDF는 헤드리스 Chrome으로 인쇄 (→ README.md, adk-prompt-pipeline-slides.html)
 - 2026-12-15: 덱 부록 A2 "스킬" 표기를 "Skill"로 맞춤, PDF · 아티팩트 갱신 (→ docs/skill-mcp-deck.md)
 - 2026-12-15: 덱 부록 A2 "악의적 지시문" 칸을 사용자 문구 두 줄로 줄이고 출처 줄을 맞춤, PDF · 아티팩트 갱신 (→ docs/skill-mcp-deck.md)
 - 2026-12-15: 덱 부록 A2에 "악의적 지시문" 칸 추가(ClawHub 악성 Skill 341 → 824개, Cisco 사례). 수치 · 출처는 ai-wiki로 확인해 초안 두 곳을 고침, PDF · 아티팩트 갱신 (→ docs/skill-mcp-deck.md, docs/sources/ai-wiki-clawhavoc-factcheck.md)
