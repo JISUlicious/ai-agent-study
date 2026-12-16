@@ -56,6 +56,8 @@
 | [docs/sources/ai-wiki-req46b-zhao-2026-setup.md](docs/sources/ai-wiki-req46b-zhao-2026-setup.md) | ai-wiki 요청 46 후속 원 답변 사본: Zhao 2026 실험 조건(모델 · 스캐폴드 · 벤치마크) |
 | [docs/sources/ai-wiki-req47-passk-factcheck.md](docs/sources/ai-wiki-req47-passk-factcheck.md) | ai-wiki 요청 47 원 답변 사본: pass@k · pass^k의 출처와 정의 |
 | [docs/sources/ai-wiki-req48-alphaeval-factcheck.md](docs/sources/ai-wiki-req48-alphaeval-factcheck.md) | ai-wiki 요청 48 원 답변 사본: AlphaEval 서지 · 수치 · 점수 의미 확인 |
+| [docs/sources/ai-wiki-req49-perry-factcheck.md](docs/sources/ai-wiki-req49-perry-factcheck.md) | ai-wiki 요청 49 원 답변 사본: Perry 외 연구 확인(위키에 없음)과 가까운 대안 |
+| [docs/sources/ai-wiki-req50-perry-ingest.md](docs/sources/ai-wiki-req50-perry-ingest.md) | ai-wiki 요청 50 원 답변 사본: Perry 외 · METR · Khalid 외 2026 ingest 결과(실험 방법, 결과, 단서) |
 | [docs/sources/ai-wiki-compaction-factcheck.md](docs/sources/ai-wiki-compaction-factcheck.md) | ai-wiki 답변 사본: "AI Agent 구성요소" 덱 53쪽 Compaction 개념의 사실 확인 |
 | [docs/sources/ai-wiki-goal-loop-factcheck.md](docs/sources/ai-wiki-goal-loop-factcheck.md) | ai-wiki 답변 사본: "AI Agent 구성요소" 덱 63쪽 Goal loop의 판정 방식(Claude Code hook, Ralph, 제품별 /goal) 확인 |
 | [docs/sources/ai-wiki-req45-skill-mcp-deck-factcheck.md](docs/sources/ai-wiki-req45-skill-mcp-deck-factcheck.md) | ai-wiki 요청 45 원 답변 사본: 구현 방식별 덱에 새로 넣은 사실 확인 |

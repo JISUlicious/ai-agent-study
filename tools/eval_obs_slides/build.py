@@ -318,34 +318,40 @@ P("비용과 지연", M,
   "토큰 단가 대신 과제당 비용. 턴 수, 캐시 적중률, 출력 길이가 결정 요인", center=True)
 
 P("단계별 제어 도구", M,
-  flow(n("요청", "w"), AR, n("가드레일", "b", "실행 중 즉시 차단"), AR, n("실행", "w"), AR,
-       n("평가기", "pu", "실행 후 검사"), style="justify-content:center")
+  flow(n("요청", "w"), AR, n("가드레일", "b", "실행 전/실행 중 즉시 차단"), AR, n("실행", "w"), AR,
+       n("사후 검사", "pu", "실행 결과 확인"), style="justify-content:center")
   + ex("PreToolUse hook으로 DROP TABLE 차단"),
-  "가드레일(실행 중 즉시 차단)과 평가기(실행 후 검사). 전편 hooks 장과 연결", center=True)
+  "실행 전/실행 중에는 가드레일로 즉시 차단, 실행 후에는 사후 검사로 결과 확인", center=True)
 
 P("운영 실패 → 평가셋", M,
   flow(n("운영 trace", "w"), AR, n("실패 사례", "pe"), AR, n("평가셋 추가", "b"), style="justify-content:center")
   + '<div class="card f"><p class="lab">N-1 테스트</p>'
   + flow(n("턴 1", "lt sm"), n("턴 2", "lt sm"), n("…", "lt sm"), n("턴 N-1", "lt sm"), AR, n("턴 N 재생성", "b sm"))
   + '<p style="margin-top:12px">앞 대화는 그대로 고정하고 마지막 턴만 다시 생성해 비교</p></div>',
-  "운영 trace의 실패 사례를 평가셋에 추가하는 순환. 앞 대화는 고정, 마지막 턴만 재생성하는 N-1 테스트",
+  "운영 중 발견된 실패 사례를 평가셋에 추가하여 재발 방지하는 선순환",
   center=True)
 
 # ── Ⅲ. 관찰(실제 사용) ─────────────────────────────────
 M = "Ⅲ. 관찰(실제 사용)"
 DIV(2, "사용자가 작업 중에 하는 에이전트 확인")
 
-P("사람이 검토해야 할 이유", M,
-  row(card("Simon Willison", text="검토 없는 사용은 vibe coding", lab="개발자 · Datasette 제작자", cls="k"),
-      card("Hamel Husain", text="데이터 확인의 마찰 제거", lab="AI 평가 컨설턴트", cls="k"),
-      card("Claude Code 문서", text="실행 첫 1분 관찰", lab="Anthropic", cls="k")),
-  "검토 없는 사용은 vibe coding(Willison). 데이터 확인의 마찰 제거(Hamel). 실행 첫 1분 관찰(Claude Code 문서)",
+P("실제 사용에서 드러나는 실패", M,
+  row('<div class="cov"><div class="all"><p class="cl">실제 사용자의 usecase</p></div>'
+      '<div class="ev"><p>평가셋<small>개발자가 예상한 쓰임</small></p><span class="xi">✗</span></div>'
+      '<span class="x" style="left:440px;top:120px">✗</span><span class="x" style="left:580px;top:210px">✗</span>'
+      '<span class="x" style="left:470px;top:320px">✗</span><span class="x" style="left:600px;top:350px">✗</span></div>',
+      col(card("평가는 100%가 아님", text="통과율이 높아도 남는 실패", cls="k"),
+          card("사용자마다 다른 환경", text="같은 작업에도 다른 데이터 · 저장소 · 도구 설정", cls="k"),
+          card("사용자마다 다른 usecase", text="개발자가 예상하지 못한 쓰임", cls="k"), style="flex:1;gap:16px"),
+      style="align-items:center;gap:56px")
+  + ex("평가 통과율 95%인 코딩 에이전트도 평가셋에 없는 사내 빌드 스크립트에서는 실패"),
+  "평가와 운영 관찰로도 다 잡을 수 없는 실패",
   center=True)
 
 P("검토 대상", M,
   vs("마지막 요약", "“모두 완료했습니다”", "환경의 증거", "도구 결과 · diff · 계획 · 컨텍스트 사용량")
   + ex("Claude Code transcript 보기(Ctrl+O), /context 화면"),
-  "도구 결과, diff, 계획, 컨텍스트 사용량. 마지막 요약 대신 환경의 증거", center=True)
+  "환경과 usecase를 아는 사용자가 최종 검토 · 승인", center=True)
 
 P("검토 시점", M,
   flow(n("계획", "w"), AR, n("승인", "b"), AR, n("실행", "w"), AR, n("이탈 시 중단", "pe", "Esc"), AR,
@@ -357,20 +363,24 @@ P("검토 시점", M,
 P("보고–상태 정합성", M,
   vs("에이전트 보고", "“2-bit도 4-bit와 같다”", "실제 상태", "도구 호출 오류")
   + ex("Willison의 flash-moe 메모: “2-bit도 4-bit와 같다”는 주장과 실제 도구 호출 오류"),
-  "에이전트 자기 보고가 관찰자 판단에 주는 영향", center=True)
+  "수행 중간 산출물을 관리하여 에이전트가 정확한 상태 기반으로 판단하도록 유도", center=True)
 
 P("측정", M,
-  vs("체감", "빨라졌다", "실측", "다른 결과")
-  + row(card("", text="그래서 수치와 기록이 필요", cls="f")),
-  "체감 속도와 실측의 차이. 수치와 기록의 필요성", src="METR 2025, 2026 (METR은 이 결과를 오래된 것으로 표시)", center=True)
+  vs("체감", "빨라졌다고 응답", "실측", "체감과 반대 방향")
+  + aside("METR 실험 조건", "숙련 오픈소스 개발자 16명 · 자기 저장소의 실제 이슈 246개 · 이슈마다 AI 사용 여부를 무작위로 정해 작업 시간 측정 · Cursor와 Claude 3.5/3.7 사용")
+  + aside("측정할 수 있는 것", "작업 시간 · 비용 · 편집 승인/거절 · 커밋 (Claude Code 지표 예)"),
+  "체감과 실측은 어긋날 수 있음. 감각 대신 지표로 확인",
+  src="METR 2025", center=True)
 
 P("권한 위임", M,
-  flow(n("auto 모드", "w"), AR, n("YOLO", "w"), AR, n("긴 위임", "pe"), style="justify-content:center")
+  '<p class="vsl">에이전트에게 결정을 위임</p>'
+  + row(card("YOLO", text="승인 단계 생략", cls="f"), card("auto 모드", text="승인을 분류기가 판정", cls="f"))
+  + '<div style="height:22px"></div>'
   + row(card("hooks", text="정해진 시점에 반드시 실행", cls="k"),
         card("샌드박스", text="폴더 · 네트워크 제한", cls="k"),
-        card("최소 권한 토큰", text="필요한 범위만 허용", cls="k"))
+        card("최소 권한", text="필요한 권한만 부여된 보안 키", cls="k"))
   + aside("사례", "Cursor 에이전트의 넓은 범위 API 토큰 사용, 운영 볼륨과 백업 삭제", warn=True),
-  "auto 모드, YOLO, 긴 위임으로의 변화. 사람 대신 확인하는 hooks, 샌드박스, 최소 권한 토큰", center=True)
+  "에이전트에게 위임하되 안전장치 적용: hooks, 샌드박스, 최소 권한", center=True)
 
 # ── 마무리 ────────────────────────────────────────────
 M = "마무리"
@@ -415,6 +425,21 @@ section.dv .dvp .on { color: #1A1A18; font-weight: 500; border-bottom: 3px solid
 section.dv .dvno { position: absolute; right: 120px; bottom: 120px; font-size: 24px; font-weight: 500; color: #55554F; }
 .q { font-size: 72px; font-weight: 700; letter-spacing: -0.02em; text-align: center; color: #1A1A18; margin-bottom: 18px; }
 .q2 { color: #55554F; margin-top: -8px; }
+/* 32쪽: 체감 대 실측 두 쌍(2026-12-16 사용자 요청) */
+#s32 .vs .card { padding: 16px 30px; }
+#s32 .vs + .vsl { margin-top: 18px; }
+#s32 .aside { margin-top: 18px; }
+#s32 .vs + .aside { margin-top: 28px; }
+.vsl { font-size: 24px; font-weight: 600; color: #55554F; text-align: center; margin-bottom: 8px; }
+/* 28쪽: 평가셋 커버리지 그림(2026-12-16 사용자 요청, 넣을지는 화면 보고 결정) */
+.cov { position: relative; flex: 0 0 auto; width: 700px; height: 440px; }
+.cov .all { position: absolute; inset: 0; border: 3px solid #1A1A18; border-radius: 36px; background: #FFFFFF; }
+.cov .cl { position: absolute; left: 32px; top: 24px; font-size: 26px; font-weight: 600; color: #1A1A18; }
+.cov .ev { position: absolute; left: 56px; top: 100px; width: 320px; height: 290px; border-radius: 50%; background: #FDE6DA; border: 3px solid #F0591E; display: flex; align-items: center; justify-content: center; text-align: center; }
+.cov .ev p { font-size: 28px; font-weight: 700; color: #B8380A; line-height: 1.3; }
+.cov .ev small { display: block; font-size: 22px; font-weight: 500; color: #55554F; }
+.cov .x, .cov .xi { position: absolute; font-size: 44px; font-weight: 700; color: #F0591E; line-height: 1; }
+.cov .xi { left: 200px; bottom: 34px; font-size: 36px; }
 /* 19쪽: 세로 작은 화살표(문제 두 장 → 행동 한 장) */
 .arv { align-self: center; width: 2px; height: 34px; background: #1A1A18; position: relative; margin: 2px 0 10px; }
 .arv::after { content: ''; position: absolute; left: -7px; bottom: -4px; border: 8px solid transparent; border-top: 13px solid #1A1A18; border-bottom: 0; }
