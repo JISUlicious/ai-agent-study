@@ -55,6 +55,7 @@
 | [docs/sources/ai-wiki-req46-zhao-2026-factcheck.md](docs/sources/ai-wiki-req46-zhao-2026-factcheck.md) | ai-wiki 요청 46 원 답변 사본: Zhao 2026 원 논문과 수치 확인 |
 | [docs/sources/ai-wiki-req46b-zhao-2026-setup.md](docs/sources/ai-wiki-req46b-zhao-2026-setup.md) | ai-wiki 요청 46 후속 원 답변 사본: Zhao 2026 실험 조건(모델 · 스캐폴드 · 벤치마크) |
 | [docs/sources/ai-wiki-compaction-factcheck.md](docs/sources/ai-wiki-compaction-factcheck.md) | ai-wiki 답변 사본: "AI Agent 구성요소" 덱 53쪽 Compaction 개념의 사실 확인 |
+| [docs/sources/ai-wiki-goal-loop-factcheck.md](docs/sources/ai-wiki-goal-loop-factcheck.md) | ai-wiki 답변 사본: "AI Agent 구성요소" 덱 63쪽 Goal loop의 판정 방식(Claude Code hook, Ralph, 제품별 /goal) 확인 |
 | [docs/sources/ai-wiki-req45-skill-mcp-deck-factcheck.md](docs/sources/ai-wiki-req45-skill-mcp-deck-factcheck.md) | ai-wiki 요청 45 원 답변 사본: 구현 방식별 덱에 새로 넣은 사실 확인 |
 | [docs/hosting.md](docs/hosting.md) | 정적 페이지를 주소로 공개하는 방법과 대안 |
 
