@@ -1,6 +1,10 @@
 # 작업 기록
 
 - 2026-12-16: 사용자 제안으로 덱 10쪽을 형식(search_tickets 날짜)과 의미(web_search 검색어 "pg 504 오류 원인") 두 카드로 다시 짜고 아티팩트에 다시 올림 (→ docs/eval-observation-deck.md)
+- 2026-12-16: "AI Agent 구성요소" 덱 44쪽 노드를 Skill · MCP · Sub-agent · Compaction · Hook 순으로 바꾸고, Sub-agents 섹션을 MCP 뒤로 옮기고, 53쪽 Compaction 개념을 새로 만듦(68쪽) (→ docs/presentation-slides.md)
+- 2026-12-16: "AI Agent 구성요소" 덱 48쪽 Multi-agent 구조의 하단 문구를 "기능-역할 단위로 작업을 나눔. 작업 분배를 맡는 상위 관리자 유무에 따라 구분"으로 바꿈 (→ docs/presentation-slides.md)
+- 2026-12-16: "AI Agent 구성요소" 덱 47쪽 Sub-agent 개념의 하단 문구를 "별도의 에이전트 루프가 격리된 context를 갖고 작업을 진행"으로 바꿈 (→ docs/presentation-slides.md)
+- 2026-12-16: "AI Agent 구성요소" 덱 46쪽 Agent Skills 구성의 하단 문구를 "지시, 실행 코드, 참고 자료를 하나의 번들로 묶어 배포"로 바꿈 (→ docs/presentation-slides.md)
 - 2026-12-16: "AI Agent 구성요소" 덱에서 Sub-agent를 44쪽 Context engineering 구현에 먼저 언급하고, Sub-agents 섹션을 개념 → Multi-agent 구조 순으로 바꿈 (→ docs/presentation-slides.md)
 - 2026-12-16: 사용자 승인으로 덱 10쪽을 9쪽 요청에서 이어지는 인자 예시로 다시 짜고 "LLM 판정"을 "코드로는 판단 어려움"으로 바꿔 아티팩트에 다시 올림 (→ docs/eval-observation-deck.md)
 - 2026-12-16: 사용자 요청으로 "ADK 프롬프트 파이프라인" 덱 표지에 발표자 · 날짜(Jisu Hong · Dec. 2026)를 넣고 PDF를 다시 인쇄 (→ adk-prompt-pipeline-slides.html)

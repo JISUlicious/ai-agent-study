@@ -2,7 +2,7 @@
 
 사용자가 2026-11-24에 준 54쪽 구성안으로 만든 HTML 슬라이드의 기록입니다. 파일은 저장소 루트의 `ai-agent-slides.html`입니다. 구성안에 없던 질의 기반 RAG(11쪽), Tool call 반복 실패(17쪽), LLM 한계 극복 현황(25쪽), Context window 초과(36쪽), Hook 개념(49쪽), Hook 위치(50쪽), Hook 사례 둘(52, 54쪽)을 더하고, 구성안의 Transformer 구조 한계를 두 장(33, 35쪽)으로 나눠 지금은 63쪽입니다. 2026-11-24에 더한 Hook 판정 구조 장은 2026-11-25에 뺐습니다.
 
-쪽 번호 기준: 장을 자주 더하고 옮겨서, 이 문서는 구성 표, 목차 설명, 순서 비교 표만 지금(67쪽) 기준으로 고칩니다. 구현 방식, 구성안에서 바꾼 것, 검토 의견과 [presentation-fact-checks.md](presentation-fact-checks.md)의 쪽 번호는 적은 날의 기준입니다. 슬라이드 안의 목차와 쪽 참조는 자동으로 계산되어 늘 맞습니다.
+쪽 번호 기준: 장을 자주 더하고 옮겨서, 이 문서는 구성 표와 목차 설명만 지금(68쪽) 기준으로 고칩니다. 순서 비교 표는 2026-12-16 Sub-agents 이동과 Compaction 추가 전(67쪽) 기준입니다. 구현 방식, 구성안에서 바꾼 것, 검토 의견과 [presentation-fact-checks.md](presentation-fact-checks.md)의 쪽 번호는 적은 날의 기준입니다. 슬라이드 안의 목차와 쪽 참조는 자동으로 계산되어 늘 맞습니다.
 
 ## 보는 방법
 
@@ -30,12 +30,14 @@
 | 25–28 | Memory(내부, 외부), Agent Loop(구조, 작업 수행: 구조와 같은 루프 그림에 예시) |
 | 29–35 | Planning: LLM 한계 극복 현황, 오작동, Prompt chaining 다시 보기, CoT 프롬프트와 구조, 구현, Primitive AI Agent |
 | 36–44 | AI Agent 한계, Context Engineering(Transformer 구조 한계 1: Attention budget, Lost in the middle, Transformer 구조 한계 2: Context window 상한, Context window 초과, 개념, 원칙, 대상, 구현) |
-| 45–48 | Agent Skills(개념, 구성), Sub-agents(개념, Multi-agent 구조) |
-| 49–52 | MCP(개념, 구성요소, 구조, 호출 과정) |
-| 53–63 | Hook: Controls · Verification(Hook 개념, 위치, 쓰임, 사례: Context engineering, Controls 개념, Hook 사례: Control, Sandbox 필요성과 구현, 조기 종료, Goal loop 구현, Verifier 검증 루프) |
-| 64–65 | General-Purpose AI Agent: 구조(매트릭스 보드의 구현요소 흐름), 사례 |
-| 66 | Evaluation 확장 (방법론 장은 2026-11-26 사용자 요청으로 뺌) |
-| 67 | 정리: '에이전트 구성요소' 화이트보드 최종안(사용자 확정)을 옮긴 그림. AI Agent 상자 안에 Agent Loop(LLM 호출 → 완료? → Tool 호출), Context 구성, Controls(Model · Tool · Stop Hook과 Permission · Verification · Context Control · Goal loop), Internal Tools, Context engineering, Transcript. 바깥에 LLM, External Tools, Tool Exec. Env., Evaluation, 활용 사례 |
+| 45–46 | Agent Skills(개념, 구성) |
+| 47–50 | MCP(개념, 구성요소, 구조, 호출 과정) |
+| 51–52 | Sub-agents(개념, Multi-agent 구조) |
+| 53 | Compaction 개념(압축 전후 막대, 자동 · 수동 실행, 남김 · 버림 · 위험) |
+| 54–64 | Hook: Controls · Verification(Hook 개념, 위치, 쓰임, 사례: Context engineering, Controls 개념, Hook 사례: Control, Sandbox 필요성과 구현, 조기 종료, Goal loop 구현, Verifier 검증 루프) |
+| 65–66 | General-Purpose AI Agent: 구조(매트릭스 보드의 구현요소 흐름), 사례 |
+| 67 | Evaluation 확장 (방법론 장은 2026-11-26 사용자 요청으로 뺌) |
+| 68 | 정리: '에이전트 구성요소' 화이트보드 최종안(사용자 확정)을 옮긴 그림. AI Agent 상자 안에 Agent Loop(LLM 호출 → 완료? → Tool 호출), Context 구성, Controls(Model · Tool · Stop Hook과 Permission · Verification · Context Control · Goal loop), Internal Tools, Context engineering, Transcript. 바깥에 LLM, External Tools, Tool Exec. Env., Evaluation, 활용 사례 |
 
 목차는 처음에 제목 "구성과 구현"에 맞춰 "구성"(3~28쪽)과 "구현"(29~55쪽) 두 부분으로 묶었습니다. 2026-11-25 사용자 의견(두 부분의 경계가 모호함)으로 묶음을 없애고, 섹션 제목 18개를 쪽 범위와 함께 두 단으로 나열합니다. 제목은 각 장 오른쪽 위의 섹션 이름을 따릅니다. 그래서 전에 한 줄로 합쳤던 Memory · Agent Loop와 AI Agent 한계 · Context Engineering을 나누고, Planning 범위에 들어 있던 Primitive AI Agent(31쪽)도 따로 적습니다. Hook 섹션은 Hook(49~52), Hook · Controls(53~56, Sandbox 포함), Hook · Verification(57~59) 세 줄입니다. 쪽 범위는 2026-11-25부터 장의 섹션 이름으로 계산하므로, 장을 더하거나 옮겨도 목차를 따로 고칠 필요가 없습니다(아래 "구현 방식"). 고려한 대안은 둘이었습니다. 하나는 이전 13줄을 묶음 제목만 빼고 그대로 두는 것인데, 합친 줄이 장의 섹션 이름과 어긋나 택하지 않았습니다. 다른 하나는 쪽 번호까지 빼는 것인데, 발표 중 목차에서 바로 이동할 때 쪽 범위가 쓸모 있어 남겼습니다.
 
@@ -156,6 +158,10 @@
 
 ## 변경 이력
 
+- 2026-12-16: 사용자 지시로 44쪽 Context engineering 구현을 뒤 장의 순서대로 다시 짬. 오른쪽 칸을 Skill(필요할 때 작업 지시를 불러옴) · MCP(외부 도구 · 데이터를 불러옴) · Sub-agent · Compaction · Hook으로 바꾸고 Transcript 칸과 Tool call 칸은 뺌(Tool call은 Skill과 MCP로 나눔). Sub-agents 섹션(개념, Multi-agent 구조)을 Agent Skills 뒤에서 MCP 뒤 · Hook 앞(51–52쪽)으로 옮기고, 44쪽에만 있고 뒤에 설명이 없던 Compaction을 53쪽 "Compaction 개념"으로 새로 만듦(Context window 초과 쪽의 막대 그림을 다시 써서 압축 전 · 후를 비교하고, 자동(한도 근접) · 수동(/compact)과 남김 · 버림 · 위험 세 칸을 둠. 막대 그림에 초과분 범례를 끌 수 있게 noOver 옵션과 요약 칸 색을 더함). 목차에 Compaction 줄을 더하고 36쪽 AI Agent 한계의 Context engineering 쪽 범위를 Compaction까지로 늘림. 68쪽이 됨. Compaction 쪽 내용은 ai-wiki 사실 확인([sources/ai-wiki-compaction-factcheck.md](sources/ai-wiki-compaction-factcheck.md))으로 버림 칸을 "중복된 Tool 결과나 메시지", 압축 후 막대의 최근 칸을 "최근 접근 파일", 자동 실행을 "한도에 도달하면 (임계값 설정 가능)", 위험 칸을 "나중에야 중요해지는 세부 context 누락"으로 고침. 남김 · 버림은 Claude Code 구현 예라 출처에 밝힘
+- 2026-12-16: 사용자 요청으로 48쪽 Multi-agent 구조의 하단 문구를 "기능-역할 단위로 작업을 나눔. 작업 분배를 맡는 상위 관리자 유무에 따라 구분"으로 바꿈
+- 2026-12-16: 사용자 요청으로 47쪽 Sub-agent 개념의 하단 문구를 "도구 호출로 띄운 별도 루프가 따로 일하고 결과를 돌려줌"에서 "별도의 에이전트 루프가 격리된 context를 갖고 작업을 진행"으로 바꿈
+- 2026-12-16: 사용자 요청으로 46쪽 Agent Skills 구성의 하단 문구를 "지시, 실행 코드, 참고 자료를 한 폴더에 묶고 필요한 만큼만 불러오는 단위"에서 "지시, 실행 코드, 참고 자료를 하나의 번들로 묶어 배포"로 바꿈
 - 2026-12-16: 발표 중 Sub-agent가 Context engineering 설명 없이 Multi-agent 구조로 바로 시작되던 문제를 고침(사용자 선택 1안). 44쪽 Context engineering 구현에 Sub-agent 칸(별도 context에서 작업, 요약만 받음)을 더하고 아래 문구를 사용자 제안을 다듬어 "매 턴 필요한 만큼의 context를 불러오기 · 편집 · 압축 · 분리"로 바꿈. 네 동작이 Tool call · Hook · Compaction · Sub-agent 칸과 하나씩 맞고, 원안 "불러오거나 편집, 압축, 또는 분리"의 동사 · 명사 섞임을 명사로 맞추고 41쪽의 "매 턴"을 남김(사용자 선택 3안). Sub-agents 섹션은 "Sub-agent 목적"을 "Sub-agent 개념"으로 바꿔 47쪽에 먼저 두고, Multi-agent 구조를 48쪽으로 옮겨 아래 문구 앞에 "여러 에이전트로 나눌 때의 구조"를 붙임. 사용자 요청으로 쪽 번호 참조는 넣지 않음. 고려한 대안: 44쪽 뒤에 "Context engineering 기법"(불러오기 · 압축 · 기록 · 분리) 다리 쪽을 새로 두는 2안은 44쪽과 겹치고 한 쪽이 늘어 택하지 않음
 - 2026-11-27: 사용자 요청으로 펜 옆에 "지우기" 버튼을 더함(지금 장의 그림만 지움). 장마다 따로 남고 새로 열면 지워지는 동작은 이미 그렇게 되어 있어 그대로 둠. 아티팩트 링크에 다시 올림
 - 2026-11-27: 사용자 요청으로 펜 도구를 더함(버튼 · P 키, 장마다 남는 그림, C 키로 지우기). 펜만 요청이라 색 · 굵기 선택과 지우개는 넣지 않음. 아티팩트 링크에 다시 올림

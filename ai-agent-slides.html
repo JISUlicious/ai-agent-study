@@ -284,6 +284,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .cs.think{background:repeating-linear-gradient(45deg,#D2D2CC 0 6px,#EDEDEA 6px 12px);box-shadow:inset 0 0 0 1.5px #A8A8A2}
 .cs.out{background:#FFFFFF;box-shadow:inset 0 0 0 2px var(--line)}
 .cs.over{background:var(--accent)}
+.cs.sum{background:#FFFFFF;box-shadow:inset 0 0 0 3px var(--accent)}
 .cover{position:absolute;top:50%;transform:translateY(-50%);font-size:17px;font-weight:700;color:#B8380A;white-space:nowrap}
 .climit{position:absolute;top:0;bottom:-10px;left:calc(76px + var(--lx));border-left:2px dashed var(--line)}
 .climit span{position:absolute;top:2px;left:10px;font-size:15px;font-weight:500;white-space:nowrap}
@@ -387,8 +388,8 @@ const S = [
 /* 목차 항목: [제목, 첫 섹션, 끝 섹션]. 섹션을 생략하면 제목과 같은 섹션. 쪽 범위는 각 장의 sec로 계산합니다 */
 {type:'toc', title:'목차', items:[
   ['AI Agent 구성요소','구성요소'],['LLM'],['Tool Use'],['ReAct'],['Memory'],['Agent Loop'],
-  ['Planning'],['Primitive AI Agent'],['AI Agent 한계'],['Context Engineering'],['Agent Skills'],['Sub-agents'],
-  ['MCP'],['Hook'],['Hook · Controls','Hook · Controls','Controls · Sandbox'],['Hook · Verification'],['General-Purpose AI Agent'],['Evaluation'],['정리']]},
+  ['Planning'],['Primitive AI Agent'],['AI Agent 한계'],['Context Engineering'],['Agent Skills'],
+  ['MCP'],['Sub-agents'],['Compaction'],['Hook'],['Hook · Controls','Hook · Controls','Controls · Sandbox'],['Hook · Verification'],['General-Purpose AI Agent'],['Evaluation'],['정리']]},
 
 {sec:'구성요소', title:'AI Agent 구성요소', type:'layers', key:'AI Agent', rows:[
   {label:'L1', cap:'기본 구성', items:['LLM','Tool','Memory','Agent Loop']},
@@ -566,7 +567,7 @@ const S = [
   src:'AutoGPT: Weng 2023이 인용한 시스템 프롬프트 · Devin: Cognition 발표 (2024-03-12)'},
 
 {sec:'AI Agent 한계', title:'AI Agent 한계', type:'pairs', style:'solid', legend:[['solid','대응']], rows:[
-  {a:{t:'Context window 한계', c:'Context window limit', prob:1}, b:{t:'Context engineering', c:'⟨Context Engineering|Sub-agents⟩쪽'}},
+  {a:{t:'Context window 한계', c:'Context window limit', prob:1}, b:{t:'Context engineering', c:'⟨Context Engineering|Compaction⟩쪽'}},
   {a:{t:'비결정론적 동작', c:'Non-deterministic behavior', prob:1}, b:{t:'Controls', c:'⟨Hook · Controls|Controls · Sandbox⟩쪽'}},
   {a:{t:'조기 종료', c:'Stops before the task is done', prob:1}, b:{t:'Goal loop · Verification', c:'⟨Hook · Verification⟩쪽'}}],
   note:'작업이 길고 복잡해지면서 드러난 세 한계와 그 대응'},
@@ -620,7 +621,7 @@ const S = [
   note:'context에 들어가는 모든 것이 관리 대상'},
 {sec:'Context Engineering', title:'Context engineering 구현', type:'hub',
   center:{t:'Context engineering'},
-  right:[{t:'Transcript', c:'메시지 · 도구 결과를 쌓은 기록'},{t:'Tool call', c:'필요할 때 불러옴 (Skill · MCP 포함)'},{t:'Hook', c:'정해진 지점에서 context 수정'},{t:'Compaction', c:'오래된 기록을 요약으로 교체'},{t:'Sub-agent', c:'별도 context에서 작업, 요약만 받음'}],
+  right:[{t:'Skill', c:'필요할 때 작업 지시를 불러옴'},{t:'MCP', c:'외부 도구 · 데이터를 불러옴'},{t:'Sub-agent', c:'별도 context에서 작업, 요약만 받음'},{t:'Compaction', c:'오래된 기록을 요약으로 교체'},{t:'Hook', c:'정해진 지점에서 context 수정'}],
   note:'매 턴 필요한 만큼의 context를 불러오기 · 편집 · 압축 · 분리',
   src:'Hook 예: Pi context, opencode session.context, OpenClaw before_prompt_build'},
 
@@ -634,22 +635,8 @@ const S = [
   left:[{t:'SKILL.md', c:'필수 · name · description + 지시'},{t:'references/', c:'선택 · 참고 문서'},{t:'scripts/', c:'선택 · 실행 코드'},{t:'assets/', c:'선택 · 템플릿 · 이미지 · 데이터'}],
   center:{t:'Agent Skill', c:'폴더 하나'},
   right:[{t:'Instruction', c:'작업 방법'},{t:'Tool', c:'scripts/ 실행 (새 도구 정의는 아님)'},{t:'Context engineering', c:'필요한 만큼만 로드'}],
-  note:'지시, 실행 코드, 참고 자료를 한 폴더에 묶고 필요한 만큼만 불러오는 단위',
+  note:'지시, 실행 코드, 참고 자료를 하나의 번들로 묶어 배포',
   src:'Agent Skills spec (agentskills.io): name은 폴더 이름과 같음'},
-
-{sec:'Sub-agents', title:'Sub-agent 개념', type:'hub',
-  left:[{t:'Main agent', c:'Tool call로 sub-agent를 생성'}],
-  center:{t:'Sub-agent', c:'별도의 Agent loop'},
-  right:[{t:'Context 분리', c:'자기 context에서 작업'},{t:'격리', c:'도구 · 권한 제한'},{t:'효율', c:'요약만 반환'}],
-  note:'도구 호출로 띄운 별도 루프가 따로 일하고 결과를 돌려줌', src:'Anthropic, Effective context engineering for AI agents (2025)'},
-{sec:'Sub-agents', title:'Multi-agent 구조', type:'canvas', h:380,
-  texts:[{x:0,y:0,t:'중앙화 · 계층형',cls:'ct'},{x:620,y:0,t:'분산화 · 협업형 (swarm)',cls:'ct'},
-    {x:0,y:340,t:'중앙의 supervisor가 나눠 주고 결과를 모음',cls:'cc'},{x:620,y:340,t:'에이전트끼리 작업을 넘기며 협업',cls:'cc'}],
-  nodes:[{id:'o',x:150,y:70,w:240,h:60,t:'Supervisor',key:1},
-    {id:'w1',x:0,y:250,w:160,h:58,t:'Worker',c:'검색'},{id:'w2',x:190,y:250,w:160,h:58,t:'Worker',c:'분석'},{id:'w3',x:380,y:250,w:160,h:58,t:'Worker',c:'작성'},
-    {id:'a1',x:620,y:70,w:200,h:58,t:'Agent A',c:'접수'},{id:'a2',x:920,y:70,w:200,h:58,t:'Agent B',c:'처리'},{id:'a3',x:770,y:250,w:200,h:58,t:'Agent C',c:'검토'}],
-  edges:[['o','b','w1','t'],['o','b','w2','t'],['o','b','w3','t'],['a1','r','a2','l',{label:'작업 넘김'}],['a2','b','a3','r'],['a3','l','a1','b']],
-  note:'여러 에이전트로 나눌 때의 구조: 기능 · 역할 단위로 작업을 나눠 맡김', src:'Anthropic, Building Effective AI Agents 가이드 (2025)'},
 
 {sec:'MCP', title:'MCP 개념', type:'hub',
   left:[{t:'AI Agent', c:'Claude Code · IDE · 앱'}],
@@ -676,6 +663,31 @@ const S = [
   side:[{t:'_meta (모든 요청)', c:'protocolVersion · clientCapabilities 필수\nclientInfo 권장'},{t:'2025-11-25판과 차이', c:'initialize 핸드셰이크와 ping 없음\n모든 결과에 resultType\n(input_required면 입력을 실어 다시 요청)'}],
   note:'연결 절차 없이 요청마다 버전과 기능을 실어 보내는 stateless 방식',
   src:'MCP 스펙 2026-07-28 (changelog, schema.ts)'},
+
+{sec:'Sub-agents', title:'Sub-agent 개념', type:'hub',
+  left:[{t:'Main agent', c:'Tool call로 sub-agent를 생성'}],
+  center:{t:'Sub-agent', c:'별도의 Agent loop'},
+  right:[{t:'Context 분리', c:'자기 context에서 작업'},{t:'격리', c:'도구 · 권한 제한'},{t:'효율', c:'요약만 반환'}],
+  note:'별도의 에이전트 루프가 격리된 context를 갖고 작업을 진행', src:'Anthropic, Effective context engineering for AI agents (2025)'},
+{sec:'Sub-agents', title:'Multi-agent 구조', type:'canvas', h:380,
+  texts:[{x:0,y:0,t:'중앙화 · 계층형',cls:'ct'},{x:620,y:0,t:'분산화 · 협업형 (swarm)',cls:'ct'},
+    {x:0,y:340,t:'중앙의 supervisor가 나눠 주고 결과를 모음',cls:'cc'},{x:620,y:340,t:'에이전트끼리 작업을 넘기며 협업',cls:'cc'}],
+  nodes:[{id:'o',x:150,y:70,w:240,h:60,t:'Supervisor',key:1},
+    {id:'w1',x:0,y:250,w:160,h:58,t:'Worker',c:'검색'},{id:'w2',x:190,y:250,w:160,h:58,t:'Worker',c:'분석'},{id:'w3',x:380,y:250,w:160,h:58,t:'Worker',c:'작성'},
+    {id:'a1',x:620,y:70,w:200,h:58,t:'Agent A',c:'접수'},{id:'a2',x:920,y:70,w:200,h:58,t:'Agent B',c:'처리'},{id:'a3',x:770,y:250,w:200,h:58,t:'Agent C',c:'검토'}],
+  edges:[['o','b','w1','t'],['o','b','w2','t'],['o','b','w3','t'],['a1','r','a2','l',{label:'작업 넘김'}],['a2','b','a3','r'],['a3','l','a1','b']],
+  note:'기능-역할 단위로 작업을 나눔. 작업 분배를 맡는 상위 관리자 유무에 따라 구분', src:'Anthropic, Building Effective AI Agents 가이드 (2025)'},
+
+{sec:'Compaction', title:'Compaction 개념', type:'ctxbars', limit:100, max:112, noOver:1,
+  legend2:[['sys','System prompt · Tools'],['hist','대화 이력 · Tool 결과'],['sum','요약'],['doc','최근 접근 파일']],
+  rows:[
+    {label:'압축 전', segs:[['sys',6],['hist',90]]},
+    {label:'압축 후', segs:[['sys',6],['sum',8],['doc',12]]}],
+  limitLabel:'Context window 한도',
+  eq:'Claude Code ⟦자동⟧: 한도에 도달하면 (임계값 설정 가능) · ⟦수동⟧: /compact',
+  aside:[{t:'남김', c:'결정 사항 · 미해결 문제 · 구현 세부'},{t:'버림', c:'중복된 Tool 결과나 메시지'},{t:'위험', c:'나중에야 중요해지는 세부 context 누락', prob:1}],
+  note:'한도에 가까워지면 지난 기록을 요약으로 교체하고 이어서 작업',
+  src:'Anthropic, Effective context engineering for AI agents (2025): 남김 · 버림은 Claude Code 예 · Claude Code 문서 · 막대는 개념도'},
 
 {sec:'Hook', title:'Hook 개념', type:'canvas', h:340,
   boxes:[{id:'uses',x:20,y:190,w:1080,h:130,label:'Hook이 하는 일'}],
@@ -1118,7 +1130,7 @@ function ctxbars(s){
     const over=x>s.limit;
     return `<div class="crow"><div class="clab">${esc(r.label)}</div><div class="cbar" style="width:${W}px">${h}${over?`<span class="cover" style="left:${(x*sc+12).toFixed(1)}px">초과</span>`:''}</div></div>`;
   }).join('');
-  const lg=`<div class="clg">${s.legend2.map(([k,t])=>`<span><i class="cs ${k}"></i>${esc(t)}</span>`).join('')}<span><i class="cs over"></i>초과분</span></div>`;
+  const lg=`<div class="clg">${s.legend2.map(([k,t])=>`<span><i class="cs ${k}"></i>${esc(t)}</span>`).join('')}${s.noOver?'':'<span><i class="cs over"></i>초과분</span>'}</div>`;
   const ex=s.aside?`<div style="display:flex;gap:18px;justify-content:center">${s.aside.map(d=>pill(d,'','height:76px;width:330px')).join('')}</div>`:'';
   /* gen: 토큰 생성 되짚기. 생성한 토큰이 입력 끝에 붙는 되돌림 화살표는 그린 뒤 drawGenBack()이 위치를 재서 그림 */
   const g=s.gen;
