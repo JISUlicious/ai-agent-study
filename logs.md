@@ -1,5 +1,6 @@
 # 작업 기록
 
+- 2026-12-16: 사용자 지시로 "AI Agent 구성요소" 덱 63쪽 '목표 조건 판정' 칸의 "검사 코드"를 "코드"로 줄여 아티팩트에 다시 올림 (→ docs/presentation-slides.md)
 - 2026-12-16: "AI Agent 구성요소" 덱 63쪽 '목표 조건 판정' 칸을 "매 턴 끝에 판정 모델이나 검사 코드로 판정"으로 바꾸고, 제품별 /goal 판정 방식을 ai-wiki로 확인해 아티팩트에 다시 올림 (→ docs/presentation-slides.md, docs/sources/ai-wiki-goal-loop-factcheck.md)
 - 2026-12-16: 사용자 지시로 "AI Agent 구성요소" 덱 63쪽을 좌 · 중 · 우 구조로 되돌리고 오른쪽 세 칸(Stop hook · Planning · Tasks · 목표 조건 판정)을 아래 화살표로 이어 아티팩트에 다시 올림 (→ docs/presentation-slides.md)
 - 2026-12-16: "AI Agent 구성요소" 덱 63쪽 Goal loop 구현을 Stop hook → 완료 판정 → 계속 진행의 loop 그림으로 바꾸고 Ralph loop · /goal은 출처 줄로 내려 아티팩트에 다시 올림 (→ docs/presentation-slides.md)
