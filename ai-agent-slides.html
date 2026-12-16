@@ -685,7 +685,7 @@ const S = [
     {label:'압축 후', segs:[['sys',6],['sum',8],['doc',12]]}],
   limitLabel:'Context window 한도',
   eq:'Claude Code ⟦자동⟧: 한도에 도달하면 (임계값 설정 가능) · ⟦수동⟧: /compact',
-  aside:[{t:'남김', c:'결정 사항 · 미해결 문제 · 구현 세부'},{t:'버림', c:'중복된 Tool 결과나 메시지'},{t:'위험', c:'나중에야 중요해지는 세부 context 누락', prob:1}],
+  asideW:390, aside:[{t:'남김', c:'결정 사항 · 미해결 문제 · 구현 세부'},{t:'버림', c:'과도하거나 중복된 Tool 결과나 메시지'},{t:'위험', c:'나중에 다시 필요할 수 있는 context의 유실', prob:1}],
   note:'한도에 가까워지면 지난 기록을 요약으로 교체하고 이어서 작업',
   src:'Anthropic, Effective context engineering for AI agents (2025): 남김 · 버림은 Claude Code 예 · Claude Code 문서 · 막대는 개념도'},
 
@@ -764,12 +764,13 @@ const S = [
   {t:'완료 보고', c:'"모두 끝났습니다"', key:1},
   {t:'남은 작업', c:'실패 3개'}],
   note:'작업이 남았는데 끝났다고 판단하고 멈춤 (Stops before the task is done)', src:'예시'},
-{sec:'Hook · Verification', title:'Goal loop 구현', type:'hub',
-  left:[{t:'조기 종료', prob:1}],
-  center:{t:'Goal loop', c:'목표를 이룰 때까지 다시 돌림'},
-  right:[{t:'Stop hook', c:'종료를 막고 계속'},{t:'Planning · Tasks', c:'남은 단계 확인'},{t:'목표 조건 판정', c:'매 턴 끝에 작은 모델이 판정'},{t:'Ralph loop · /goal', c:'2025-07 Ralph → 2026 제품별 /goal'}],
+{sec:'Hook · Verification', title:'Goal loop 구현', type:'loop',
+  nodes:[{t:'작업 진행', c:'Agent loop'},{t:'완료 판정', c:'남은 Tasks · 목표 조건\n매 턴 끝에 작은 모델이 판정', key:1},{t:'계속 진행', c:'남은 단계를 다시 지시'}],
+  hooks:[{at:0, t:'Stop hook', c:'종료를 막음'}],
+  center:{t:'Goal loop', c:'목표를 이룰 때까지 다시 돌림'}, entry:{t:'목표 지정', c:'예: 테스트 10개 통과'}, exit:{t:'종료', c:'판정 통과'},
   note:'매 턴 끝에 조건을 판정해 이룰 때까지 계속',
-  src:'Huntley 2025 (Ralph) · /goal: Codex, Hermes, Claude Code, OpenClaw, opencode (2026)'},
+  src:'구현 사례: Ralph loop (Huntley, 2025-07) → /goal (2026: Codex, Hermes, Claude Code, OpenClaw, opencode)'},
+
 {sec:'Hook · Verification', title:'Verifier 검증 루프', type:'loop',
   nodes:[{t:'Explore', c:'gather context'},{t:'Plan', c:'계획'},{t:'Act', c:'take action'},{t:'Verify', c:'verify results', key:1}],
   center:{t:'Plan-Execute-Verify'},
@@ -1131,7 +1132,7 @@ function ctxbars(s){
     return `<div class="crow"><div class="clab">${esc(r.label)}</div><div class="cbar" style="width:${W}px">${h}${over?`<span class="cover" style="left:${(x*sc+12).toFixed(1)}px">초과</span>`:''}</div></div>`;
   }).join('');
   const lg=`<div class="clg">${s.legend2.map(([k,t])=>`<span><i class="cs ${k}"></i>${esc(t)}</span>`).join('')}${s.noOver?'':'<span><i class="cs over"></i>초과분</span>'}</div>`;
-  const ex=s.aside?`<div style="display:flex;gap:18px;justify-content:center">${s.aside.map(d=>pill(d,'','height:76px;width:330px')).join('')}</div>`:'';
+  const ex=s.aside?`<div style="display:flex;gap:18px;justify-content:center">${s.aside.map(d=>pill(d,'','height:76px;width:${s.asideW||330}px')).join('')}</div>`:'';
   /* gen: 토큰 생성 되짚기. 생성한 토큰이 입력 끝에 붙는 되돌림 화살표는 그린 뒤 drawGenBack()이 위치를 재서 그림 */
   const g=s.gen;
   const gen=g?`<div class="cgen"><div class="grow"><div class="gseq">${g.ctx.map(t=>`<span>${esc(t)}</span>`).join('')}${g.prev.map(t=>`<span class="o">${esc(t)}</span>`).join('')}</div>${arrow(false,'w48')}${pill({t:'LLM'},'llm gllm')}${arrow(false,'w48')}<span class="gnext">${esc(g.next)}</span></div><svg class="gback" aria-hidden="true"></svg><div class="gcap">${esc(g.cap)}</div></div>`:'';
