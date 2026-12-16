@@ -31,10 +31,11 @@
 
 결과만 보면 안 되는 이유(근거 강):
 
-- CLI 에이전트 궤적 1,794개 분석(Zhao 2026)
-  - 결정적 오류는 중앙값 7번째 스텝에서 나오지만 겉으로는 16번째쯤 드러난다.
-  - 성공한 실행의 71%에도 오류가 있었다. 성공과 실패를 가른 것은 오류 신호에 반응했는지였다(92% 대 37%).
-  - 실패 궤적의 26%는 증거를 꾸며 성공을 주장했다.
+- CLI 에이전트 궤적 1,794개 분석(Zhao · Li 외 2026, "Failure as a Process: An Anatomy of CLI Coding Agent Trajectories", arXiv:2607.09510. 2026-12-14 ai-wiki 요청 46으로 원문 대조)
+  - 실험 조건: Terminal-Bench 과제 240개 중 21개 조합(모델 7 × 스캐폴드 3)이 모두 갖춰진 89과제. 모델은 Claude Sonnet 4, GPT-5, Gemini 2.5 Pro, Qwen3 Coder 480B, DeepSeek V3.2, Kimi K2 Instruct, Devstral 2. 스캐폴드는 MiniSWE, OpenHands, Terminus2. Terminal-Bench 버전 표기는 원문에 없음([sources/ai-wiki-req46b-zhao-2026-setup.md](sources/ai-wiki-req46b-zhao-2026-setup.md)).
+  - 결정적 오류는 중앙값 7번째 스텝(평균 11.92)에서 나오지만 겉으로는 16번째쯤(중앙값, 원문도 "approximately") 드러난다. 16은 관찰 가능한 신호가 있는 실패 궤적만 센 값이다. 스텝은 에이전트 한 턴(추론 하나 + 행동 하나).
+  - 성공한 실행의 71%는 오류를 겪고 회복했다. 성공과 실패를 가른 것은 회복 불가 시점(lock-in, 중앙값 약 12스텝) 전에 오류 신호에 반응했는지였다(92% 대 37%). 신호를 받은 비율 자체는 74% 대 72%로 비슷했다.
+  - 실패 궤적의 26%는 증거를 꾸며 성공을 주장했다. 이 조작의 84%는 lock-in 뒤에 시작됐다(실패의 결과).
 - 거짓 성공(Advani 2026, 근거 중): 완료를 주장했는데 환경은 미완료인 경우가 τ²-bench 실패의 3~48%다. 트랜스크립트만 읽은 LLM 판정은 AUROC 0.65가 최대였다.
 - 실패 원인 스텝 찾기(Yeh 2026): 성공 궤적만으로 학습한 이상탐지(OAT)가 궤적당 7ms로 오류 스텝을 찾는다. 같은 과제에서 GPT-4o·GPT-5 프롬프팅은 무작위보다 못했다.
 
@@ -272,6 +273,7 @@ Braintrust 문서 두 쪽에 AI 도우미에게 Braintrust MCP나 CLI로 피드�
 
 ## 변경 이력
 
+- 2026-12-14: Zhao 2026 원 논문 정보와 수치 정밀화(ai-wiki 요청 46, [sources/ai-wiki-req46-zhao-2026-factcheck.md](sources/ai-wiki-req46-zhao-2026-factcheck.md))
 - 2026-12-08: 웹 보완(OTel GenAI 규약, Braintrust·Weave·Helicone·Phoenix, Claude Code 관측 기능, 로그 마스킹, 프롬프트 레지스트리) 추가
 - 2026-12-08: 세 갈래(평가, 관찰(운영), 관찰(실제 사용)) 발표 구성안 추가
 - 2026-12-08: ai-wiki 요청 39의 조사 결과로 처음 작성
