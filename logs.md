@@ -1,5 +1,6 @@
 # 작업 기록
 
+- 2026-12-16: 사용자 지시로 "AI Agent 구성요소" 덱 63쪽을 좌 · 중 · 우 구조로 되돌리고 오른쪽 세 칸(Stop hook · Planning · Tasks · 목표 조건 판정)을 아래 화살표로 이어 아티팩트에 다시 올림 (→ docs/presentation-slides.md)
 - 2026-12-16: "AI Agent 구성요소" 덱 63쪽 Goal loop 구현을 Stop hook → 완료 판정 → 계속 진행의 loop 그림으로 바꾸고 Ralph loop · /goal은 출처 줄로 내려 아티팩트에 다시 올림 (→ docs/presentation-slides.md)
 - 2026-12-16: "AI Agent 구성요소" 덱 53쪽 Compaction 개념의 버림 · 위험 칸을 사용자 문구로 바꾸고 아티팩트에 다시 올림 (→ docs/presentation-slides.md)
 - 2026-12-16: 사용자 지시로 "AI 에이전트 활용" 덱 제작 사례의 41쪽 "측정 오류"를 지워 45쪽으로 만들고 아티팩트에 다시 올림 (→ docs/skill-mcp-deck.md)
