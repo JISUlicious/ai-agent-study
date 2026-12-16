@@ -1,5 +1,6 @@
 # 작업 기록
 
+- 2026-12-16: 사용자 지시로 "AI 에이전트 활용" 덱 제작 사례의 41쪽 "측정 오류"를 지워 45쪽으로 만들고 아티팩트에 다시 올림 (→ docs/skill-mcp-deck.md)
 - 2026-12-16: 사용자 제안으로 덱 10쪽을 형식(search_tickets 날짜)과 의미(web_search 검색어 "pg 504 오류 원인") 두 카드로 다시 짜고 아티팩트에 다시 올림 (→ docs/eval-observation-deck.md)
 - 2026-12-16: "AI Agent 구성요소" 덱 44쪽 노드를 Skill · MCP · Sub-agent · Compaction · Hook 순으로 바꾸고, Sub-agents 섹션을 MCP 뒤로 옮기고, 53쪽 Compaction 개념을 새로 만듦(68쪽) (→ docs/presentation-slides.md)
 - 2026-12-16: "AI Agent 구성요소" 덱 48쪽 Multi-agent 구조의 하단 문구를 "기능-역할 단위로 작업을 나눔. 작업 분배를 맡는 상위 관리자 유무에 따라 구분"으로 바꿈 (→ docs/presentation-slides.md)

@@ -525,17 +525,6 @@ P("평가 루프", M,
          n("설명 개선 최대 5회", "pu"), AR, n("검증 점수로 선택", "b")),
   "결과 품질과 호출 시점을 따로 측정", center=True)
 
-P("측정 오류", M,
-  '<div class="row" style="align-items:stretch">'
-  + card("병렬 10개", cls="k", lab="처음", num="6%",
-         text="발동 루프가 실행마다 임시 명령 파일을 같은 폴더에 생성. 사본 10개가 동시에 보여, 다른 사본 호출을 미발동으로 집계")
-  + '<div class="flow" style="flex:0 0 auto">' + ARL + "</div>"
-  + card("실행마다 별도 폴더", cls="o", lab="고친 뒤", num="35 / 36",
-         text="학습 질문 12개 모두 통과, 검증 8개 중 7개 통과, 오발동 0. 설명은 수정 불필요")
-  + "</div>",
-  "평가 도구도 검증 필요. 병렬 실행만으로 결과가 뒤집힘",
-  src="MoNooNoM 발동 루프, Sonnet, 2026-12-08, 질문마다 3회. 6%는 처음 실행의 recall")
-
 P("작성 요령", M,
   '<div class="row">'
   + card("설명은 적극적으로", text="Claude는 Skill을 덜 호출하는 경향. 써야 할 상황을 넉넉히 기술", cls="k")
@@ -595,7 +584,7 @@ html = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 에이전트 활용</title>
-<meta name="claude:search" content="Agent Skills와 MCP 활용 사례를 구현 방향 일곱 가지로 나눠 소개하는 46쪽 발표 슬라이드입니다. 키보드나 버튼으로 넘기고, 목록 · 펜 · 리허설 타이머를 쓸 수 있습니다. 밝은 회색 바탕에 주황 포인트, 알약 모양 노드 도식과 표로 구성된 HTML 덱입니다.">
+<meta name="claude:search" content="Agent Skills와 MCP 활용 사례를 구현 방향 일곱 가지로 나눠 소개하는 45쪽 발표 슬라이드입니다. 키보드나 버튼으로 넘기고, 목록 · 펜 · 리허설 타이머를 쓸 수 있습니다. 밝은 회색 바탕에 주황 포인트, 알약 모양 노드 도식과 표로 구성된 HTML 덱입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
