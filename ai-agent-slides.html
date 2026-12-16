@@ -620,8 +620,8 @@ const S = [
   note:'context에 들어가는 모든 것이 관리 대상'},
 {sec:'Context Engineering', title:'Context engineering 구현', type:'hub',
   center:{t:'Context engineering'},
-  right:[{t:'Transcript', c:'메시지 · 도구 결과를 쌓은 기록'},{t:'Tool call', c:'필요할 때 불러옴 (Skill · MCP 포함)'},{t:'Hook', c:'정해진 지점에서 context 수정'},{t:'Compaction', c:'오래된 기록을 요약으로 교체'}],
-  note:'transcript를 바탕으로 매 턴 context를 조립하고, tool call로 필요할 때 불러오고, hook으로 더하거나 고치고, compaction으로 줄임',
+  right:[{t:'Transcript', c:'메시지 · 도구 결과를 쌓은 기록'},{t:'Tool call', c:'필요할 때 불러옴 (Skill · MCP 포함)'},{t:'Hook', c:'정해진 지점에서 context 수정'},{t:'Compaction', c:'오래된 기록을 요약으로 교체'},{t:'Sub-agent', c:'별도 context에서 작업, 요약만 받음'}],
+  note:'매 턴 필요한 만큼의 context를 불러오기 · 편집 · 압축 · 분리',
   src:'Hook 예: Pi context, opencode session.context, OpenClaw before_prompt_build'},
 
 {sec:'Agent Skills', title:'Agent Skills 개념', type:'flow', steps:[
@@ -637,6 +637,11 @@ const S = [
   note:'지시, 실행 코드, 참고 자료를 한 폴더에 묶고 필요한 만큼만 불러오는 단위',
   src:'Agent Skills spec (agentskills.io): name은 폴더 이름과 같음'},
 
+{sec:'Sub-agents', title:'Sub-agent 개념', type:'hub',
+  left:[{t:'Main agent', c:'Tool call로 sub-agent를 생성'}],
+  center:{t:'Sub-agent', c:'별도의 Agent loop'},
+  right:[{t:'Context 분리', c:'자기 context에서 작업'},{t:'격리', c:'도구 · 권한 제한'},{t:'효율', c:'요약만 반환'}],
+  note:'도구 호출로 띄운 별도 루프가 따로 일하고 결과를 돌려줌', src:'Anthropic, Effective context engineering for AI agents (2025)'},
 {sec:'Sub-agents', title:'Multi-agent 구조', type:'canvas', h:380,
   texts:[{x:0,y:0,t:'중앙화 · 계층형',cls:'ct'},{x:620,y:0,t:'분산화 · 협업형 (swarm)',cls:'ct'},
     {x:0,y:340,t:'중앙의 supervisor가 나눠 주고 결과를 모음',cls:'cc'},{x:620,y:340,t:'에이전트끼리 작업을 넘기며 협업',cls:'cc'}],
@@ -644,12 +649,7 @@ const S = [
     {id:'w1',x:0,y:250,w:160,h:58,t:'Worker',c:'검색'},{id:'w2',x:190,y:250,w:160,h:58,t:'Worker',c:'분석'},{id:'w3',x:380,y:250,w:160,h:58,t:'Worker',c:'작성'},
     {id:'a1',x:620,y:70,w:200,h:58,t:'Agent A',c:'접수'},{id:'a2',x:920,y:70,w:200,h:58,t:'Agent B',c:'처리'},{id:'a3',x:770,y:250,w:200,h:58,t:'Agent C',c:'검토'}],
   edges:[['o','b','w1','t'],['o','b','w2','t'],['o','b','w3','t'],['a1','r','a2','l',{label:'작업 넘김'}],['a2','b','a3','r'],['a3','l','a1','b']],
-  note:'기능 · 역할 단위로 작업을 나눠 맡김', src:'Anthropic, Building Effective AI Agents 가이드 (2025)'},
-{sec:'Sub-agents', title:'Sub-agent 목적', type:'hub',
-  left:[{t:'Main agent', c:'Tool call로 sub-agent를 생성'}],
-  center:{t:'Sub-agent', c:'별도의 Agent loop'},
-  right:[{t:'Context 분리', c:'자기 context에서 작업'},{t:'격리', c:'도구 · 권한 제한'},{t:'효율', c:'요약만 반환'}],
-  note:'도구 호출로 띄운 별도 루프가 따로 일하고 결과를 돌려줌', src:'Anthropic, Effective context engineering for AI agents (2025)'},
+  note:'여러 에이전트로 나눌 때의 구조: 기능 · 역할 단위로 작업을 나눠 맡김', src:'Anthropic, Building Effective AI Agents 가이드 (2025)'},
 
 {sec:'MCP', title:'MCP 개념', type:'hub',
   left:[{t:'AI Agent', c:'Claude Code · IDE · 앱'}],

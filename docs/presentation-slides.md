@@ -30,7 +30,7 @@
 | 25–28 | Memory(내부, 외부), Agent Loop(구조, 작업 수행: 구조와 같은 루프 그림에 예시) |
 | 29–35 | Planning: LLM 한계 극복 현황, 오작동, Prompt chaining 다시 보기, CoT 프롬프트와 구조, 구현, Primitive AI Agent |
 | 36–44 | AI Agent 한계, Context Engineering(Transformer 구조 한계 1: Attention budget, Lost in the middle, Transformer 구조 한계 2: Context window 상한, Context window 초과, 개념, 원칙, 대상, 구현) |
-| 45–48 | Agent Skills(개념, 구성), Sub-agents(Multi-agent 구조, 목적) |
+| 45–48 | Agent Skills(개념, 구성), Sub-agents(개념, Multi-agent 구조) |
 | 49–52 | MCP(개념, 구성요소, 구조, 호출 과정) |
 | 53–63 | Hook: Controls · Verification(Hook 개념, 위치, 쓰임, 사례: Context engineering, Controls 개념, Hook 사례: Control, Sandbox 필요성과 구현, 조기 종료, Goal loop 구현, Verifier 검증 루프) |
 | 64–65 | General-Purpose AI Agent: 구조(매트릭스 보드의 구현요소 흐름), 사례 |
@@ -156,6 +156,7 @@
 
 ## 변경 이력
 
+- 2026-12-16: 발표 중 Sub-agent가 Context engineering 설명 없이 Multi-agent 구조로 바로 시작되던 문제를 고침(사용자 선택 1안). 44쪽 Context engineering 구현에 Sub-agent 칸(별도 context에서 작업, 요약만 받음)을 더하고 아래 문구를 사용자 제안을 다듬어 "매 턴 필요한 만큼의 context를 불러오기 · 편집 · 압축 · 분리"로 바꿈. 네 동작이 Tool call · Hook · Compaction · Sub-agent 칸과 하나씩 맞고, 원안 "불러오거나 편집, 압축, 또는 분리"의 동사 · 명사 섞임을 명사로 맞추고 41쪽의 "매 턴"을 남김(사용자 선택 3안). Sub-agents 섹션은 "Sub-agent 목적"을 "Sub-agent 개념"으로 바꿔 47쪽에 먼저 두고, Multi-agent 구조를 48쪽으로 옮겨 아래 문구 앞에 "여러 에이전트로 나눌 때의 구조"를 붙임. 사용자 요청으로 쪽 번호 참조는 넣지 않음. 고려한 대안: 44쪽 뒤에 "Context engineering 기법"(불러오기 · 압축 · 기록 · 분리) 다리 쪽을 새로 두는 2안은 44쪽과 겹치고 한 쪽이 늘어 택하지 않음
 - 2026-11-27: 사용자 요청으로 펜 옆에 "지우기" 버튼을 더함(지금 장의 그림만 지움). 장마다 따로 남고 새로 열면 지워지는 동작은 이미 그렇게 되어 있어 그대로 둠. 아티팩트 링크에 다시 올림
 - 2026-11-27: 사용자 요청으로 펜 도구를 더함(버튼 · P 키, 장마다 남는 그림, C 키로 지우기). 펜만 요청이라 색 · 굵기 선택과 지우개는 넣지 않음. 아티팩트 링크에 다시 올림
 - 2026-11-26: ai-wiki 요청 31 답으로 7쪽을 다듬음(설명 문장을 "크게 강화됨"으로, 오른쪽 열에 "+ RLHF", 출처에 InstructGPT Figure 8과 "예시는 설명용"). '확인 중'을 지움. Python 예시는 6쪽과 이어지게 그대로 두고, 원문 예(코드 질문 → 객관식)로 바꾸는 안은 쓰지 않음(사용자 확인: 예시 유지)
