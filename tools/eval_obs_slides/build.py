@@ -5,7 +5,7 @@
 - 틀 · 조작 코드 · 디자인은 "AI 에이전트 활용" 덱(tools/skill_mcp_slides/)의 common.css, controls.html,
   theme.css를 그대로 읽어 쓴다. 이 덱에만 필요한 부품은 EXTRA_CSS에 둔다.
 - overview.html: "LLM에서 AI Agent로" 덱 마지막 장(범용 에이전트) 도식을 옮긴 것. 2쪽에 쓴다.
-- 쪽 내용은 docs/eval-observation-lecture-plan.md의 구성(31쪽)을 따른다. 꼬리 문장은 기획안 내용 칸 문구.
+- 쪽 내용은 docs/eval-observation-lecture-plan.md의 구성(35쪽)을 따른다. 꼬리 문장은 기획안 내용 칸 문구.
 """
 from pathlib import Path
 
@@ -29,6 +29,21 @@ def P(title, meta, body, cap="", src="", center=False):
     if src:
         s += f'<p class="src">{src}</p>\n'
     slides.append(s + "</section>")
+
+
+SECS = [("Ⅰ", "평가"), ("Ⅱ", "관찰(운영)"), ("Ⅲ", "관찰(실제 사용)")]
+
+
+def DIV(i, msg):
+    """섹션 구분 쪽: 큰 번호 · 섹션 제목 · 한 줄 메시지 · 진행 표시(2026-12-16 사용자 지시)"""
+    _no[0] += 1
+    num, name = SECS[i]
+    prog = "".join(f'<span class="{"on" if j == i else ""}">{a} {b}</span>' for j, (a, b) in enumerate(SECS))
+    slides.append(
+        f'<section id="s{_no[0]:02d}" class="step dv">\n'
+        f'<div class="dvm"><p class="dvn">{num}</p><div class="dvt"><h2>{name}</h2><div class="dvb"></div>'
+        f'<p class="dvs">{msg}</p></div></div>\n'
+        f'<div class="dvp">{prog}</div>\n<p class="dvno">{_no[0]:02d}</p>\n</section>')
 
 
 def n(text, cls="w", small=""):
@@ -148,6 +163,8 @@ P("AI Agent는 언제 실수할까?", M,
 
 # ── Ⅰ. 평가 ───────────────────────────────────────────
 M = "Ⅰ. 평가"
+DIV(0, "에이전트가 배포되기 전 검증")
+
 P("기본 단위", M,
   flow(n("task", "pe", "과제와 성공 기준"), AR, n("trial", "w", "한 번의 실행"), AR,
        n("transcript", "w", "실행 기록 전체"), AR, n("outcome", "pe", "끝난 뒤 환경 상태"), AR,
@@ -231,57 +248,67 @@ P("LLM Judge 구성", M + " · 최종 응답",
       "“환불 접수함”    <b>사실성 실패</b> <i>접수 기록 없음</i>\n"
       "반품 방법 누락   <b>완전성 실패</b>"
       "</div></div>", style="align-items:center"),
-  "근거성(도구 출력과의 일치), 사실성(실제 상태와의 일치), 완전성(필수 항목 포함)별 통과/실패 판정. 판정 전에 근거를 작성하고 기준이 되는 답을 제공. 사람의 판정과 정렬한 뒤 사용",
+  "‘좋은 답인가’ 대신 항목마다 대조 대상을 정해 통과/실패로 판정",
   center=True)
 
 P("LLM Judge의 실패", M + " · 최종 응답",
-  row(card("속는 것", ["자기 보고", "긴 답"], cls="k"),
-      card("같이 틀리는 것", ["여러 판정 모델의 동시 오류"], cls="k"),
-      card("대응", ["보고를 가림", "상태 · 로그 기반 판정"], cls="o"))
-  + row(stat("44%", "transcript만 본 판정이 놓친 안전 위반"), style="flex:0 0 auto"),
-  "자기 보고와 긴 답에 대한 오판, 여러 판정 모델의 동시 오류. 보고를 가린 상태·로그 기반 판정",
-  src="Claw-Eval", center=True)
+  row(
+      col(card("잘못된 판단 근거", ["에이전트의 완료 보고", "transcript만 읽음"], cls="k"),
+          card("Voting의 한계", ["여러 판정 모델의 동시 오류"], cls="k"),
+          style="flex:1;gap:18px"),
+      ARL,
+      col(card("대응", ["에이전트의 보고 내용 보다는 상태/로그 기반으로 판정"], cls="o"), style="flex:1"),
+      style="align-items:center"),
+  "판정 모델의 실패도 결국 판단 근거의 문제",
+  src="Zhu 2026 · Advani 2026 · Claw-Eval 2026 · Kohli", center=True)
 
 P("채점 → 개선의 순환", M,
-  flow(n("transcript 읽기 · 메모", "w"), AR, n("실패 유형 분류", "w"), AR, n("집계", "w"), AR,
+  flow(n("transcript 읽고 문제 적기", "w"), AR, n("실패 유형 분류", "w"), AR, n("집계", "w"), AR,
        n("평가 과제화", "b"), style="justify-content:center")
-  + row(card("", text="트레이스별 첫 실패 위주로 기록", cls="f"),
+  + row(card("", text="transcript별 첫 실패 위주로 기록", cls="f"),
         card("", text="새 유형이 더 나오지 않을 때까지 반복", cls="f"))
   + ex("transcript 30개 중 대부분의 실패가 두세 유형에 집중"),
-  "transcript 직접 읽기와 메모 → 실패 유형 분류 → 집계 → 평가 과제화. 트레이스별 첫 실패 위주, 새 유형이 더 나오지 않을 때까지 반복",
+  "transcript 읽고 문제 적기 → 실패 유형 분류 → 집계 → 평가 과제화. transcript별 첫 실패 위주, 새 유형이 더 나오지 않을 때까지 반복",
   src="Hamel Husain · Shreya Shankar", center=True)
 
-P("채점 주기: 반복 실행", M,
-  row(card("pass@k", text="k번 중 한 번 이상 성공", lab="가능성", cls="k"),
-      card("pass^k", text="k번 모두 성공", lab="신뢰성", cls="o"),
-      stat("−24pp", "오류 주입 시 Pass^3 최대 하락, Pass@3은 그대로"), style="align-items:center"),
-  "pass@k는 k번 중 한 번 이상 성공, pass^k는 k번 모두 성공. 고객 관점의 기준은 pass^k",
-  src="Claw-Eval", center=True)
+P("반복 실행", M,
+  '<div class="trials"><span class="tl">같은 과제를 3번 실행</span>'
+  '<span class="t ok">✓</span><span class="t ng">✗</span><span class="t ok">✓</span></div>'
+  + row('<div class="card k"><p class="lab">가능성</p><h3>pass@k</h3><p>k번 중 한 번 이상 성공</p>'
+        '<p class="res">pass@3 → <b>통과</b></p></div>',
+        '<div class="card o"><p class="lab">신뢰성</p><h3>pass^k</h3><p>k번 모두 성공</p>'
+        '<p class="res">pass^3 → <b class="ng">실패</b></p></div>', style="align-items:stretch"),
+  "고객 관점의 기준은 pass^k", center=True)
 
-P("채점 주기: 구성 변경", M,
+P("모델과 하네스", M,
   row(stat("64.41", "같은 모델 · Claude Code"), stat("53.45", "같은 모델 · Codex", o=False),
-      col(card("", text="점수에 모델과 하네스가 함께 반영", cls="k"),
-          card("", text="벤치마크의 오염과 포화", cls="k"),
-          card("", text="고객 과제 기준으로 다시 측정", cls="o")), style="align-items:center"),
-  "점수에 함께 반영되는 모델과 하네스. 벤치마크의 오염과 포화. 고객 과제 기준의 재측정",
-  src="AlphaEval", center=True)
+      col(card("", text="공개 벤치마크의 오염과 포화", cls="k"),
+          card("", text="실제 사용 사례 미반영", cls="k"),
+          '<div class="arv"></div>',
+          card("", text="고객 과제로 평가 기준을 새로 만들기", cls="o"), style="gap:14px"), style="align-items:center")
+  + aside("평가 내용", "파트너 기업 7곳의 실제 업무 과제 94개"),
+  "LLM과 하네스가 모두 평가의 대상",
+  src="Lu 외, AlphaEval: Evaluating Agents in Production (2026, arXiv:2604.12162)", center=True)
 
 # ── Ⅱ. 관찰(운영) ─────────────────────────────────────
 M = "Ⅱ. 관찰(운영)"
+DIV(1, "배포된 에이전트의 실행 기록")
+
 P("관찰 대상", M,
-  '<div class="nest"><p class="lab">thread · 대화</p><div class="nest"><p class="lab">trace · 한 턴 <code>invoke_agent</code></p>'
-  + row(n("span · LLM 호출", "w"), n("span · 도구 호출 <code>execute_tool</code>", "pe"), n("span · LLM 호출", "w"))
+  '<div class="nest"><p class="lab">session · 대화</p><div class="nest"><p class="lab">invocation · 한 턴(사용자 요청부터 최종 응답까지)</p>'
+  + row(n("event · 사용자 메시지", "w"), n("event · LLM 응답(도구 호출)", "w"),
+        n("event · 도구 결과", "pe"), n("event · LLM 최종 응답", "w"))
   + "</div></div>"
-  + ex("실패한 요청의 trace에서 문제가 된 도구 호출 확인"),
-  "한 턴 = trace, LLM 호출·도구 호출 = span, 대화 = thread. OTel GenAI 규약의 이름(invoke_agent, execute_tool)을 공통 용어로 사용(Development 단계 명시)",
-  center=True)
+  + ex("실패한 요청의 invocation에서 문제가 된 도구 호출 확인"),
+  "session, invocation, event 단위로 대화를 관찰",
+  src="Google ADK 문서", center=True)
 
 P("민감 정보 관리", M,
   row(card("opt-in", text="내용 기록은 기본으로 끔", lab="01", cls="k"),
       card("마스킹", text="기록 시 전송 전에 가림", lab="02", cls="k"),
-      card("참조만", text="내용은 별도 저장소, span에는 참조", lab="03", cls="k"))
+      card("격리", text="내용은 권한 제한된 별도 저장소에 두고 참조만", lab="03", cls="k"))
   + ex("Claude Code의 프롬프트·도구 내용 기본 마스킹, 환경 변수로 항목별 활성화"),
-  "내용 기록은 opt-in 기본. 기록 시 전송 전 마스킹. 운영 환경은 내용을 별도 저장소에, span에는 참조만 저장",
+  "기본적으로 민감 정보는 저장을 피하되, 필요한 경우 마스킹 및 격리",
   center=True)
 
 P("비용과 지연", M,
@@ -306,6 +333,8 @@ P("운영 실패 → 평가셋", M,
 
 # ── Ⅲ. 관찰(실제 사용) ─────────────────────────────────
 M = "Ⅲ. 관찰(실제 사용)"
+DIV(2, "사용자가 작업 중에 하는 에이전트 확인")
+
 P("사람이 검토해야 할 이유", M,
   row(card("Simon Willison", text="검토 없는 사용은 vibe coding", lab="개발자 · Datasette 제작자", cls="k"),
       card("Hamel Husain", text="데이터 확인의 마찰 제거", lab="AI 평가 컨설턴트", cls="k"),
@@ -375,8 +404,35 @@ EXTRA_CSS = """<style>
 .dgx .bx { border: 3px solid #F0591E; border-radius: 34px; }
 .dgx .ln { position: absolute; left: 0; top: 0; }
 /* 이 덱의 부품 */
+/* 섹션 구분 쪽(2026-12-16 사용자 지시) */
+section.dv .dvm { position: absolute; left: 200px; top: 360px; display: flex; align-items: flex-start; gap: 56px; }
+section.dv .dvn { font-size: 120px; font-weight: 300; line-height: 0.95; color: #F0591E; min-width: 150px; }
+section.dv .dvt h2 { font-size: 72px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: #1A1A18; }
+section.dv .dvb { width: 96px; height: 4px; background: #F0591E; margin: 28px 0 26px; }
+section.dv .dvs { font-size: 36px; font-weight: 400; line-height: 1.4; color: #55554F; }
+section.dv .dvp { position: absolute; left: 200px; bottom: 120px; display: flex; gap: 48px; font-size: 24px; font-weight: 400; color: #A8A8A1; }
+section.dv .dvp .on { color: #1A1A18; font-weight: 500; border-bottom: 3px solid #F0591E; padding-bottom: 6px; }
+section.dv .dvno { position: absolute; right: 120px; bottom: 120px; font-size: 24px; font-weight: 500; color: #55554F; }
 .q { font-size: 72px; font-weight: 700; letter-spacing: -0.02em; text-align: center; color: #1A1A18; margin-bottom: 18px; }
 .q2 { color: #55554F; margin-top: -8px; }
+/* 19쪽: 세로 작은 화살표(문제 두 장 → 행동 한 장) */
+.arv { align-self: center; width: 2px; height: 34px; background: #1A1A18; position: relative; margin: 2px 0 10px; }
+.arv::after { content: ''; position: absolute; left: -7px; bottom: -4px; border: 8px solid transparent; border-top: 13px solid #1A1A18; border-bottom: 0; }
+/* 18쪽: 반복 실행 도식(2026-12-16 사용자 지시) */
+.trials { display: flex; align-items: center; justify-content: center; gap: 22px; margin-bottom: 40px; }
+.trials .tl { font-size: 28px; font-weight: 600; color: #55554F; margin-right: 12px; }
+.trials .t { width: 88px; height: 88px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 700; border: 3px solid #1A1A18; background: #FFFFFF; }
+.trials .t.ng { border-color: #F0591E; color: #F0591E; }
+.card .res { margin-top: 18px; padding-top: 16px; border-top: 2px solid #E2E2DD; font-size: 30px; font-weight: 600; }
+.card .res .ng { color: #F0591E; }
+/* 16쪽: 실패(점선 · 회색)와 대응(채운 주황)을 다른 모양으로(2026-12-16 사용자 지시) */
+.card.fail { border: 2px dashed #8A8A84; background: transparent; }
+.card.fail .lab { color: #8A8A84; }
+.card.fail h3 { color: #55554F; }
+.card.sol { background: #F0591E; border-color: #F0591E; color: #FFFFFF; }
+.card.sol .lab, .card.sol h3, .card.sol li, .card.sol p { color: #FFFFFF; }
+.card.sol li, .card.sol p { word-break: keep-all; }
+#s17 .card li { word-break: keep-all; }
 /* 10쪽: 형식 · 의미 인자 비교 카드 */
 .argc { display: flex; flex-direction: column; gap: 14px; }
 .argc .rq { font-weight: 600; }

@@ -222,8 +222,35 @@ section.div { padding: 108px 120px; display: flex; flex-direction: column; justi
 .dgx .bx { border: 3px solid #F0591E; border-radius: 34px; }
 .dgx .ln { position: absolute; left: 0; top: 0; }
 /* 이 덱의 부품 */
+/* 섹션 구분 쪽(2026-12-16 사용자 지시) */
+section.dv .dvm { position: absolute; left: 200px; top: 360px; display: flex; align-items: flex-start; gap: 56px; }
+section.dv .dvn { font-size: 120px; font-weight: 300; line-height: 0.95; color: #F0591E; min-width: 150px; }
+section.dv .dvt h2 { font-size: 72px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: #1A1A18; }
+section.dv .dvb { width: 96px; height: 4px; background: #F0591E; margin: 28px 0 26px; }
+section.dv .dvs { font-size: 36px; font-weight: 400; line-height: 1.4; color: #55554F; }
+section.dv .dvp { position: absolute; left: 200px; bottom: 120px; display: flex; gap: 48px; font-size: 24px; font-weight: 400; color: #A8A8A1; }
+section.dv .dvp .on { color: #1A1A18; font-weight: 500; border-bottom: 3px solid #F0591E; padding-bottom: 6px; }
+section.dv .dvno { position: absolute; right: 120px; bottom: 120px; font-size: 24px; font-weight: 500; color: #55554F; }
 .q { font-size: 72px; font-weight: 700; letter-spacing: -0.02em; text-align: center; color: #1A1A18; margin-bottom: 18px; }
 .q2 { color: #55554F; margin-top: -8px; }
+/* 19쪽: 세로 작은 화살표(문제 두 장 → 행동 한 장) */
+.arv { align-self: center; width: 2px; height: 34px; background: #1A1A18; position: relative; margin: 2px 0 10px; }
+.arv::after { content: ''; position: absolute; left: -7px; bottom: -4px; border: 8px solid transparent; border-top: 13px solid #1A1A18; border-bottom: 0; }
+/* 18쪽: 반복 실행 도식(2026-12-16 사용자 지시) */
+.trials { display: flex; align-items: center; justify-content: center; gap: 22px; margin-bottom: 40px; }
+.trials .tl { font-size: 28px; font-weight: 600; color: #55554F; margin-right: 12px; }
+.trials .t { width: 88px; height: 88px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 700; border: 3px solid #1A1A18; background: #FFFFFF; }
+.trials .t.ng { border-color: #F0591E; color: #F0591E; }
+.card .res { margin-top: 18px; padding-top: 16px; border-top: 2px solid #E2E2DD; font-size: 30px; font-weight: 600; }
+.card .res .ng { color: #F0591E; }
+/* 16쪽: 실패(점선 · 회색)와 대응(채운 주황)을 다른 모양으로(2026-12-16 사용자 지시) */
+.card.fail { border: 2px dashed #8A8A84; background: transparent; }
+.card.fail .lab { color: #8A8A84; }
+.card.fail h3 { color: #55554F; }
+.card.sol { background: #F0591E; border-color: #F0591E; color: #FFFFFF; }
+.card.sol .lab, .card.sol h3, .card.sol li, .card.sol p { color: #FFFFFF; }
+.card.sol li, .card.sol p { word-break: keep-all; }
+#s17 .card li { word-break: keep-all; }
 /* 10쪽: 형식 · 의미 인자 비교 카드 */
 .argc { display: flex; flex-direction: column; gap: 14px; }
 .argc .rq { font-weight: 600; }
@@ -302,29 +329,34 @@ section.div { padding: 108px 120px; display: flex; flex-direction: column; justi
 <div class="nl"></div><p class="cap">초기 단계에서 생긴 오류를 뒤늦게 발견. 실패에도 성공으로 보고하는 경향</p>
 <p class="src">Zhao 외, Failure as a Process: An Anatomy of CLI Coding Agent Trajectories (2026, arXiv:2607.09510) · Replit 사례</p>
 </section>
-<section id="s06" class="step">
-<div class="sh"><h2>기본 단위</h2><p class="meta">Ⅰ. 평가 · 06</p></div>
+<section id="s06" class="step dv">
+<div class="dvm"><p class="dvn">Ⅰ</p><div class="dvt"><h2>평가</h2><div class="dvb"></div><p class="dvs">에이전트가 배포되기 전 검증</p></div></div>
+<div class="dvp"><span class="on">Ⅰ 평가</span><span class="">Ⅱ 관찰(운영)</span><span class="">Ⅲ 관찰(실제 사용)</span></div>
+<p class="dvno">06</p>
+</section>
+<section id="s07" class="step">
+<div class="sh"><h2>기본 단위</h2><p class="meta">Ⅰ. 평가 · 07</p></div>
 <div class="bd c">
 <div class="flow" style="justify-content:center"><div class="n pe"><p>task<small>과제와 성공 기준</small></p></div><div class="ar"></div><div class="n w"><p>trial<small>한 번의 실행</small></p></div><div class="ar"></div><div class="n w"><p>transcript<small>실행 기록 전체</small></p></div><div class="ar"></div><div class="n pe"><p>outcome<small>끝난 뒤 환경 상태</small></p></div><div class="ar"></div><div class="n b"><p>grader<small>채점 로직</small></p></div></div>
 </div>
 <div class="nl"></div><p class="cap">같은 task를 여러 trial로 반복. grader는 transcript와 outcome을 모두 볼 수 있음</p>
 </section>
-<section id="s07" class="step">
-<div class="sh"><h2>채점 대상</h2><p class="meta">Ⅰ. 평가 · 07</p></div>
+<section id="s08" class="step">
+<div class="sh"><h2>채점 대상</h2><p class="meta">Ⅰ. 평가 · 08</p></div>
 <div class="bd c">
 <div class="row" style=""><div class="card k"><p class="lab">01</p><h3>최종 응답</h3><p>마지막 답변 내용</p></div><div class="card k"><p class="lab">02</p><h3>trajectory</h3><p>도구 호출 순서와 경로</p></div><div class="card k"><p class="lab">03</p><h3>단일 스텝</h3><p>특정 시점의 한 번의 선택</p></div><div class="card o"><p class="lab">04</p><h3>상태 변화</h3><p>작업 뒤 바뀐 환경</p></div></div>
 </div>
 <div class="nl"></div><p class="cap">LLM 답변, tool 이력, 상태 변화 등 정형/비정형 혼재. 상태 변화부터 최종 응답까지 거꾸로 검증</p>
 </section>
-<section id="s08" class="step">
-<div class="sh"><h2>상태 기반 검증</h2><p class="meta">Ⅰ. 평가 · 상태 변화 · 08</p></div>
+<section id="s09" class="step">
+<div class="sh"><h2>상태 기반 검증</h2><p class="meta">Ⅰ. 평가 · 상태 변화 · 09</p></div>
 <div class="bd c">
 <div class="vs"><div class="card x"><p class="lab">에이전트 응답</p><p class="big">“회의 잡았어요”</p></div><div class="ar lg"></div><div class="card o"><p class="lab">환경 상태</p><p class="big">캘린더에 이벤트 생성 여부</p></div></div>
 </div>
 <div class="nl"></div><p class="cap">텍스트 답변을 검증하는 것이 아니라 변경된 환경 상태를 검증</p>
 </section>
-<section id="s09" class="step">
-<div class="sh"><h2>도구 사용 여부</h2><p class="meta">Ⅰ. 평가 · 단일 스텝 · 09</p></div>
+<section id="s10" class="step">
+<div class="sh"><h2>도구 사용 여부</h2><p class="meta">Ⅰ. 평가 · 단일 스텝 · 10</p></div>
 <div class="bd c">
 <div class="row" style="align-items:center"><div class="card k"><h3>질문</h3><p>“지난주 장애 처리 결과 찾아줘”</p></div><div class="col" style="flex:0 0 auto;gap:16px"><pre class="tool">{
   "name": "<b>search_docs</b>",
@@ -341,8 +373,8 @@ section.div { padding: 108px 120px; display: flex; flex-direction: column; justi
 </div>
 <div class="nl"></div><p class="cap">도구 선택 정확도. 설명이 비슷한 도구 사이에서 정확한 도구 선택 여부</p>
 </section>
-<section id="s10" class="step">
-<div class="sh"><h2>도구 사용 내역</h2><p class="meta">Ⅰ. 평가 · 단일 스텝 · 10</p></div>
+<section id="s11" class="step">
+<div class="sh"><h2>도구 사용 내역</h2><p class="meta">Ⅰ. 평가 · 단일 스텝 · 11</p></div>
 <div class="bd c">
 <div class="row" style="align-items:stretch"><div class="card k argc"><p class="lab">코드로 확인</p><h3>형식 ✓</h3><p class="rq">“지난주 장애 처리 결과 찾아줘”</p><pre class="tool">search_tickets({
   "type": "장애",
@@ -354,162 +386,172 @@ section.div { padding: 108px 120px; display: flex; flex-direction: column; justi
 </div>
 <div class="nl"></div><p class="cap">올바른 도구 선택, 정확한 인자 전달</p>
 </section>
-<section id="s11" class="step">
-<div class="sh"><h2>Skill 사용 여부</h2><p class="meta">Ⅰ. 평가 · 단일 스텝 · 11</p></div>
+<section id="s12" class="step">
+<div class="sh"><h2>Skill 사용 여부</h2><p class="meta">Ⅰ. 평가 · 단일 스텝 · 12</p></div>
 <div class="bd c">
 <div class="row" style=""><div class="card k"><p class="lab">양성 과제</p><h3>호출해야 할 때</h3><p>필요할 때 적절히 호출하는지</p></div><div class="card k"><p class="lab">음성 과제</p><h3>호출하지 않아야 할 때</h3><p>불필요할 때는 호출하지 않는지</p></div></div><div class="aside"><p class="lab">예시</p><p>단순 요약 요청에도 “보고서 작성” Skill 호출</p></div>
 </div>
 <div class="nl"></div><p class="cap">필요할 때 적절히 호출하고 불필요할 때는 호출하지 않는지. 두 방향 모두 평가셋에 포함</p>
 </section>
-<section id="s12" class="step">
-<div class="sh"><h2>순서 중요도</h2><p class="meta">Ⅰ. 평가 · trajectory · 12</p></div>
+<section id="s13" class="step">
+<div class="sh"><h2>순서 중요도</h2><p class="meta">Ⅰ. 평가 · trajectory · 13</p></div>
 <div class="bd c">
 <div class="row" style=""><div class="card k"><p class="lab">01</p><h3>요구사항 단위 판정</h3><p>필요한 단위 스텝을 모두 거쳤는가</p></div><div class="card k"><p class="lab">02</p><h3>선행 작업 판정</h3><p>필요한 선행 단위 스텝을 먼저 거쳤는가</p></div><div class="card f"><p class="lab">03</p><h3>효율 지표</h3><p>불필요한 스텝 없이 도달했는가</p></div></div><div class="aside"><p class="lab">예시</p><p>빈 시간 확인 없이 회의를 잡으면 선행 작업 판정 실패, 서로 무관한 두 조회는 순서가 바뀌어도 통과</p></div>
 </div>
 <div class="nl"></div><p class="cap">필요한 스텝과 선행 관계는 정답 조건, 그 밖의 경로는 효율로 평가</p>
 </section>
-<section id="s13" class="step">
-<div class="sh"><h2>비정형 답변의 채점</h2><p class="meta">Ⅰ. 평가 · 최종 응답 · 13</p></div>
+<section id="s14" class="step">
+<div class="sh"><h2>비정형 답변의 채점</h2><p class="meta">Ⅰ. 평가 · 최종 응답 · 14</p></div>
 <div class="bd c">
 <div class="row" style=""><div class="card k"><p class="lab">정형</p><h3>상태 변화</h3><p>DB 레코드, 캘린더 이벤트</p></div><div class="card k"><p class="lab">정형 · 비정형 혼재</p><h3>단일 스텝</h3><p>도구 이름 · 인자 형식, 자유 텍스트 인자(검색어 등)</p></div><div class="card k"><p class="lab">정형 · 비정형 혼재</p><h3>trajectory</h3><p>도구 호출 목록, 단계 사이의 추론 · 계획</p></div><div class="card o"><p class="lab">비정형</p><h3>최종 응답</h3><p>자연어 답변</p></div></div><div class="row" style=""><div class="card f"><h3>같은 답, 다른 표현</h3><p>“환불은 3~5일 걸립니다”<br>“영업일 기준 사흘에서 닷새 안에 환불돼요”</p></div><div class="card f"><h3>정답이 하나가 아님</h3><p>길이 · 어조 · 강조점이 달라도 모두 정답일 수 있음</p></div></div>
 </div>
 <div class="nl"></div><p class="cap">상태 변화나 대부분의 도구 호출은 정형 출력이므로 코드로 검증 가능하지만 LLM이 생성한 답변들은 코드로 검증할 수 없음</p>
 </section>
-<section id="s14" class="step">
-<div class="sh"><h2>적절한 채점 방식</h2><p class="meta">Ⅰ. 평가 · 14</p></div>
+<section id="s15" class="step">
+<div class="sh"><h2>적절한 채점 방식</h2><p class="meta">Ⅰ. 평가 · 15</p></div>
 <div class="bd c">
 <div class="row" style=""><div class="card k"><p class="lab">빠르고 재현 가능</p><h3>코드</h3><ul><li>상태</li><li>형식</li></ul></div><div class="card k"><p class="lab">유연하지만 보정 필요</p><h3>LLM</h3><ul><li>의미</li><li>어조</li></ul></div><div class="card k"><p class="lab">느리지만 기준점</p><h3>사람</h3><ul><li>기준 만들기</li><li>보정</li></ul></div></div>
 </div>
 <div class="nl"></div><p class="cap">코드로 검증할 수 있는 것은 코드로, 남는 의미 판단만 LLM. 사람은 LLM 판정의 기준을 만들고 보정</p>
 </section>
-<section id="s15" class="step">
-<div class="sh"><h2>LLM Judge 구성</h2><p class="meta">Ⅰ. 평가 · 최종 응답 · 15</p></div>
+<section id="s16" class="step">
+<div class="sh"><h2>LLM Judge 구성</h2><p class="meta">Ⅰ. 평가 · 최종 응답 · 16</p></div>
 <div class="bd c">
 <div class="row" style="align-items:center"><table class="tbl"><thead><tr><th>항목</th><th>대조 대상</th><th>판정</th></tr></thead><tbody><tr><td>근거성</td><td>도구 출력</td><td>통과 / 실패</td></tr><tr><td>사실성</td><td>실제 상태</td><td>통과 / 실패</td></tr><tr><td>완전성</td><td>필수 항목 목록</td><td>통과 / 실패</td></tr></tbody></table><div class="card f"><p class="lab">환불 답변 판정</p><div class="tree" style="font-size:24px;line-height:1.8">“배송비 무료”    <b>근거성 실패</b> <i>정책상 3,000원</i>
 “환불 접수함”    <b>사실성 실패</b> <i>접수 기록 없음</i>
 반품 방법 누락   <b>완전성 실패</b></div></div></div>
 </div>
-<div class="nl"></div><p class="cap">근거성(도구 출력과의 일치), 사실성(실제 상태와의 일치), 완전성(필수 항목 포함)별 통과/실패 판정. 판정 전에 근거를 작성하고 기준이 되는 답을 제공. 사람의 판정과 정렬한 뒤 사용</p>
-</section>
-<section id="s16" class="step">
-<div class="sh"><h2>LLM Judge의 실패</h2><p class="meta">Ⅰ. 평가 · 최종 응답 · 16</p></div>
-<div class="bd c">
-<div class="row" style=""><div class="card k"><h3>속는 것</h3><ul><li>자기 보고</li><li>긴 답</li></ul></div><div class="card k"><h3>같이 틀리는 것</h3><ul><li>여러 판정 모델의 동시 오류</li></ul></div><div class="card o"><h3>대응</h3><ul><li>보고를 가림</li><li>상태 · 로그 기반 판정</li></ul></div></div><div class="row" style="flex:0 0 auto"><div class="stat"><p class="v o">44%</p><p class="k">transcript만 본 판정이 놓친 안전 위반</p></div></div>
-</div>
-<div class="nl"></div><p class="cap">자기 보고와 긴 답에 대한 오판, 여러 판정 모델의 동시 오류. 보고를 가린 상태·로그 기반 판정</p>
-<p class="src">Claw-Eval</p>
+<div class="nl"></div><p class="cap">‘좋은 답인가’ 대신 항목마다 대조 대상을 정해 통과/실패로 판정</p>
 </section>
 <section id="s17" class="step">
-<div class="sh"><h2>채점 → 개선의 순환</h2><p class="meta">Ⅰ. 평가 · 17</p></div>
+<div class="sh"><h2>LLM Judge의 실패</h2><p class="meta">Ⅰ. 평가 · 최종 응답 · 17</p></div>
 <div class="bd c">
-<div class="flow" style="justify-content:center"><div class="n w"><p>transcript 읽기 · 메모</p></div><div class="ar"></div><div class="n w"><p>실패 유형 분류</p></div><div class="ar"></div><div class="n w"><p>집계</p></div><div class="ar"></div><div class="n b"><p>평가 과제화</p></div></div><div class="row" style=""><div class="card f"><p>트레이스별 첫 실패 위주로 기록</p></div><div class="card f"><p>새 유형이 더 나오지 않을 때까지 반복</p></div></div><div class="aside"><p class="lab">예시</p><p>transcript 30개 중 대부분의 실패가 두세 유형에 집중</p></div>
+<div class="row" style="align-items:center"><div class="col" style="flex:1;gap:18px"><div class="card k"><h3>잘못된 판단 근거</h3><ul><li>에이전트의 완료 보고</li><li>transcript만 읽음</li></ul></div><div class="card k"><h3>Voting의 한계</h3><ul><li>여러 판정 모델의 동시 오류</li></ul></div></div><div class="ar lg"></div><div class="col" style="flex:1"><div class="card o"><h3>대응</h3><ul><li>에이전트의 보고 내용 보다는 상태/로그 기반으로 판정</li></ul></div></div></div>
 </div>
-<div class="nl"></div><p class="cap">transcript 직접 읽기와 메모 → 실패 유형 분류 → 집계 → 평가 과제화. 트레이스별 첫 실패 위주, 새 유형이 더 나오지 않을 때까지 반복</p>
-<p class="src">Hamel Husain · Shreya Shankar</p>
+<div class="nl"></div><p class="cap">판정 모델의 실패도 결국 판단 근거의 문제</p>
+<p class="src">Zhu 2026 · Advani 2026 · Claw-Eval 2026 · Kohli</p>
 </section>
 <section id="s18" class="step">
-<div class="sh"><h2>채점 주기: 반복 실행</h2><p class="meta">Ⅰ. 평가 · 18</p></div>
+<div class="sh"><h2>채점 → 개선의 순환</h2><p class="meta">Ⅰ. 평가 · 18</p></div>
 <div class="bd c">
-<div class="row" style="align-items:center"><div class="card k"><p class="lab">가능성</p><h3>pass@k</h3><p>k번 중 한 번 이상 성공</p></div><div class="card o"><p class="lab">신뢰성</p><h3>pass^k</h3><p>k번 모두 성공</p></div><div class="stat"><p class="v o">−24pp</p><p class="k">오류 주입 시 Pass^3 최대 하락, Pass@3은 그대로</p></div></div>
+<div class="flow" style="justify-content:center"><div class="n w"><p>transcript 읽고 문제 적기</p></div><div class="ar"></div><div class="n w"><p>실패 유형 분류</p></div><div class="ar"></div><div class="n w"><p>집계</p></div><div class="ar"></div><div class="n b"><p>평가 과제화</p></div></div><div class="row" style=""><div class="card f"><p>transcript별 첫 실패 위주로 기록</p></div><div class="card f"><p>새 유형이 더 나오지 않을 때까지 반복</p></div></div><div class="aside"><p class="lab">예시</p><p>transcript 30개 중 대부분의 실패가 두세 유형에 집중</p></div>
 </div>
-<div class="nl"></div><p class="cap">pass@k는 k번 중 한 번 이상 성공, pass^k는 k번 모두 성공. 고객 관점의 기준은 pass^k</p>
-<p class="src">Claw-Eval</p>
+<div class="nl"></div><p class="cap">transcript 읽고 문제 적기 → 실패 유형 분류 → 집계 → 평가 과제화. transcript별 첫 실패 위주, 새 유형이 더 나오지 않을 때까지 반복</p>
+<p class="src">Hamel Husain · Shreya Shankar</p>
 </section>
 <section id="s19" class="step">
-<div class="sh"><h2>채점 주기: 구성 변경</h2><p class="meta">Ⅰ. 평가 · 19</p></div>
+<div class="sh"><h2>반복 실행</h2><p class="meta">Ⅰ. 평가 · 19</p></div>
 <div class="bd c">
-<div class="row" style="align-items:center"><div class="stat"><p class="v o">64.41</p><p class="k">같은 모델 · Claude Code</p></div><div class="stat"><p class="v">53.45</p><p class="k">같은 모델 · Codex</p></div><div class="col" style=""><div class="card k"><p>점수에 모델과 하네스가 함께 반영</p></div><div class="card k"><p>벤치마크의 오염과 포화</p></div><div class="card o"><p>고객 과제 기준으로 다시 측정</p></div></div></div>
+<div class="trials"><span class="tl">같은 과제를 3번 실행</span><span class="t ok">✓</span><span class="t ng">✗</span><span class="t ok">✓</span></div><div class="row" style="align-items:stretch"><div class="card k"><p class="lab">가능성</p><h3>pass@k</h3><p>k번 중 한 번 이상 성공</p><p class="res">pass@3 → <b>통과</b></p></div><div class="card o"><p class="lab">신뢰성</p><h3>pass^k</h3><p>k번 모두 성공</p><p class="res">pass^3 → <b class="ng">실패</b></p></div></div>
 </div>
-<div class="nl"></div><p class="cap">점수에 함께 반영되는 모델과 하네스. 벤치마크의 오염과 포화. 고객 과제 기준의 재측정</p>
-<p class="src">AlphaEval</p>
+<div class="nl"></div><p class="cap">고객 관점의 기준은 pass^k</p>
 </section>
 <section id="s20" class="step">
-<div class="sh"><h2>관찰 대상</h2><p class="meta">Ⅱ. 관찰(운영) · 20</p></div>
+<div class="sh"><h2>모델과 하네스</h2><p class="meta">Ⅰ. 평가 · 20</p></div>
 <div class="bd c">
-<div class="nest"><p class="lab">thread · 대화</p><div class="nest"><p class="lab">trace · 한 턴 <code>invoke_agent</code></p><div class="row" style=""><div class="n w"><p>span · LLM 호출</p></div><div class="n pe"><p>span · 도구 호출 <code>execute_tool</code></p></div><div class="n w"><p>span · LLM 호출</p></div></div></div></div><div class="aside"><p class="lab">예시</p><p>실패한 요청의 trace에서 문제가 된 도구 호출 확인</p></div>
+<div class="row" style="align-items:center"><div class="stat"><p class="v o">64.41</p><p class="k">같은 모델 · Claude Code</p></div><div class="stat"><p class="v">53.45</p><p class="k">같은 모델 · Codex</p></div><div class="col" style="gap:14px"><div class="card k"><p>공개 벤치마크의 오염과 포화</p></div><div class="card k"><p>실제 사용 사례 미반영</p></div><div class="arv"></div><div class="card o"><p>고객 과제로 평가 기준을 새로 만들기</p></div></div></div><div class="aside"><p class="lab">평가 내용</p><p>파트너 기업 7곳의 실제 업무 과제 94개</p></div>
 </div>
-<div class="nl"></div><p class="cap">한 턴 = trace, LLM 호출·도구 호출 = span, 대화 = thread. OTel GenAI 규약의 이름(invoke_agent, execute_tool)을 공통 용어로 사용(Development 단계 명시)</p>
+<div class="nl"></div><p class="cap">LLM과 하네스가 모두 평가의 대상</p>
+<p class="src">Lu 외, AlphaEval: Evaluating Agents in Production (2026, arXiv:2604.12162)</p>
 </section>
-<section id="s21" class="step">
-<div class="sh"><h2>민감 정보 관리</h2><p class="meta">Ⅱ. 관찰(운영) · 21</p></div>
-<div class="bd c">
-<div class="row" style=""><div class="card k"><p class="lab">01</p><h3>opt-in</h3><p>내용 기록은 기본으로 끔</p></div><div class="card k"><p class="lab">02</p><h3>마스킹</h3><p>기록 시 전송 전에 가림</p></div><div class="card k"><p class="lab">03</p><h3>참조만</h3><p>내용은 별도 저장소, span에는 참조</p></div></div><div class="aside"><p class="lab">예시</p><p>Claude Code의 프롬프트·도구 내용 기본 마스킹, 환경 변수로 항목별 활성화</p></div>
-</div>
-<div class="nl"></div><p class="cap">내용 기록은 opt-in 기본. 기록 시 전송 전 마스킹. 운영 환경은 내용을 별도 저장소에, span에는 참조만 저장</p>
+<section id="s21" class="step dv">
+<div class="dvm"><p class="dvn">Ⅱ</p><div class="dvt"><h2>관찰(운영)</h2><div class="dvb"></div><p class="dvs">배포된 에이전트의 실행 기록</p></div></div>
+<div class="dvp"><span class="">Ⅰ 평가</span><span class="on">Ⅱ 관찰(운영)</span><span class="">Ⅲ 관찰(실제 사용)</span></div>
+<p class="dvno">21</p>
 </section>
 <section id="s22" class="step">
-<div class="sh"><h2>비용과 지연</h2><p class="meta">Ⅱ. 관찰(운영) · 22</p></div>
+<div class="sh"><h2>관찰 대상</h2><p class="meta">Ⅱ. 관찰(운영) · 22</p></div>
+<div class="bd c">
+<div class="nest"><p class="lab">session · 대화</p><div class="nest"><p class="lab">invocation · 한 턴(사용자 요청부터 최종 응답까지)</p><div class="row" style=""><div class="n w"><p>event · 사용자 메시지</p></div><div class="n w"><p>event · LLM 응답(도구 호출)</p></div><div class="n pe"><p>event · 도구 결과</p></div><div class="n w"><p>event · LLM 최종 응답</p></div></div></div></div><div class="aside"><p class="lab">예시</p><p>실패한 요청의 invocation에서 문제가 된 도구 호출 확인</p></div>
+</div>
+<div class="nl"></div><p class="cap">session, invocation, event 단위로 대화를 관찰</p>
+<p class="src">Google ADK 문서</p>
+</section>
+<section id="s23" class="step">
+<div class="sh"><h2>민감 정보 관리</h2><p class="meta">Ⅱ. 관찰(운영) · 23</p></div>
+<div class="bd c">
+<div class="row" style=""><div class="card k"><p class="lab">01</p><h3>opt-in</h3><p>내용 기록은 기본으로 끔</p></div><div class="card k"><p class="lab">02</p><h3>마스킹</h3><p>기록 시 전송 전에 가림</p></div><div class="card k"><p class="lab">03</p><h3>격리</h3><p>내용은 권한 제한된 별도 저장소에 두고 참조만</p></div></div><div class="aside"><p class="lab">예시</p><p>Claude Code의 프롬프트·도구 내용 기본 마스킹, 환경 변수로 항목별 활성화</p></div>
+</div>
+<div class="nl"></div><p class="cap">기본적으로 민감 정보는 저장을 피하되, 필요한 경우 마스킹 및 격리</p>
+</section>
+<section id="s24" class="step">
+<div class="sh"><h2>비용과 지연</h2><p class="meta">Ⅱ. 관찰(운영) · 24</p></div>
 <div class="bd c">
 <div class="vs"><div class="card x"><p class="lab">기준이 아님</p><p class="big">토큰 단가</p></div><div class="ar lg"></div><div class="card o"><p class="lab">기준</p><p class="big">과제당 비용</p></div></div><div class="row" style=""><div class="card f"><h3>턴 수</h3></div><div class="card f"><h3>캐시 적중률</h3></div><div class="card f"><h3>출력 길이</h3></div></div><div class="aside"><p class="lab">예시</p><p>캐시 무효화로 같은 과제의 비용 급증</p></div>
 </div>
 <div class="nl"></div><p class="cap">토큰 단가 대신 과제당 비용. 턴 수, 캐시 적중률, 출력 길이가 결정 요인</p>
 </section>
-<section id="s23" class="step">
-<div class="sh"><h2>단계별 제어 도구</h2><p class="meta">Ⅱ. 관찰(운영) · 23</p></div>
+<section id="s25" class="step">
+<div class="sh"><h2>단계별 제어 도구</h2><p class="meta">Ⅱ. 관찰(운영) · 25</p></div>
 <div class="bd c">
 <div class="flow" style="justify-content:center"><div class="n w"><p>요청</p></div><div class="ar"></div><div class="n b"><p>가드레일<small>실행 중 즉시 차단</small></p></div><div class="ar"></div><div class="n w"><p>실행</p></div><div class="ar"></div><div class="n pu"><p>평가기<small>실행 후 검사</small></p></div></div><div class="aside"><p class="lab">예시</p><p>PreToolUse hook으로 DROP TABLE 차단</p></div>
 </div>
 <div class="nl"></div><p class="cap">가드레일(실행 중 즉시 차단)과 평가기(실행 후 검사). 전편 hooks 장과 연결</p>
 </section>
-<section id="s24" class="step">
-<div class="sh"><h2>운영 실패 → 평가셋</h2><p class="meta">Ⅱ. 관찰(운영) · 24</p></div>
+<section id="s26" class="step">
+<div class="sh"><h2>운영 실패 → 평가셋</h2><p class="meta">Ⅱ. 관찰(운영) · 26</p></div>
 <div class="bd c">
 <div class="flow" style="justify-content:center"><div class="n w"><p>운영 trace</p></div><div class="ar"></div><div class="n pe"><p>실패 사례</p></div><div class="ar"></div><div class="n b"><p>평가셋 추가</p></div></div><div class="card f"><p class="lab">N-1 테스트</p><div class="flow" style=""><div class="n lt sm"><p>턴 1</p></div><div class="n lt sm"><p>턴 2</p></div><div class="n lt sm"><p>…</p></div><div class="n lt sm"><p>턴 N-1</p></div><div class="ar"></div><div class="n b sm"><p>턴 N 재생성</p></div></div><p style="margin-top:12px">앞 대화는 그대로 고정하고 마지막 턴만 다시 생성해 비교</p></div>
 </div>
 <div class="nl"></div><p class="cap">운영 trace의 실패 사례를 평가셋에 추가하는 순환. 앞 대화는 고정, 마지막 턴만 재생성하는 N-1 테스트</p>
 </section>
-<section id="s25" class="step">
-<div class="sh"><h2>사람이 검토해야 할 이유</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 25</p></div>
+<section id="s27" class="step dv">
+<div class="dvm"><p class="dvn">Ⅲ</p><div class="dvt"><h2>관찰(실제 사용)</h2><div class="dvb"></div><p class="dvs">사용자가 작업 중에 하는 에이전트 확인</p></div></div>
+<div class="dvp"><span class="">Ⅰ 평가</span><span class="">Ⅱ 관찰(운영)</span><span class="on">Ⅲ 관찰(실제 사용)</span></div>
+<p class="dvno">27</p>
+</section>
+<section id="s28" class="step">
+<div class="sh"><h2>사람이 검토해야 할 이유</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 28</p></div>
 <div class="bd c">
 <div class="row" style=""><div class="card k"><p class="lab">개발자 · Datasette 제작자</p><h3>Simon Willison</h3><p>검토 없는 사용은 vibe coding</p></div><div class="card k"><p class="lab">AI 평가 컨설턴트</p><h3>Hamel Husain</h3><p>데이터 확인의 마찰 제거</p></div><div class="card k"><p class="lab">Anthropic</p><h3>Claude Code 문서</h3><p>실행 첫 1분 관찰</p></div></div>
 </div>
 <div class="nl"></div><p class="cap">검토 없는 사용은 vibe coding(Willison). 데이터 확인의 마찰 제거(Hamel). 실행 첫 1분 관찰(Claude Code 문서)</p>
 </section>
-<section id="s26" class="step">
-<div class="sh"><h2>검토 대상</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 26</p></div>
+<section id="s29" class="step">
+<div class="sh"><h2>검토 대상</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 29</p></div>
 <div class="bd c">
 <div class="vs"><div class="card x"><p class="lab">마지막 요약</p><p class="big">“모두 완료했습니다”</p></div><div class="ar lg"></div><div class="card o"><p class="lab">환경의 증거</p><p class="big">도구 결과 · diff · 계획 · 컨텍스트 사용량</p></div></div><div class="aside"><p class="lab">예시</p><p>Claude Code transcript 보기(Ctrl+O), /context 화면</p></div>
 </div>
 <div class="nl"></div><p class="cap">도구 결과, diff, 계획, 컨텍스트 사용량. 마지막 요약 대신 환경의 증거</p>
 </section>
-<section id="s27" class="step">
-<div class="sh"><h2>검토 시점</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 27</p></div>
+<section id="s30" class="step">
+<div class="sh"><h2>검토 시점</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 30</p></div>
 <div class="bd c">
 <div class="flow" style="justify-content:center"><div class="n w"><p>계획</p></div><div class="ar"></div><div class="n b"><p>승인</p></div><div class="ar"></div><div class="n w"><p>실행</p></div><div class="ar"></div><div class="n pe"><p>이탈 시 중단<small>Esc</small></p></div><div class="ar"></div><div class="n pe"><p>되돌리기<small>/rewind</small></p></div></div><div class="aside warn"><p class="lab">주의</p><p>Bash로 바꾼 파일은 checkpoint 추적 대상 아님</p></div>
 </div>
 <div class="nl"></div><p class="cap">계획 승인 후 실행, 이탈 시 중단(Esc)과 되돌리기(/rewind). Bash로 바꾼 파일은 checkpoint 추적 대상 아님</p>
 </section>
-<section id="s28" class="step">
-<div class="sh"><h2>보고–상태 정합성</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 28</p></div>
+<section id="s31" class="step">
+<div class="sh"><h2>보고–상태 정합성</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 31</p></div>
 <div class="bd c">
 <div class="vs"><div class="card x"><p class="lab">에이전트 보고</p><p class="big">“2-bit도 4-bit와 같다”</p></div><div class="ar lg"></div><div class="card o"><p class="lab">실제 상태</p><p class="big">도구 호출 오류</p></div></div><div class="aside"><p class="lab">예시</p><p>Willison의 flash-moe 메모: “2-bit도 4-bit와 같다”는 주장과 실제 도구 호출 오류</p></div>
 </div>
 <div class="nl"></div><p class="cap">에이전트 자기 보고가 관찰자 판단에 주는 영향</p>
 </section>
-<section id="s29" class="step">
-<div class="sh"><h2>측정</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 29</p></div>
+<section id="s32" class="step">
+<div class="sh"><h2>측정</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 32</p></div>
 <div class="bd c">
 <div class="vs"><div class="card x"><p class="lab">체감</p><p class="big">빨라졌다</p></div><div class="ar lg"></div><div class="card o"><p class="lab">실측</p><p class="big">다른 결과</p></div></div><div class="row" style=""><div class="card f"><p>그래서 수치와 기록이 필요</p></div></div>
 </div>
 <div class="nl"></div><p class="cap">체감 속도와 실측의 차이. 수치와 기록의 필요성</p>
 <p class="src">METR 2025, 2026 (METR은 이 결과를 오래된 것으로 표시)</p>
 </section>
-<section id="s30" class="step">
-<div class="sh"><h2>권한 위임</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 30</p></div>
+<section id="s33" class="step">
+<div class="sh"><h2>권한 위임</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 33</p></div>
 <div class="bd c">
 <div class="flow" style="justify-content:center"><div class="n w"><p>auto 모드</p></div><div class="ar"></div><div class="n w"><p>YOLO</p></div><div class="ar"></div><div class="n pe"><p>긴 위임</p></div></div><div class="row" style=""><div class="card k"><h3>hooks</h3><p>정해진 시점에 반드시 실행</p></div><div class="card k"><h3>샌드박스</h3><p>폴더 · 네트워크 제한</p></div><div class="card k"><h3>최소 권한 토큰</h3><p>필요한 범위만 허용</p></div></div><div class="aside warn"><p class="lab">사례</p><p>Cursor 에이전트의 넓은 범위 API 토큰 사용, 운영 볼륨과 백업 삭제</p></div>
 </div>
 <div class="nl"></div><p class="cap">auto 모드, YOLO, 긴 위임으로의 변화. 사람 대신 확인하는 hooks, 샌드박스, 최소 권한 토큰</p>
 </section>
-<section id="s31" class="step">
-<div class="sh"><h2>정리</h2><p class="meta">마무리 · 31</p></div>
+<section id="s34" class="step">
+<div class="sh"><h2>정리</h2><p class="meta">마무리 · 34</p></div>
 <div class="bd c">
 <div class="flow" style="justify-content:center"><div class="n w"><p>사용 중 발견</p></div><div class="ar"></div><div class="n w"><p>운영 기록</p></div><div class="ar"></div><div class="n w"><p>평가셋</p></div><div class="ar"></div><div class="n b"><p>하네스 개선</p></div></div><div class="row" style=""><div class="card k"><p class="lab">다음 고객 과제에서 할 일</p><h3>평가</h3><ul><li>상태 변화 검사 하나</li><li>Skill 트리거 양방향 과제</li></ul></div><div class="card k"><p class="lab">다음 고객 과제에서 할 일</p><h3>운영</h3><ul><li>trace와 마스킹 설정</li></ul></div><div class="card k"><p class="lab">다음 고객 과제에서 할 일</p><h3>사용</h3><ul><li>첫 1분 관찰</li><li>보고 대신 diff 확인</li></ul></div></div>
 </div>
 <div class="nl"></div><p class="cap">사용 중 발견 → 운영 기록 → 평가셋 → 하네스 개선</p>
 </section>
-<section id="s32" class="step">
-<div class="sh"><h2>질의응답 · 참고 자료</h2><p class="meta">마무리 · 32</p></div>
+<section id="s35" class="step">
+<div class="sh"><h2>질의응답 · 참고 자료</h2><p class="meta">마무리 · 35</p></div>
 <div class="bd c">
 <div class="row" style=""><div class="card f"><h3>인물 원문</h3><ul><li>Simon Willison 블로그</li><li>Hamel Husain · Shreya Shankar 평가 글</li></ul></div><div class="card f"><h3>공식 문서</h3><ul><li>Anthropic: Demystifying evals for AI agents</li><li>Claude Code 문서</li><li>OpenTelemetry GenAI 규약</li></ul></div><div class="card f"><h3>연구</h3><ul><li>Zhao 2026</li><li>Claw-Eval</li><li>AlphaEval</li><li>METR</li></ul></div></div>
 </div>
