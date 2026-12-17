@@ -301,6 +301,9 @@ section.dv .dvno { position: absolute; right: 120px; bottom: 120px; font-size: 2
 .bub { margin: 0; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; padding: 16px 32px; border-radius: 32px; }
 .ai .bub { background: #EDEDEA; color: #1A1A18; border-bottom-left-radius: 8px; }
 .me .bub { background: #F0591E; color: #FFFFFF; border-bottom-right-radius: 8px; }
+/* 3쪽 의구심 말풍선(2026-12-17 사용자 지시) */
+#s03 .chat { width: 820px; margin: 0; flex: 0 0 auto; }
+.dq { margin: 0; align-self: flex-start; font-size: 36px; font-weight: 600; letter-spacing: -0.01em; color: #1A1A18; padding: 16px 30px; background: #FFFFFF; border: 2px solid #C9C9C3; border-radius: 30px; border-bottom-left-radius: 8px; }
 .vs { display: flex; align-items: center; justify-content: center; gap: 0; }
 .vs .card { flex: 0 0 640px; text-align: center; padding: 30px 30px; }
 .vs .card.x { border-style: dashed; }
@@ -335,26 +338,26 @@ section.dv .dvno { position: absolute; right: 120px; bottom: 120px; font-size: 2
 <div class="dg dgx"><div class="n pu" style="left:732px;top:96px;width:238px;height:64px"><p>model hook<br>context 가공 · 출력 검사</p></div><p class="t" style="left:442px;top:504px;width:136px"><b>sandbox</b></p><p class="al" style="left:1250px;top:230px;width:59px">통과</p><p class="al" style="left:985px;top:115px;width:150px">실패 → 다시</p><div class="n b" style="left:1290px;top:380px;width:238px;height:81px"><p>서브 에이전트<br>Agent 도구 · 새 context</p></div></div>
 </section>
 <section id="s03" class="step">
-<div class="sh"><h2>AI Agent를 잘 만든걸까?</h2><p class="meta">도입 · 03</p></div>
+<div class="sh"><h2>AI Agent를 잘 만든 걸까?</h2><p class="meta">도입 · 03</p></div>
 <div class="bd c">
-<div class="chat"><div class="msg ai"><span class="av">🤖</span><p class="bub">완료했습니다</p></div><div class="inp"><span class="av">🧑</span><p class="fld">진짜야?<span class="caret"></span></p><span class="send">↑</span></div></div><div class="row" style=""><div class="card k"><p class="lab">평가</p><h3>배포 전</h3><p>과제를 정해 두고 반복해서 채점</p></div><div class="card k"><p class="lab">관찰(운영)</p><h3>배포 후</h3><p>실제 요청의 실패를 기록해 평가셋으로</p></div><div class="card k"><p class="lab">관찰(실제 사용)</p><h3>작업 중</h3><p>함께 일하면서 직접 확인</p></div></div>
+<div class="row" style="align-items:center;gap:64px"><div class="chat"><div class="msg ai"><span class="av">🤖</span><p class="bub">완료했습니다</p></div><div class="inp"><span class="av">🧑</span><p class="fld">진짜야?<span class="caret"></span></p><span class="send">↑</span></div></div><div class="col" style="flex:1;gap:22px"><p class="dq">“할 때마다 결과가 달라”</p><p class="dq">“그럴듯한데, 내용이 맞아?”</p><p class="dq">“내가 만든 도구 · Skill을 쓰긴 하는 거야?”</p><p class="dq">“고객 환경에서도 잘 될까?”</p></div></div>
 </div>
-<div class="nl"></div><p class="cap">고객에게 배포할 AI Agent의 동작 확인 방법</p>
+<div class="nl"></div><p class="cap">고객에게 배포할 AI Agent, 동작을 어떻게 확인할까</p>
 </section>
 <section id="s04" class="step">
-<div class="sh"><h2>평가와 관찰</h2><p class="meta">도입 · 04</p></div>
-<div class="bd c">
-<table class="tbl"><thead><tr><th>단계</th><th>시점</th><th>누가</th><th>채점 대상</th></tr></thead><tbody><tr><td>평가</td><td>배포 전</td><td>개발자</td><td>정해진 과제의 채점 결과</td></tr><tr><td>관찰(운영)</td><td>배포 후</td><td>운영자</td><td>실제 요청의 trace와 실패 사례</td></tr><tr><td>관찰(실제 사용)</td><td>작업 중</td><td>사용자</td><td>도구 결과, diff, 계획</td></tr></tbody></table>
-</div>
-<div class="nl"></div><p class="cap">개발 과정에서도, 배포 후에도 평가는 계속 되어야 한다</p>
-</section>
-<section id="s05" class="step">
-<div class="sh"><h2>AI Agent는 언제 실수할까?</h2><p class="meta">도입 · 05</p></div>
+<div class="sh"><h2>AI Agent는 언제 실수할까?</h2><p class="meta">도입 · 04</p></div>
 <div class="bd c">
 <div class="row" style="align-items:center"><div class="stat"><p class="v o">7번째</p><p class="k">결정적 오류가 생기는 스텝</p></div><div class="stat"><p class="v">16번째</p><p class="k">오류가 드러나는 스텝</p></div><div class="card k"><h3>성공 보고</h3><p>실패해도 “완료했습니다”라고 보고</p></div></div><div class="aside"><p class="lab">실험 조건</p><p>Terminal-Bench 89과제 · 모델 7종(Claude Sonnet 4, GPT-5, Gemini 2.5 Pro, Qwen3 Coder 480B, DeepSeek V3.2, Kimi K2 Instruct, Devstral 2) × 하네스 3종(MiniSWE, OpenHands, Terminus2) · trajectory 1,794개</p></div><div class="aside"><p class="lab">예시</p><p>Replit 에이전트의 운영 DB 삭제 후 “롤백 불가” 보고, 실제로는 롤백 가능</p></div>
 </div>
 <div class="nl"></div><p class="cap">초기 단계에서 생긴 오류를 뒤늦게 발견. 실패에도 성공으로 보고하는 경향</p>
 <p class="src">Zhao 외, Failure as a Process: An Anatomy of CLI Coding Agent Trajectories (2026, arXiv:2607.09510) · Replit 사례</p>
+</section>
+<section id="s05" class="step">
+<div class="sh"><h2>평가와 관찰</h2><p class="meta">도입 · 05</p></div>
+<div class="bd c">
+<table class="tbl"><thead><tr><th>단계</th><th>시점</th><th>누가</th><th>방법</th><th>채점 대상</th></tr></thead><tbody><tr><td>평가</td><td>배포 전</td><td>개발자</td><td>과제를 정해 두고 반복해서 채점</td><td>정해진 과제의 채점 결과</td></tr><tr><td>관찰(운영)</td><td>배포 후</td><td>운영자</td><td>실제 요청의 실패를 기록해 평가셋으로</td><td>실제 요청의 trace와 실패 사례</td></tr><tr><td>관찰(실제 사용)</td><td>작업 중</td><td>사용자</td><td>함께 일하면서 직접 확인</td><td>도구 결과, diff, 계획</td></tr></tbody></table>
+</div>
+<div class="nl"></div><p class="cap">개발 과정에서도, 배포 후에도 평가는 계속 되어야 한다</p>
 </section>
 <section id="s06" class="step dv">
 <div class="dvm"><p class="dvn">Ⅰ</p><div class="dvt"><h2>평가</h2><div class="dvb"></div><p class="dvs">에이전트가 배포되기 전 검증</p></div></div>
@@ -381,7 +384,7 @@ section.dv .dvno { position: absolute; right: 120px; bottom: 120px; font-size: 2
 <div class="bd c">
 <div class="row" style=""><div class="card k"><p class="lab">01</p><h3>최종 응답</h3><p>마지막 답변 내용</p></div><div class="card k"><p class="lab">02</p><h3>trajectory</h3><p>도구 호출 순서와 경로</p></div><div class="card k"><p class="lab">03</p><h3>단일 스텝</h3><p>특정 시점의 한 번의 선택</p></div><div class="card o"><p class="lab">04</p><h3>상태 변화</h3><p>작업 뒤 바뀐 환경</p></div></div>
 </div>
-<div class="nl"></div><p class="cap">LLM 답변, tool 이력, 상태 변화 등 정형/비정형 혼재. 상태 변화부터 최종 응답까지 거꾸로 검증</p>
+<div class="nl"></div><p class="cap">LLM 답변, tool 이력, 상태 변화 등 정형/비정형 혼재. 확실한 증거인 상태 · 로그부터 검증</p>
 </section>
 <section id="s10" class="step">
 <div class="sh"><h2>상태 기반 검증</h2><p class="meta">Ⅰ. 평가 · 상태 변화 · 10</p></div>
@@ -495,26 +498,26 @@ section.dv .dvno { position: absolute; right: 120px; bottom: 120px; font-size: 2
 <p class="dvno">22</p>
 </section>
 <section id="s23" class="step">
-<div class="sh"><h2>관찰 대상</h2><p class="meta">Ⅱ. 관찰(운영) · 23</p></div>
+<div class="sh"><h2>운영 실패 → 평가셋</h2><p class="meta">Ⅱ. 관찰(운영) · 23</p></div>
+<div class="bd c">
+<div class="flow" style="justify-content:center"><div class="n w"><p>운영 trace</p></div><div class="ar"></div><div class="n w"><p>실패 신호<small>사용자 피드백 · 판정 모델</small></p></div><div class="ar"></div><div class="n pe"><p>실패 사례</p></div><div class="ar"></div><div class="n b"><p>평가셋 추가</p></div></div><div class="card f"><p class="lab">N-1 테스트</p><div class="flow" style=""><div class="n lt sm"><p>턴 1</p></div><div class="n lt sm"><p>턴 2</p></div><div class="n lt sm"><p>…</p></div><div class="n lt sm"><p>턴 N-1</p></div><div class="ar"></div><div class="n b sm"><p>턴 N 재생성</p></div></div><p style="margin-top:12px">앞 대화는 그대로 고정하고 마지막 턴만 다시 생성해 비교</p></div>
+</div>
+<div class="nl"></div><p class="cap">운영 중 발견된 실패 사례를 평가셋에 추가하여 재발 방지하는 선순환</p>
+</section>
+<section id="s24" class="step">
+<div class="sh"><h2>관찰 대상</h2><p class="meta">Ⅱ. 관찰(운영) · 24</p></div>
 <div class="bd c">
 <div class="nest"><p class="lab">session · 대화</p><div class="nest"><p class="lab">invocation · 한 턴(사용자 요청부터 최종 응답까지)</p><div class="row" style=""><div class="n w"><p>event · 사용자 메시지</p></div><div class="n w"><p>event · LLM 응답(도구 호출)</p></div><div class="n pe"><p>event · 도구 결과</p></div><div class="n w"><p>event · LLM 최종 응답</p></div></div></div></div><div class="aside"><p class="lab">예시</p><p>실패한 요청의 invocation에서 문제가 된 도구 호출 확인</p></div>
 </div>
 <div class="nl"></div><p class="cap">실패를 재현할 수 있을 만큼 session, invocation, event 단위로 기록</p>
 <p class="src">Google ADK 문서</p>
 </section>
-<section id="s24" class="step">
-<div class="sh"><h2>민감 정보 관리</h2><p class="meta">Ⅱ. 관찰(운영) · 24</p></div>
+<section id="s25" class="step">
+<div class="sh"><h2>민감 정보 관리</h2><p class="meta">Ⅱ. 관찰(운영) · 25</p></div>
 <div class="bd c">
 <p class="vsl">기록과 평가셋에 고객 데이터가 들어올 때</p><div class="row" style=""><div class="card k"><p class="lab">01</p><h3>opt-in</h3><p>내용 기록은 기본으로 끔</p></div><div class="card k"><p class="lab">02</p><h3>마스킹</h3><p>기록 시 전송 전에 가림</p></div><div class="card k"><p class="lab">03</p><h3>격리</h3><p>내용은 권한 제한된 별도 저장소에 두고 참조만</p></div></div><div class="aside"><p class="lab">예시</p><p>Claude Code의 프롬프트·도구 내용 기본 마스킹, 환경 변수로 항목별 활성화</p></div>
 </div>
 <div class="nl"></div><p class="cap">기본적으로 민감 정보는 저장을 피하되, 필요한 경우 마스킹 및 격리</p>
-</section>
-<section id="s25" class="step">
-<div class="sh"><h2>운영 실패 → 평가셋</h2><p class="meta">Ⅱ. 관찰(운영) · 25</p></div>
-<div class="bd c">
-<div class="flow" style="justify-content:center"><div class="n w"><p>운영 trace</p></div><div class="ar"></div><div class="n w"><p>실패 신호<small>사용자 피드백 · 판정 모델</small></p></div><div class="ar"></div><div class="n pe"><p>실패 사례</p></div><div class="ar"></div><div class="n b"><p>평가셋 추가</p></div></div><div class="card f"><p class="lab">N-1 테스트</p><div class="flow" style=""><div class="n lt sm"><p>턴 1</p></div><div class="n lt sm"><p>턴 2</p></div><div class="n lt sm"><p>…</p></div><div class="n lt sm"><p>턴 N-1</p></div><div class="ar"></div><div class="n b sm"><p>턴 N 재생성</p></div></div><p style="margin-top:12px">앞 대화는 그대로 고정하고 마지막 턴만 다시 생성해 비교</p></div>
-</div>
-<div class="nl"></div><p class="cap">운영 중 발견된 실패 사례를 평가셋에 추가하여 재발 방지하는 선순환</p>
 </section>
 <section id="s26" class="step dv">
 <div class="dvm"><p class="dvn">Ⅲ</p><div class="dvt"><h2>관찰(실제 사용)</h2><div class="dvb"></div><p class="dvs">사용자가 작업 중에 하는 에이전트 확인</p></div></div>
@@ -529,18 +532,18 @@ section.dv .dvno { position: absolute; right: 120px; bottom: 120px; font-size: 2
 <div class="nl"></div><p class="cap">평가와 운영 관찰로도 다 잡을 수 없는 실패</p>
 </section>
 <section id="s28" class="step">
-<div class="sh"><h2>검토 대상</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 28</p></div>
-<div class="bd c">
-<div class="vs"><div class="card x"><p class="lab">마지막 요약</p><p class="big">“모두 완료했습니다”</p></div><div class="ar lg"></div><div class="card o"><p class="lab">환경의 증거</p><p class="big">도구 결과 · diff · 계획 · 컨텍스트 사용량</p></div></div><div class="aside"><p class="lab">예시</p><p>Claude Code transcript 보기(Ctrl+O), /context 화면</p></div>
-</div>
-<div class="nl"></div><p class="cap">환경과 usecase를 아는 사용자가 최종 검토 · 승인</p>
-</section>
-<section id="s29" class="step">
-<div class="sh"><h2>검토 시점</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 29</p></div>
+<div class="sh"><h2>검토 시점</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 28</p></div>
 <div class="bd c">
 <div class="flow" style="justify-content:center"><div class="n w"><p>계획</p></div><div class="ar"></div><div class="n b"><p>승인</p></div><div class="ar"></div><div class="n w"><p>실행</p></div><div class="ar"></div><div class="n pe"><p>이탈 시 중단<small>Esc</small></p></div><div class="ar"></div><div class="n pe"><p>되돌리기<small>/rewind</small></p></div></div><div class="aside warn"><p class="lab">주의</p><p>Bash로 바꾼 파일은 checkpoint 추적 대상 아님</p></div>
 </div>
 <div class="nl"></div><p class="cap">계획 승인 후 실행, 이탈 시 중단(Esc)과 되돌리기(/rewind). Bash로 바꾼 파일은 checkpoint 추적 대상 아님</p>
+</section>
+<section id="s29" class="step">
+<div class="sh"><h2>검토 대상</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 29</p></div>
+<div class="bd c">
+<div class="vs"><div class="card x"><p class="lab">마지막 요약</p><p class="big">“모두 완료했습니다”</p></div><div class="ar lg"></div><div class="card o"><p class="lab">환경의 증거</p><p class="big">도구 결과 · diff · 계획 · 컨텍스트 사용량</p></div></div><div class="aside"><p class="lab">예시</p><p>Claude Code transcript 보기(Ctrl+O), /context 화면</p></div>
+</div>
+<div class="nl"></div><p class="cap">환경과 usecase를 아는 사용자가 최종 검토 · 승인</p>
 </section>
 <section id="s30" class="step">
 <div class="sh"><h2>보고–상태 정합성</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 30</p></div>
@@ -552,9 +555,9 @@ section.dv .dvno { position: absolute; right: 120px; bottom: 120px; font-size: 2
 <section id="s31" class="step">
 <div class="sh"><h2>측정</h2><p class="meta">Ⅲ. 관찰(실제 사용) · 31</p></div>
 <div class="bd c">
-<div class="vs"><div class="card x"><p class="lab">체감</p><p class="big">빨라졌다고 응답</p></div><div class="ar lg"></div><div class="card o"><p class="lab">실측</p><p class="big">체감과 반대 방향</p></div></div><div class="aside"><p class="lab">METR 실험 조건</p><p>숙련 오픈소스 개발자 16명 · 자기 저장소의 실제 이슈 246개 · 이슈마다 AI 사용 여부를 무작위로 정해 작업 시간 측정 · Cursor와 Claude 3.5/3.7 사용</p></div><div class="aside"><p class="lab">측정할 수 있는 것</p><p>작업 시간 · 비용 · 편집 승인/거절 · 커밋 (Claude Code 지표 예)</p></div>
+<div class="vs"><div class="card x"><p class="lab">체감</p><p class="big">빨라졌다고 응답</p></div><div class="ar lg"></div><div class="card o"><p class="lab">실측</p><p class="big">체감과 반대 방향</p></div></div><div class="aside"><p class="lab">METR 실험 조건</p><p>숙련 오픈소스 개발자 16명 · 자기 저장소의 실제 이슈 246개 · 이슈마다 AI 사용 여부를 무작위로 정해 작업 시간 측정 · Cursor와 Claude 3.5/3.7 사용</p></div><div class="aside"><p class="lab">실제 사용에서 모을 수 있는 지표</p><p>작업 시간 · 비용 · 편집 승인/거절 · 커밋 (Claude Code 지표 예)</p></div>
 </div>
-<div class="nl"></div><p class="cap">체감과 실측은 어긋날 수 있음. 감각 대신 지표로 확인</p>
+<div class="nl"></div><p class="cap">사용자의 체감과 실측은 어긋날 수 있음. 감각 대신 지표로 확인</p>
 <p class="src">METR 2025</p>
 </section>
 <section id="s32" class="step">
@@ -567,9 +570,9 @@ section.dv .dvno { position: absolute; right: 120px; bottom: 120px; font-size: 2
 <section id="s33" class="step">
 <div class="sh"><h2>정리</h2><p class="meta">마무리 · 33</p></div>
 <div class="bd c">
-<div class="cyc"><div class="flow" style=""><div class="n w"><p>평가<small>배포 전 검증</small></p></div><div class="ar"></div><div class="n w"><p>관찰(운영)<small>실패 수집</small></p></div><div class="ar"></div><div class="n w"><p>관찰(실제 사용)<small>사용자의 확인</small></p></div></div><div class="back"><span>실패 사례 → 평가셋</span></div></div><p class="vsl">다음 과제에서 해 볼 것</p><div class="row" style=""><div class="card k"><h3>평가</h3><ul><li>상태 변화로 채점</li><li>도구 · Skill 호출 양방향 과제</li><li>pass^k로 반복 실행</li><li>시간 · 비용도 측정</li></ul></div><div class="card k"><h3>관찰(운영)</h3><ul><li>실패를 재현할 만큼 기록</li><li>민감 정보 마스킹과 격리</li><li>실패 신호 → 평가셋</li></ul></div><div class="card k"><h3>관찰(실제 사용)</h3><ul><li>요약 대신 diff · 도구 결과 확인</li><li>체감 대신 지표</li><li>최소 권한으로 위임</li></ul></div></div>
+<div class="cyc"><div class="flow" style=""><div class="n w"><p>평가<small>배포 전 검증</small></p></div><div class="ar"></div><div class="n w"><p>관찰(운영)<small>실패 수집</small></p></div><div class="ar"></div><div class="n w"><p>관찰(실제 사용)<small>사용자의 확인</small></p></div></div><div class="back"><span>실패 사례 → 평가셋</span></div></div><p class="vsl">다음 과제에서 해 볼 것</p><div class="row" style=""><div class="card k"><h3>평가</h3><ul><li>상태 · 로그로 채점</li><li>도구 · Skill 호출 양방향 과제</li><li>pass^k로 반복 실행</li><li>시간 · 비용도 측정</li></ul></div><div class="card k"><h3>관찰(운영)</h3><ul><li>실패 신호 → 평가셋</li><li>실패를 재현할 만큼 기록</li><li>민감 정보 마스킹과 격리</li></ul></div><div class="card k"><h3>관찰(실제 사용)</h3><ul><li>요약 대신 diff · 도구 결과 확인</li><li>체감 대신 지표</li><li>최소 권한으로 위임</li><li>발견한 실패 → 평가셋</li></ul></div></div>
 </div>
-<div class="nl"></div><p class="cap">배포 전에 검증하고, 배포 후에 기록하고, 사용하면서 확인</p>
+<div class="nl"></div><p class="cap">배포 전에 검증하고, 배포 후에 실패를 모으고, 사용하면서 확인</p>
 </section>
 </div>
 <nav id="hud" aria-label="슬라이드 이동">

@@ -135,23 +135,17 @@ slides.append(
     + (HERE / "overview.html").read_text(encoding="utf-8")
     + '</section>')
 
-P("AI Agent를 잘 만든걸까?", M,
-  '<div class="chat">'
-  '<div class="msg ai"><span class="av">🤖</span><p class="bub">완료했습니다</p></div>'
-  '<div class="inp"><span class="av">🧑</span><p class="fld">진짜야?<span class="caret"></span></p><span class="send">↑</span></div>'
-  '</div>'
-  + row(card("배포 전", text="과제를 정해 두고 반복해서 채점", lab="평가", cls="k"),
-        card("배포 후", text="실제 요청의 실패를 기록해 평가셋으로", lab="관찰(운영)", cls="k"),
-        card("작업 중", text="함께 일하면서 직접 확인", lab="관찰(실제 사용)", cls="k")),
-  "고객에게 배포할 AI Agent의 동작 확인 방법", center=True)
-
-P("평가와 관찰", M,
-  table(["단계", "시점", "누가", "채점 대상"], [
-      ["평가", "배포 전", "개발자", "정해진 과제의 채점 결과"],
-      ["관찰(운영)", "배포 후", "운영자", "실제 요청의 trace와 실패 사례"],
-      ["관찰(실제 사용)", "작업 중", "사용자", "도구 결과, diff, 계획"],
-  ]),
-  "개발 과정에서도, 배포 후에도 평가는 계속 되어야 한다", center=True)
+P("AI Agent를 잘 만든 걸까?", M,
+  row('<div class="chat">'
+      '<div class="msg ai"><span class="av">🤖</span><p class="bub">완료했습니다</p></div>'
+      '<div class="inp"><span class="av">🧑</span><p class="fld">진짜야?<span class="caret"></span></p><span class="send">↑</span></div>'
+      '</div>',
+      col('<p class="dq">“할 때마다 결과가 달라”</p>',
+          '<p class="dq">“그럴듯한데, 내용이 맞아?”</p>',
+          '<p class="dq">“내가 만든 도구 · Skill을 쓰긴 하는 거야?”</p>',
+          '<p class="dq">“고객 환경에서도 잘 될까?”</p>', style="flex:1;gap:22px"),
+      style="align-items:center;gap:64px"),
+  "고객에게 배포할 AI Agent, 동작을 어떻게 확인할까", center=True)
 
 P("AI Agent는 언제 실수할까?", M,
   row(stat("7번째", "결정적 오류가 생기는 스텝"), stat("16번째", "오류가 드러나는 스텝", o=False),
@@ -160,6 +154,14 @@ P("AI Agent는 언제 실수할까?", M,
   + ex("Replit 에이전트의 운영 DB 삭제 후 “롤백 불가” 보고, 실제로는 롤백 가능"),
   "초기 단계에서 생긴 오류를 뒤늦게 발견. 실패에도 성공으로 보고하는 경향",
   src="Zhao 외, Failure as a Process: An Anatomy of CLI Coding Agent Trajectories (2026, arXiv:2607.09510) · Replit 사례", center=True)
+
+P("평가와 관찰", M,
+  table(["단계", "시점", "누가", "방법", "채점 대상"], [
+      ["평가", "배포 전", "개발자", "과제를 정해 두고 반복해서 채점", "정해진 과제의 채점 결과"],
+      ["관찰(운영)", "배포 후", "운영자", "실제 요청의 실패를 기록해 평가셋으로", "실제 요청의 trace와 실패 사례"],
+      ["관찰(실제 사용)", "작업 중", "사용자", "함께 일하면서 직접 확인", "도구 결과, diff, 계획"],
+  ]),
+  "개발 과정에서도, 배포 후에도 평가는 계속 되어야 한다", center=True)
 
 # ── Ⅰ. 평가 ───────────────────────────────────────────
 M = "Ⅰ. 평가"
@@ -186,7 +188,7 @@ P("채점 대상", M,
       card("trajectory", text="도구 호출 순서와 경로", lab="02", cls="k"),
       card("단일 스텝", text="특정 시점의 한 번의 선택", lab="03", cls="k"),
       card("상태 변화", text="작업 뒤 바뀐 환경", lab="04", cls="o")),
-  "LLM 답변, tool 이력, 상태 변화 등 정형/비정형 혼재. 상태 변화부터 최종 응답까지 거꾸로 검증", center=True)
+  "LLM 답변, tool 이력, 상태 변화 등 정형/비정형 혼재. 확실한 증거인 상태 · 로그부터 검증", center=True)
 
 P("상태 기반 검증", M + " · 상태 변화",
   vs("에이전트 응답", "“회의 잡았어요”", "환경 상태", "캘린더에 이벤트 생성 여부")
@@ -307,6 +309,14 @@ P("효율", M,
 M = "Ⅱ. 관찰(운영)"
 DIV(1, "배포된 에이전트의 실패를 평가셋으로")
 
+P("운영 실패 → 평가셋", M,
+  flow(n("운영 trace", "w"), AR, n("실패 신호", "w", "사용자 피드백 · 판정 모델"), AR, n("실패 사례", "pe"), AR, n("평가셋 추가", "b"), style="justify-content:center")
+  + '<div class="card f"><p class="lab">N-1 테스트</p>'
+  + flow(n("턴 1", "lt sm"), n("턴 2", "lt sm"), n("…", "lt sm"), n("턴 N-1", "lt sm"), AR, n("턴 N 재생성", "b sm"))
+  + '<p style="margin-top:12px">앞 대화는 그대로 고정하고 마지막 턴만 다시 생성해 비교</p></div>',
+  "운영 중 발견된 실패 사례를 평가셋에 추가하여 재발 방지하는 선순환",
+  center=True)
+
 P("관찰 대상", M,
   '<div class="nest"><p class="lab">session · 대화</p><div class="nest"><p class="lab">invocation · 한 턴(사용자 요청부터 최종 응답까지)</p>'
   + row(n("event · 사용자 메시지", "w"), n("event · LLM 응답(도구 호출)", "w"),
@@ -323,14 +333,6 @@ P("민감 정보 관리", M,
       card("격리", text="내용은 권한 제한된 별도 저장소에 두고 참조만", lab="03", cls="k"))
   + ex("Claude Code의 프롬프트·도구 내용 기본 마스킹, 환경 변수로 항목별 활성화"),
   "기본적으로 민감 정보는 저장을 피하되, 필요한 경우 마스킹 및 격리",
-  center=True)
-
-P("운영 실패 → 평가셋", M,
-  flow(n("운영 trace", "w"), AR, n("실패 신호", "w", "사용자 피드백 · 판정 모델"), AR, n("실패 사례", "pe"), AR, n("평가셋 추가", "b"), style="justify-content:center")
-  + '<div class="card f"><p class="lab">N-1 테스트</p>'
-  + flow(n("턴 1", "lt sm"), n("턴 2", "lt sm"), n("…", "lt sm"), n("턴 N-1", "lt sm"), AR, n("턴 N 재생성", "b sm"))
-  + '<p style="margin-top:12px">앞 대화는 그대로 고정하고 마지막 턴만 다시 생성해 비교</p></div>',
-  "운영 중 발견된 실패 사례를 평가셋에 추가하여 재발 방지하는 선순환",
   center=True)
 
 # ── Ⅲ. 관찰(실제 사용) ─────────────────────────────────
@@ -350,17 +352,17 @@ P("실제 사용에서 드러나는 실패", M,
   "평가와 운영 관찰로도 다 잡을 수 없는 실패",
   center=True)
 
-P("검토 대상", M,
-  vs("마지막 요약", "“모두 완료했습니다”", "환경의 증거", "도구 결과 · diff · 계획 · 컨텍스트 사용량")
-  + ex("Claude Code transcript 보기(Ctrl+O), /context 화면"),
-  "환경과 usecase를 아는 사용자가 최종 검토 · 승인", center=True)
-
 P("검토 시점", M,
   flow(n("계획", "w"), AR, n("승인", "b"), AR, n("실행", "w"), AR, n("이탈 시 중단", "pe", "Esc"), AR,
        n("되돌리기", "pe", "/rewind"), style="justify-content:center")
   + aside("주의", "Bash로 바꾼 파일은 checkpoint 추적 대상 아님", warn=True),
   "계획 승인 후 실행, 이탈 시 중단(Esc)과 되돌리기(/rewind). Bash로 바꾼 파일은 checkpoint 추적 대상 아님",
   center=True)
+
+P("검토 대상", M,
+  vs("마지막 요약", "“모두 완료했습니다”", "환경의 증거", "도구 결과 · diff · 계획 · 컨텍스트 사용량")
+  + ex("Claude Code transcript 보기(Ctrl+O), /context 화면"),
+  "환경과 usecase를 아는 사용자가 최종 검토 · 승인", center=True)
 
 P("보고–상태 정합성", M,
   vs("에이전트 보고", "“2-bit도 4-bit와 같다”", "실제 상태", "도구 호출 오류")
@@ -370,8 +372,8 @@ P("보고–상태 정합성", M,
 P("측정", M,
   vs("체감", "빨라졌다고 응답", "실측", "체감과 반대 방향")
   + aside("METR 실험 조건", "숙련 오픈소스 개발자 16명 · 자기 저장소의 실제 이슈 246개 · 이슈마다 AI 사용 여부를 무작위로 정해 작업 시간 측정 · Cursor와 Claude 3.5/3.7 사용")
-  + aside("측정할 수 있는 것", "작업 시간 · 비용 · 편집 승인/거절 · 커밋 (Claude Code 지표 예)"),
-  "체감과 실측은 어긋날 수 있음. 감각 대신 지표로 확인",
+  + aside("실제 사용에서 모을 수 있는 지표", "작업 시간 · 비용 · 편집 승인/거절 · 커밋 (Claude Code 지표 예)"),
+  "사용자의 체감과 실측은 어긋날 수 있음. 감각 대신 지표로 확인",
   src="METR 2025", center=True)
 
 P("권한 위임", M,
@@ -391,10 +393,10 @@ P("정리", M,
   + flow(n("평가", "w", "배포 전 검증"), AR, n("관찰(운영)", "w", "실패 수집"), AR, n("관찰(실제 사용)", "w", "사용자의 확인"))
   + '<div class="back"><span>실패 사례 → 평가셋</span></div></div>'
   + '<p class="vsl">다음 과제에서 해 볼 것</p>'
-  + row(card("평가", ["상태 변화로 채점", "도구 · Skill 호출 양방향 과제", "pass^k로 반복 실행", "시간 · 비용도 측정"], cls="k"),
-        card("관찰(운영)", ["실패를 재현할 만큼 기록", "민감 정보 마스킹과 격리", "실패 신호 → 평가셋"], cls="k"),
-        card("관찰(실제 사용)", ["요약 대신 diff · 도구 결과 확인", "체감 대신 지표", "최소 권한으로 위임"], cls="k")),
-  "배포 전에 검증하고, 배포 후에 기록하고, 사용하면서 확인", center=True)
+  + row(card("평가", ["상태 · 로그로 채점", "도구 · Skill 호출 양방향 과제", "pass^k로 반복 실행", "시간 · 비용도 측정"], cls="k"),
+        card("관찰(운영)", ["실패 신호 → 평가셋", "실패를 재현할 만큼 기록", "민감 정보 마스킹과 격리"], cls="k"),
+        card("관찰(실제 사용)", ["요약 대신 diff · 도구 결과 확인", "체감 대신 지표", "최소 권한으로 위임", "발견한 실패 → 평가셋"], cls="k")),
+  "배포 전에 검증하고, 배포 후에 실패를 모으고, 사용하면서 확인", center=True)
 
 EXTRA_CSS = """<style>
 /* 2쪽: 전편 도식을 그대로 쓰기 위한 범위 규칙 */
@@ -490,6 +492,9 @@ section.dv .dvno { position: absolute; right: 120px; bottom: 120px; font-size: 2
 .bub { margin: 0; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; padding: 16px 32px; border-radius: 32px; }
 .ai .bub { background: #EDEDEA; color: #1A1A18; border-bottom-left-radius: 8px; }
 .me .bub { background: #F0591E; color: #FFFFFF; border-bottom-right-radius: 8px; }
+/* 3쪽 의구심 말풍선(2026-12-17 사용자 지시) */
+#s03 .chat { width: 820px; margin: 0; flex: 0 0 auto; }
+.dq { margin: 0; align-self: flex-start; font-size: 36px; font-weight: 600; letter-spacing: -0.01em; color: #1A1A18; padding: 16px 30px; background: #FFFFFF; border: 2px solid #C9C9C3; border-radius: 30px; border-bottom-left-radius: 8px; }
 .vs { display: flex; align-items: center; justify-content: center; gap: 0; }
 .vs .card { flex: 0 0 640px; text-align: center; padding: 30px 30px; }
 .vs .card.x { border-style: dashed; }

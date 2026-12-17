@@ -1,5 +1,13 @@
 # 작업 기록
 
+- 2026-12-17: 사용자 요청으로 "AI Agent 관찰과 평가" 덱 PDF를 헤드리스 Chrome으로 만들어 HTML과 함께 GitHub에 올림 (→ README.md, docs/eval-observation-deck.md)
+- 2026-12-17: 사용자 지시로 덱 33쪽 정리에서 평가 · 관찰(실제 사용) 카드의 첫 항목을 뺌 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 사용자 제안으로 덱 도입을 문제 제기(3쪽, 의구심 나열) → 언제 실수할까(4쪽) → 평가와 관찰(5쪽, 방법 열 추가) 순서로 재구성 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 덱 도입 · 정리 점검, 후보 8개 중 1~4 · 8 반영(33쪽 카드 · 하단 문구, 3쪽 띄어쓰기), 5~7은 사용자 검토 중 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 덱 9쪽 "거꾸로 검증"의 근거 검토, 사용자 선택으로 하단 문구를 "확실한 증거인 상태 · 로그부터 검증"으로 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 사용자 지시로 덱 Ⅲ의 검토 시점(28쪽)과 검토 대상(29쪽) 순서를 바꿈, 흐름 먼저 · 항목 나중 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 덱 31쪽 "측정"을 효율 뒤로 옮기는 안 검토, 사용자 결정으로 Ⅲ에 두고 라벨 · 하단 문구를 실제 사용 쪽으로 다듬음 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 사용자 지시로 덱 관찰(운영) 섹션 순서를 평가셋 반영 → 관찰 대상 → 민감 정보 관리로 바꿈 (→ docs/eval-observation-deck.md)
 - 2026-12-17: ai-wiki 요청 52로 덱 20쪽 "파트너 기업 7곳" 확인. 이름은 비공개, 저자 연구팀 전체의 파트너, 표현은 그대로 둠 (→ docs/sources/ai-wiki-req52-alphaeval-partners.md)
 - 2026-12-17: 사용자 지시로 덱 18쪽 "LLM Judge의 실패"의 예시와 출처 AutoRefine을 뺌 (→ docs/eval-observation-deck.md)
 - 2026-12-17: 사용자 선택으로 덱 18쪽 하단 문구를 "판정 모델에게 명확한 판단 근거 제공"로 바꿈 (→ docs/eval-observation-deck.md)

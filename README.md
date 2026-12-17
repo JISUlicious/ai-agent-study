@@ -11,7 +11,7 @@ LLM에서 AI 에이전트까지의 발전 과정을 정리한 발표용 학습 �
 | `site/index.html` | 위 페이지의 독립 실행판. 정적 파일로 바로 열 수 있습니다. |
 | `agent-components-slides.html` | 에이전트 구성요소(LLM, Tool, Memory, Agent Loop)를 섹션별로 보는 인터랙티브 슬라이드 |
 | `adk-prompt-pipeline-slides.html` · `.pdf` | Google ADK에서 한 턴 동안 모델 요청이 만들어지는 과정을 범주 9개로 따라가는 슬라이드(43쪽)와 그 PDF. analysis-docs 덱의 사본 |
-| `eval-observation-slides.html` | "AI Agent 관찰과 평가" 발표 슬라이드(33쪽). 원본은 `tools/eval_obs_slides/build.py` |
+| `eval-observation-slides.html` · `.pdf` | "AI Agent 관찰과 평가" 발표 슬라이드(33쪽)와 그 PDF. 원본은 `tools/eval_obs_slides/build.py` |
 | `tools/sync_board.py` | 화이트보드의 배치를 `llm-to-agent-evo.html`로 옮기는 스크립트 |
 
 ## 보는 법
