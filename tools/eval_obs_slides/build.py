@@ -141,14 +141,14 @@ P("AI Agent를 잘 만든걸까?", M,
   '<div class="inp"><span class="av">🧑</span><p class="fld">진짜야?<span class="caret"></span></p><span class="send">↑</span></div>'
   '</div>'
   + row(card("배포 전", text="과제를 정해 두고 반복해서 채점", lab="평가", cls="k"),
-        card("배포 후", text="실제 요청의 기록을 남기고 살펴봄", lab="관찰(운영)", cls="k"),
+        card("배포 후", text="실제 요청의 실패를 기록해 평가셋으로", lab="관찰(운영)", cls="k"),
         card("작업 중", text="함께 일하면서 직접 확인", lab="관찰(실제 사용)", cls="k")),
   "고객에게 배포할 AI Agent의 동작 확인 방법", center=True)
 
-P("평가와 운영, 모니터링", M,
+P("평가와 관찰", M,
   table(["단계", "시점", "누가", "채점 대상"], [
       ["평가", "배포 전", "개발자", "정해진 과제의 채점 결과"],
-      ["관찰(운영)", "배포 후", "운영자", "실제 요청의 trace · 비용 · 실패"],
+      ["관찰(운영)", "배포 후", "운영자", "실제 요청의 trace와 실패 사례"],
       ["관찰(실제 사용)", "작업 중", "사용자", "도구 결과, diff, 계획"],
   ]),
   "개발 과정에서도, 배포 후에도 평가는 계속 되어야 한다", center=True)
@@ -171,6 +171,15 @@ P("기본 단위", M,
        n("grader", "b", "채점 로직"), style="justify-content:center")
   ,
   "같은 task를 여러 trial로 반복. grader는 transcript와 outcome을 모두 볼 수 있음", center=True)
+
+P("실패에서 평가셋으로", M,
+  flow(n("transcript 읽고 문제 적기", "w"), AR, n("실패 유형 분류", "w"), AR, n("집계", "w"), AR,
+       n("평가 과제화", "b"), style="justify-content:center")
+  + row(card("", text="transcript별 첫 실패 위주로 기록", cls="f"),
+        card("", text="새 유형이 더 나오지 않을 때까지 반복", cls="f"))
+  + ex("transcript 30개 중 대부분의 실패가 두세 유형에 집중"),
+  "문제 찾기 - 실패 유형 분류 - 과제화 사이클을 새 유형이 나오지 않을 때까지 반복",
+  src="Hamel Husain · Shreya Shankar", center=True)
 
 P("채점 대상", M,
   row(card("최종 응답", text="마지막 답변 내용", lab="01", cls="k"),
@@ -227,7 +236,7 @@ P("비정형 답변의 채점", M + " · 최종 응답",
       card("최종 응답", text="자연어 답변", lab="비정형", cls="o"))
   + row(card("같은 답, 다른 표현", text="“환불은 3~5일 걸립니다”<br>“영업일 기준 사흘에서 닷새 안에 환불돼요”", cls="f"),
         card("정답이 하나가 아님", text="길이 · 어조 · 강조점이 달라도 모두 정답일 수 있음", cls="f")),
-  "상태 변화나 대부분의 도구 호출은 정형 출력이므로 코드로 검증 가능하지만 LLM이 생성한 답변들은 코드로 검증할 수 없음",
+  "상태 변화나 도구 호출은 대부분 정형이므로 코드 검증이 가능하지만 LLM 답변은 코드 검증 불가",
   center=True)
 
 P("적절한 채점 방식", M,
@@ -261,15 +270,6 @@ P("LLM Judge의 실패", M + " · 최종 응답",
       style="align-items:center"),
   "판정 모델의 실패도 결국 판단 근거의 문제",
   src="Zhu 2026 · Advani 2026 · Claw-Eval 2026 · Kohli", center=True)
-
-P("채점 → 개선의 순환", M,
-  flow(n("transcript 읽고 문제 적기", "w"), AR, n("실패 유형 분류", "w"), AR, n("집계", "w"), AR,
-       n("평가 과제화", "b"), style="justify-content:center")
-  + row(card("", text="transcript별 첫 실패 위주로 기록", cls="f"),
-        card("", text="새 유형이 더 나오지 않을 때까지 반복", cls="f"))
-  + ex("transcript 30개 중 대부분의 실패가 두세 유형에 집중"),
-  "transcript 읽고 문제 적기 → 실패 유형 분류 → 집계 → 평가 과제화. transcript별 첫 실패 위주, 새 유형이 더 나오지 않을 때까지 반복",
-  src="Hamel Husain · Shreya Shankar", center=True)
 
 P("반복 실행", M,
   '<div class="trials"><span class="tl">같은 과제를 3번 실행</span>'
@@ -326,7 +326,7 @@ P("민감 정보 관리", M,
   center=True)
 
 P("운영 실패 → 평가셋", M,
-  flow(n("운영 trace", "w"), AR, n("실패 사례", "pe"), AR, n("평가셋 추가", "b"), style="justify-content:center")
+  flow(n("운영 trace", "w"), AR, n("실패 신호", "w", "사용자 피드백 · 판정 모델"), AR, n("실패 사례", "pe"), AR, n("평가셋 추가", "b"), style="justify-content:center")
   + '<div class="card f"><p class="lab">N-1 테스트</p>'
   + flow(n("턴 1", "lt sm"), n("턴 2", "lt sm"), n("…", "lt sm"), n("턴 N-1", "lt sm"), AR, n("턴 N 재생성", "b sm"))
   + '<p style="margin-top:12px">앞 대화는 그대로 고정하고 마지막 턴만 다시 생성해 비교</p></div>',
@@ -388,11 +388,11 @@ P("권한 위임", M,
 M = "마무리"
 P("정리", M,
   '<div class="cyc">'
-  + flow(n("평가", "w", "배포 전 검증"), AR, n("관찰(운영)", "w", "실행 기록"), AR, n("관찰(실제 사용)", "w", "사용자의 확인"))
+  + flow(n("평가", "w", "배포 전 검증"), AR, n("관찰(운영)", "w", "실패 수집"), AR, n("관찰(실제 사용)", "w", "사용자의 확인"))
   + '<div class="back"><span>실패 사례 → 평가셋</span></div></div>'
   + '<p class="vsl">다음 과제에서 해 볼 것</p>'
-  + row(card("평가", ["상태 변화로 검증하는 과제 하나", "같은 과제 여러 번 실행", "판정은 보고 대신 상태와 로그로"], cls="k"),
-        card("관찰(운영)", ["session · invocation 단위 기록", "민감 정보 마스킹과 격리", "실패 사례를 평가셋에"], cls="k"),
+  + row(card("평가", ["상태 변화로 채점", "도구 · Skill 호출 양방향 과제", "pass^k로 반복 실행", "시간 · 비용도 측정"], cls="k"),
+        card("관찰(운영)", ["실패를 재현할 만큼 기록", "민감 정보 마스킹과 격리", "실패 신호 → 평가셋"], cls="k"),
         card("관찰(실제 사용)", ["요약 대신 diff · 도구 결과 확인", "체감 대신 지표", "최소 권한으로 위임"], cls="k")),
   "배포 전에 검증하고, 배포 후에 기록하고, 사용하면서 확인", center=True)
 
@@ -466,7 +466,7 @@ section.dv .dvno { position: absolute; right: 120px; bottom: 120px; font-size: 2
 .card.sol { background: #F0591E; border-color: #F0591E; color: #FFFFFF; }
 .card.sol .lab, .card.sol h3, .card.sol li, .card.sol p { color: #FFFFFF; }
 .card.sol li, .card.sol p { word-break: keep-all; }
-#s17 .card li { word-break: keep-all; }
+#s18 .card li { word-break: keep-all; }
 /* 10쪽: 형식 · 의미 인자 비교 카드 */
 .argc { display: flex; flex-direction: column; gap: 14px; }
 .argc .rq { font-weight: 600; }

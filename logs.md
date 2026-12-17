@@ -1,5 +1,11 @@
 # 작업 기록
 
+- 2026-12-17: 사용자 문구로 덱 15쪽 "비정형 답변의 채점" 하단 문구를 줄임 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 사용자 문구로 덱 8쪽 "실패에서 평가셋으로" 하단 문구를 줄임 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 사용자 결정으로 덱 개선 순환 쪽을 기본 단위 바로 뒤로 옮기고 제목을 "실패에서 평가셋으로"로 바꿈 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 사용자 선택(B안)으로 덱 33쪽 정리의 순환 설명과 카드 항목을 다시 정리 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 흐름 점검 결과 중 도입 3 · 4쪽의 운영 소개와 25쪽 실패 신호 단계를 반영해 아티팩트 갱신 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 바뀐 범위 기준으로 덱 33쪽 전체 흐름을 점검하고 수정 후보 일곱 가지를 도출 (→ docs/eval-observation-deck.md)
 - 2026-12-17: 청중이 하네스 개발자가 아니라서 덱 "효율" 쪽 마지막 줄을 캐시 대신 도구 응답 간결화 · 페이지네이션으로 바꿈 (→ docs/eval-observation-deck.md)
 - 2026-12-17: 덱 "효율" 쪽 표를 지표 → 원인 → 개선 지점으로 바꾸고 마지막 줄 일반 용어, 예시 "원인 확인"으로 고침 (→ docs/eval-observation-deck.md)
 - 2026-12-17: 사용자 문구로 덱 "효율" 쪽 하단 문구와 첫 개선 지점(AGENTS.md, Agent Skills)을 바꿈 (→ docs/eval-observation-deck.md)
