@@ -56,6 +56,7 @@
 | [docs/sources/ai-wiki-req46b-zhao-2026-setup.md](docs/sources/ai-wiki-req46b-zhao-2026-setup.md) | ai-wiki 요청 46 후속 원 답변 사본: Zhao 2026 실험 조건(모델 · 스캐폴드 · 벤치마크) |
 | [docs/sources/ai-wiki-req47-passk-factcheck.md](docs/sources/ai-wiki-req47-passk-factcheck.md) | ai-wiki 요청 47 원 답변 사본: pass@k · pass^k의 출처와 정의 |
 | [docs/sources/ai-wiki-req48-alphaeval-factcheck.md](docs/sources/ai-wiki-req48-alphaeval-factcheck.md) | ai-wiki 요청 48 원 답변 사본: AlphaEval 서지 · 수치 · 점수 의미 확인 |
+| [docs/sources/ai-wiki-req52-alphaeval-partners.md](docs/sources/ai-wiki-req52-alphaeval-partners.md) | ai-wiki 요청 52 회신: AlphaEval 파트너 기업 7곳(이름 비공개, 연구팀 전체의 파트너) |
 | [docs/sources/ai-wiki-req49-perry-factcheck.md](docs/sources/ai-wiki-req49-perry-factcheck.md) | ai-wiki 요청 49 원 답변 사본: Perry 외 연구 확인(위키에 없음)과 가까운 대안 |
 | [docs/sources/ai-wiki-req50-perry-ingest.md](docs/sources/ai-wiki-req50-perry-ingest.md) | ai-wiki 요청 50 원 답변 사본: Perry 외 · METR · Khalid 외 2026 ingest 결과(실험 방법, 결과, 단서) |
 | [docs/sources/ai-wiki-req51-efficiency.md](docs/sources/ai-wiki-req51-efficiency.md) | ai-wiki 요청 51 답변 정리: "효율" 쪽의 측정 지표와 증상 → 개선 지점 근거 판정(개입 횟수 약, 지연 근거 없음) |

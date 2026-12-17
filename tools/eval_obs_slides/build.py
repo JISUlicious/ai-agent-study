@@ -267,10 +267,9 @@ P("LLM Judge의 실패", M + " · 최종 응답",
           style="flex:1;gap:18px"),
       ARL,
       col(card("대응", ["상태 · 로그 기반 판정", "코드 기반 검사", "컨텍스트 분리된 모델"], cls="o"), style="flex:1"),
-      style="align-items:center")
-  + ex("늘 ‘통과’만 내는 판정도 일치율 약 85% → 사람 라벨과 대조해 검증"),
+      style="align-items:center"),
   "판정 모델에게 명확한 판단 근거 제공",
-  src="Claw-Eval 2026 · Zhu 2026 · Adobe 2026 · AutoRefine 2026", center=True)
+  src="Claw-Eval 2026 · Zhu 2026 · Adobe 2026", center=True)
 
 P("반복 실행", M,
   '<div class="trials"><span class="tl">같은 과제를 3번 실행</span>'

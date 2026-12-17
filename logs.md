@@ -1,5 +1,7 @@
 # 작업 기록
 
+- 2026-12-17: ai-wiki 요청 52로 덱 20쪽 "파트너 기업 7곳" 확인. 이름은 비공개, 저자 연구팀 전체의 파트너, 표현은 그대로 둠 (→ docs/sources/ai-wiki-req52-alphaeval-partners.md)
+- 2026-12-17: 사용자 지시로 덱 18쪽 "LLM Judge의 실패"의 예시와 출처 AutoRefine을 뺌 (→ docs/eval-observation-deck.md)
 - 2026-12-17: 사용자 선택으로 덱 18쪽 하단 문구를 "판정 모델에게 명확한 판단 근거 제공"로 바꿈 (→ docs/eval-observation-deck.md)
 - 2026-12-17: 덱 18쪽 "LLM Judge의 실패"를 Voting 대신 자기 채점과 대응 세 방향(상태 · 로그, 코드 검사, 분리된 모델)으로 재구성 (→ docs/eval-observation-deck.md)
 - 2026-12-17: 아티팩트 여백이 커졌다는 보고에 덱 head에 claude:viewport-fit-sides 메타를 넣어 다시 올림, 사용자가 해결 확인 (→ docs/eval-observation-deck.md)
