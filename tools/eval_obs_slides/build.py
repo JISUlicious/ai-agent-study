@@ -263,13 +263,14 @@ P("LLM Judge 구성", M + " · 최종 응답",
 P("LLM Judge의 실패", M + " · 최종 응답",
   row(
       col(card("잘못된 판단 근거", ["에이전트의 완료 보고", "transcript만 읽음"], cls="k"),
-          card("Voting의 한계", ["여러 판정 모델의 동시 오류"], cls="k"),
+          card("자기 채점", ["에이전트가 자기 결과를 스스로 판정"], cls="k"),
           style="flex:1;gap:18px"),
       ARL,
-      col(card("대응", ["에이전트의 보고 내용 보다는 상태/로그 기반으로 판정"], cls="o"), style="flex:1"),
-      style="align-items:center"),
-  "판정 모델의 실패도 결국 판단 근거의 문제",
-  src="Zhu 2026 · Advani 2026 · Claw-Eval 2026 · Kohli", center=True)
+      col(card("대응", ["상태 · 로그 기반 판정", "코드 기반 검사", "컨텍스트 분리된 모델"], cls="o"), style="flex:1"),
+      style="align-items:center")
+  + ex("늘 ‘통과’만 내는 판정도 일치율 약 85% → 사람 라벨과 대조해 검증"),
+  "판정 모델에게 명확한 판단 근거 제공",
+  src="Claw-Eval 2026 · Zhu 2026 · Adobe 2026 · AutoRefine 2026", center=True)
 
 P("반복 실행", M,
   '<div class="trials"><span class="tl">같은 과제를 3번 실행</span>'

@@ -1,5 +1,7 @@
 # 작업 기록
 
+- 2026-12-17: 사용자 선택으로 덱 18쪽 하단 문구를 "판정 모델에게 명확한 판단 근거 제공"로 바꿈 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 덱 18쪽 "LLM Judge의 실패"를 Voting 대신 자기 채점과 대응 세 방향(상태 · 로그, 코드 검사, 분리된 모델)으로 재구성 (→ docs/eval-observation-deck.md)
 - 2026-12-17: 아티팩트 여백이 커졌다는 보고에 덱 head에 claude:viewport-fit-sides 메타를 넣어 다시 올림, 사용자가 해결 확인 (→ docs/eval-observation-deck.md)
 - 2026-12-17: README 파일 목록에 "AI Agent 관찰과 평가" 덱 HTML을 추가하고 원격에 푸시 (→ docs/eval-observation-deck.md)
 - 2026-12-17: 사용자 문구로 덱 15쪽 "비정형 답변의 채점" 하단 문구를 줄임 (→ docs/eval-observation-deck.md)
