@@ -1,5 +1,6 @@
 # 작업 기록
 
+- 2026-12-17: 아티팩트 여백이 커졌다는 보고에 덱 head에 claude:viewport-fit-sides 메타를 넣어 다시 올림, 사용자가 해결 확인 (→ docs/eval-observation-deck.md)
 - 2026-12-17: README 파일 목록에 "AI Agent 관찰과 평가" 덱 HTML을 추가하고 원격에 푸시 (→ docs/eval-observation-deck.md)
 - 2026-12-17: 사용자 문구로 덱 15쪽 "비정형 답변의 채점" 하단 문구를 줄임 (→ docs/eval-observation-deck.md)
 - 2026-12-17: 사용자 문구로 덱 8쪽 "실패에서 평가셋으로" 하단 문구를 줄임 (→ docs/eval-observation-deck.md)
