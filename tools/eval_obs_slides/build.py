@@ -5,7 +5,7 @@
 - 틀 · 조작 코드 · 디자인은 "AI 에이전트 활용" 덱(tools/skill_mcp_slides/)의 common.css, controls.html,
   theme.css를 그대로 읽어 쓴다. 이 덱에만 필요한 부품은 EXTRA_CSS에 둔다.
 - overview.html: "LLM에서 AI Agent로" 덱 마지막 장(범용 에이전트) 도식을 옮긴 것. 2쪽에 쓴다.
-- 쪽 내용은 docs/eval-observation-lecture-plan.md의 구성(35쪽)을 따른다. 꼬리 문장은 기획안 내용 칸 문구.
+- 쪽 내용은 docs/eval-observation-lecture-plan.md의 구성(33쪽)을 따른다. 꼬리 문장은 기획안 내용 칸 문구.
 """
 from pathlib import Path
 
@@ -290,9 +290,22 @@ P("모델과 하네스", M,
   "LLM과 하네스가 모두 평가의 대상",
   src="Lu 외, AlphaEval: Evaluating Agents in Production (2026, arXiv:2604.12162)", center=True)
 
+P("효율", M,
+  row(card("측정", ["작업 시간", "턴 수 · 도구 호출 수", "과제당 비용"],
+           lab="이상적인 경로 대비 배수로 비교", cls="k"),
+      table(["지표", "원인", "개선 지점"], [
+          ["턴 수 많음", "같은 지시를 반복", "AGENTS.md, Agent Skills"],
+          ["도구 호출 수 많음", "이어 부르는 여러 도구", "도구 하나로 통합"],
+          ["도구 호출 수 많음", "잘못된 호출 후 재시도", "도구 설명 보강"],
+          ["과제당 비용 급증", "길고 불필요한 도구 응답", "응답 간결화 · 페이지네이션"],
+      ]), style="align-items:stretch;gap:48px")
+  + ex("도구 호출 5번이면 될 과제에 15번 → 3배, 원인 확인"),
+  "짧은 시간과 적은 비용으로 주어진 작업을 잘 수행하는지 평가",
+  src="LangChain Agent Evaluation Readiness Checklist (2026) · Anthropic, Writing effective tools for AI agents (2025) · Claude Code 문서", center=True)
+
 # ── Ⅱ. 관찰(운영) ─────────────────────────────────────
 M = "Ⅱ. 관찰(운영)"
-DIV(1, "배포된 에이전트의 실행 기록")
+DIV(1, "배포된 에이전트의 실패를 평가셋으로")
 
 P("관찰 대상", M,
   '<div class="nest"><p class="lab">session · 대화</p><div class="nest"><p class="lab">invocation · 한 턴(사용자 요청부터 최종 응답까지)</p>'
@@ -300,28 +313,17 @@ P("관찰 대상", M,
         n("event · 도구 결과", "pe"), n("event · LLM 최종 응답", "w"))
   + "</div></div>"
   + ex("실패한 요청의 invocation에서 문제가 된 도구 호출 확인"),
-  "session, invocation, event 단위로 대화를 관찰",
+  "실패를 재현할 수 있을 만큼 session, invocation, event 단위로 기록",
   src="Google ADK 문서", center=True)
 
 P("민감 정보 관리", M,
-  row(card("opt-in", text="내용 기록은 기본으로 끔", lab="01", cls="k"),
+  '<p class="vsl">기록과 평가셋에 고객 데이터가 들어올 때</p>'
+  + row(card("opt-in", text="내용 기록은 기본으로 끔", lab="01", cls="k"),
       card("마스킹", text="기록 시 전송 전에 가림", lab="02", cls="k"),
       card("격리", text="내용은 권한 제한된 별도 저장소에 두고 참조만", lab="03", cls="k"))
   + ex("Claude Code의 프롬프트·도구 내용 기본 마스킹, 환경 변수로 항목별 활성화"),
   "기본적으로 민감 정보는 저장을 피하되, 필요한 경우 마스킹 및 격리",
   center=True)
-
-P("비용과 지연", M,
-  vs("기준이 아님", "토큰 단가", "기준", "과제당 비용")
-  + row(card("턴 수", cls="f"), card("캐시 적중률", cls="f"), card("출력 길이", cls="f"))
-  + ex("캐시 무효화로 같은 과제의 비용 급증"),
-  "토큰 단가 대신 과제당 비용. 턴 수, 캐시 적중률, 출력 길이가 결정 요인", center=True)
-
-P("단계별 제어 도구", M,
-  flow(n("요청", "w"), AR, n("가드레일", "b", "실행 전/실행 중 즉시 차단"), AR, n("실행", "w"), AR,
-       n("사후 검사", "pu", "실행 결과 확인"), style="justify-content:center")
-  + ex("PreToolUse hook으로 DROP TABLE 차단"),
-  "실행 전/실행 중에는 가드레일로 즉시 차단, 실행 후에는 사후 검사로 결과 확인", center=True)
 
 P("운영 실패 → 평가셋", M,
   flow(n("운영 trace", "w"), AR, n("실패 사례", "pe"), AR, n("평가셋 추가", "b"), style="justify-content:center")
@@ -376,7 +378,7 @@ P("권한 위임", M,
   '<p class="vsl">에이전트에게 결정을 위임</p>'
   + row(card("YOLO", text="승인 단계 생략", cls="f"), card("auto 모드", text="승인을 분류기가 판정", cls="f"))
   + '<div style="height:22px"></div>'
-  + row(card("hooks", text="정해진 시점에 반드시 실행", cls="k"),
+  + row(card("hooks", text="정해진 시점에 반드시 실행. 예: 실행 전 DROP TABLE 차단", cls="k"),
         card("샌드박스", text="폴더 · 네트워크 제한", cls="k"),
         card("최소 권한", text="필요한 권한만 부여된 보안 키", cls="k"))
   + aside("사례", "Cursor 에이전트의 넓은 범위 API 토큰 사용, 운영 볼륨과 백업 삭제", warn=True),
@@ -385,18 +387,14 @@ P("권한 위임", M,
 # ── 마무리 ────────────────────────────────────────────
 M = "마무리"
 P("정리", M,
-  flow(n("사용 중 발견", "w"), AR, n("운영 기록", "w"), AR, n("평가셋", "w"), AR, n("하네스 개선", "b"),
-       style="justify-content:center")
-  + row(card("평가", ["상태 변화 검사 하나", "Skill 트리거 양방향 과제"], lab="다음 고객 과제에서 할 일", cls="k"),
-        card("운영", ["trace와 마스킹 설정"], lab="다음 고객 과제에서 할 일", cls="k"),
-        card("사용", ["첫 1분 관찰", "보고 대신 diff 확인"], lab="다음 고객 과제에서 할 일", cls="k")),
-  "사용 중 발견 → 운영 기록 → 평가셋 → 하네스 개선", center=True)
-
-P("질의응답 · 참고 자료", M,
-  row(card("인물 원문", ["Simon Willison 블로그", "Hamel Husain · Shreya Shankar 평가 글"], cls="f"),
-      card("공식 문서", ["Anthropic: Demystifying evals for AI agents", "Claude Code 문서", "OpenTelemetry GenAI 규약"], cls="f"),
-      card("연구", ["Zhao 2026", "Claw-Eval", "AlphaEval", "METR"], cls="f")),
-  "", center=True)
+  '<div class="cyc">'
+  + flow(n("평가", "w", "배포 전 검증"), AR, n("관찰(운영)", "w", "실행 기록"), AR, n("관찰(실제 사용)", "w", "사용자의 확인"))
+  + '<div class="back"><span>실패 사례 → 평가셋</span></div></div>'
+  + '<p class="vsl">다음 과제에서 해 볼 것</p>'
+  + row(card("평가", ["상태 변화로 검증하는 과제 하나", "같은 과제 여러 번 실행", "판정은 보고 대신 상태와 로그로"], cls="k"),
+        card("관찰(운영)", ["session · invocation 단위 기록", "민감 정보 마스킹과 격리", "실패 사례를 평가셋에"], cls="k"),
+        card("관찰(실제 사용)", ["요약 대신 diff · 도구 결과 확인", "체감 대신 지표", "최소 권한으로 위임"], cls="k")),
+  "배포 전에 검증하고, 배포 후에 기록하고, 사용하면서 확인", center=True)
 
 EXTRA_CSS = """<style>
 /* 2쪽: 전편 도식을 그대로 쓰기 위한 범위 규칙 */
@@ -425,11 +423,22 @@ section.dv .dvp .on { color: #1A1A18; font-weight: 500; border-bottom: 3px solid
 section.dv .dvno { position: absolute; right: 120px; bottom: 120px; font-size: 24px; font-weight: 500; color: #55554F; }
 .q { font-size: 72px; font-weight: 700; letter-spacing: -0.02em; text-align: center; color: #1A1A18; margin-bottom: 18px; }
 .q2 { color: #55554F; margin-top: -8px; }
+/* 21쪽 효율: 표가 세 칸이라 카드를 좁히고 표 칸 줄바꿈 막음(2026-12-17) */
+#s21 .row > .card { flex: 0 0 400px; }
+#s21 .row > .tbl { flex: 1; }
+#s21 .tbl td, #s21 .tbl th { white-space: nowrap; }
+/* 34쪽: 세 섹션 순환(2026-12-16 사용자 승인) */
+.cyc { position: relative; width: 1188px; margin: 0 auto 34px; padding-bottom: 64px; }
+.cyc .flow { gap: 0; justify-content: center; }
+.cyc .n { flex: 0 0 340px; width: 340px; }
+.cyc .back { position: absolute; left: 170px; right: 170px; bottom: 14px; height: 46px; border: 3px solid #F0591E; border-top: none; border-radius: 0 0 22px 22px; }
+.cyc .back::after { content: ''; position: absolute; left: -10px; top: -14px; border: 8px solid transparent; border-bottom: 13px solid #F0591E; border-top: 0; }
+.cyc .back span { position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%); background: #EDEDEA; padding: 0 16px; font-size: 24px; font-weight: 600; color: #B8380A; white-space: nowrap; }
 /* 32쪽: 체감 대 실측 두 쌍(2026-12-16 사용자 요청) */
-#s32 .vs .card { padding: 16px 30px; }
-#s32 .vs + .vsl { margin-top: 18px; }
-#s32 .aside { margin-top: 18px; }
-#s32 .vs + .aside { margin-top: 28px; }
+#s31 .vs .card { padding: 16px 30px; }
+#s31 .vs + .vsl { margin-top: 18px; }
+#s31 .aside { margin-top: 18px; }
+#s31 .vs + .aside { margin-top: 28px; }
 .vsl { font-size: 24px; font-weight: 600; color: #55554F; text-align: center; margin-bottom: 8px; }
 /* 28쪽: 평가셋 커버리지 그림(2026-12-16 사용자 요청, 넣을지는 화면 보고 결정) */
 .cov { position: relative; flex: 0 0 auto; width: 700px; height: 440px; }

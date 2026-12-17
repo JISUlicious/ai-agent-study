@@ -1,5 +1,15 @@
 # 작업 기록
 
+- 2026-12-17: 청중이 하네스 개발자가 아니라서 덱 "효율" 쪽 마지막 줄을 캐시 대신 도구 응답 간결화 · 페이지네이션으로 바꿈 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 덱 "효율" 쪽 표를 지표 → 원인 → 개선 지점으로 바꾸고 마지막 줄 일반 용어, 예시 "원인 확인"으로 고침 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 사용자 문구로 덱 "효율" 쪽 하단 문구와 첫 개선 지점(AGENTS.md, Agent Skills)을 바꿈 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 사용자 판단으로 덱 "효율" 쪽을 개입 대신 시간 · 비용 중심으로 고침(하단 문구, 측정 카드, 예시) (→ docs/eval-observation-deck.md)
+- 2026-12-17: ai-wiki 요청 51 회신에 맞춰 덱 "효율" 쪽의 지표와 개선 지점 표현을 고치고 출처 줄을 붙임 (→ docs/sources/ai-wiki-req51-efficiency.md)
+- 2026-12-17: 덱 "비용과 지연" 쪽을 Ⅰ 끝 "효율" 쪽(측정 지표, 증상 → 개선 지점)으로 바꾸고 ai-wiki에 근거 확인 요청 51을 보냄 (→ docs/eval-observation-deck.md)
+- 2026-12-17: 발표 범위를 "평가 + 평가셋을 키우는 기록"으로 정하고 덱 Ⅱ 섹션을 그에 맞게 다듬음, "단계별 제어 도구" 쪽 삭제(33쪽) (→ docs/eval-observation-deck.md)
+- 2026-12-16: 사용자 지시로 덱 34쪽 하단 문구의 "사용 중에 확인"을 "사용하면서 확인"으로 바꿔 아티팩트에 다시 올림 (→ docs/eval-observation-deck.md)
+- 2026-12-16: 사용자 승인으로 덱 34쪽 "정리"를 세 섹션 순환과 섹션별 "다음 과제에서 해 볼 것"으로 다시 짜 아티팩트에 다시 올림 (→ docs/eval-observation-deck.md)
+- 2026-12-16: 사용자 지시로 덱 마지막 쪽 "질의응답 · 참고 자료"를 지워 34쪽으로 만들고 아티팩트에 다시 올림 (→ docs/eval-observation-deck.md)
 - 2026-12-16: 사용자 문구 · 선택으로 덱 33쪽 라벨을 "에이전트에게 결정을 위임"으로, 하단 문구를 "에이전트에게 위임하되 안전장치 적용: hooks, 샌드박스, 최소 권한"으로 바꿔 아티팩트에 다시 올림 (→ docs/eval-observation-deck.md)
 - 2026-12-16: 덱 32쪽에서 근거가 약한 Perry 쌍을 빼고 METR 조건을 보강했으며, 33쪽 "최소 권한" 카드를 사용자 문구로 바꿔 아티팩트에 다시 올림 (→ docs/eval-observation-deck.md)
 - 2026-12-16: ai-wiki 요청 50(사용자 승인 ingest)으로 Perry 외 · METR 세부와 Khalid 외 2026을 확인해 조사 문서를 보강함 (→ docs/agent-in-use-observation.md, docs/sources/ai-wiki-req50-perry-ingest.md)

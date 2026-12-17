@@ -44,7 +44,7 @@
 | [docs/agent-eval-observability.md](docs/agent-eval-observability.md) | 구현 바깥에서 다룰 평가 · 관측성: 채점 계층과 상태 변화, 궤적 평가 논쟁, 벤치마크 함정, LLM 판정 한계, 비결정성, 효율, 안전, trace 구조 · 도구 · 운영 실패 → 평가셋 루프, 위키 공백, 덱 확장 후보, 세 갈래 별도 발표 구성안(ai-wiki 요청 39), 웹 보완(OTel GenAI 규약 · 관측 도구 · Claude Code 관측 기능 · 마스킹 · 프롬프트 레지스트리) |
 | [docs/agent-in-use-observation.md](docs/agent-in-use-observation.md) | 사람이 에이전트를 쓰면서 보는 것: "직접 읽어라"는 주장(Anthropic, Böckeler, Hashimoto 등), 관행(diff · 승인 · steer · 되감기 · plan · 비용), 읽기의 한계, 자율성 쪽 주장과 위험 사례(ai-wiki 요청 40), 웹 보완(인물 원문 · 실제 사고 · 사람을 잰 연구) |
 | [docs/eval-observation-lecture-plan.md](docs/eval-observation-lecture-plan.md) | 강의 "만든 다음: AI Agent 평가와 관찰" 기획안: 개요, 인터뷰 결정, 핵심 메시지, 수치 원칙, 30쪽 구성(장별 예시 · 근거), 대안, 남은 결정 |
-| [docs/eval-observation-deck.md](docs/eval-observation-deck.md) | 발표 "AI Agent 관찰과 평가" HTML 덱(35쪽): 만드는 방식, 검증, 남은 것 |
+| [docs/eval-observation-deck.md](docs/eval-observation-deck.md) | 발표 "AI Agent 관찰과 평가" HTML 덱(33쪽): 만드는 방식, 검증, 남은 것 |
 | [docs/llm-judge-practice.md](docs/llm-judge-practice.md) | LLM Judge 실무 설계: 판정 만드는 법, 사람 라벨과 맞추기, 에이전트 · skill · MCP 판정, 쓰지 말아야 할 때, 쌍대 비교 · 여러 판정, 용어(보고–상태 정합성), 강의 반영안(ai-wiki 요청 41) |
 | [docs/llm-judge-evidence.md](docs/llm-judge-evidence.md) | LLM Judge 실제 도입 사례, 여러 출처가 함께 권하는 원칙, 효과가 측정된 기법, 판정 실패 유형, MCP 도구 판정(ai-wiki 요청 42) |
 | [docs/sources/ai-wiki-req42-llm-judge-gaps.md](docs/sources/ai-wiki-req42-llm-judge-gaps.md) | ai-wiki 요청 42 원 답변 사본 |
@@ -58,6 +58,7 @@
 | [docs/sources/ai-wiki-req48-alphaeval-factcheck.md](docs/sources/ai-wiki-req48-alphaeval-factcheck.md) | ai-wiki 요청 48 원 답변 사본: AlphaEval 서지 · 수치 · 점수 의미 확인 |
 | [docs/sources/ai-wiki-req49-perry-factcheck.md](docs/sources/ai-wiki-req49-perry-factcheck.md) | ai-wiki 요청 49 원 답변 사본: Perry 외 연구 확인(위키에 없음)과 가까운 대안 |
 | [docs/sources/ai-wiki-req50-perry-ingest.md](docs/sources/ai-wiki-req50-perry-ingest.md) | ai-wiki 요청 50 원 답변 사본: Perry 외 · METR · Khalid 외 2026 ingest 결과(실험 방법, 결과, 단서) |
+| [docs/sources/ai-wiki-req51-efficiency.md](docs/sources/ai-wiki-req51-efficiency.md) | ai-wiki 요청 51 답변 정리: "효율" 쪽의 측정 지표와 증상 → 개선 지점 근거 판정(개입 횟수 약, 지연 근거 없음) |
 | [docs/sources/ai-wiki-compaction-factcheck.md](docs/sources/ai-wiki-compaction-factcheck.md) | ai-wiki 답변 사본: "AI Agent 구성요소" 덱 53쪽 Compaction 개념의 사실 확인 |
 | [docs/sources/ai-wiki-goal-loop-factcheck.md](docs/sources/ai-wiki-goal-loop-factcheck.md) | ai-wiki 답변 사본: "AI Agent 구성요소" 덱 63쪽 Goal loop의 판정 방식(Claude Code hook, Ralph, 제품별 /goal) 확인 |
 | [docs/sources/ai-wiki-req45-skill-mcp-deck-factcheck.md](docs/sources/ai-wiki-req45-skill-mcp-deck-factcheck.md) | ai-wiki 요청 45 원 답변 사본: 구현 방식별 덱에 새로 넣은 사실 확인 |
