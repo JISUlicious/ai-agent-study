@@ -1,5 +1,6 @@
 # 작업 기록
 
+- 2026-12-22: 사용자 결정으로 "AI Agent 관찰과 평가" 덱은 그대로 두고, 작성 가이드는 다음에 만들 덱부터 적용하기로 함 (→ docs/slide-writing-guide.md)
 - 2026-12-22: 발표 자료 작성 가이드에 "AI Agent 구성요소" 덱 수정 사례를 반영하고, "AI Agent 관찰과 평가" 덱에 점검표를 대 봐 후보 4곳을 정리함(덱은 그대로) (→ docs/slide-writing-guide.md, docs/slide-writing-style-analysis.md, docs/eval-observation-deck.md)
 - 2026-12-18: 문체 분석을 바탕으로 발표 자료 작성 가이드 초안을 만듦 (→ docs/slide-writing-guide.md)
 - 2026-12-17: "AI Agent 관찰과 평가" 작업에서 사용자가 고친 문구로 발표 문체를 분석하고 작성 가이드로 만들 수 있는지 검토 (→ docs/slide-writing-style-analysis.md)
