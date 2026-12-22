@@ -45,6 +45,8 @@
 | [docs/agent-in-use-observation.md](docs/agent-in-use-observation.md) | 사람이 에이전트를 쓰면서 보는 것: "직접 읽어라"는 주장(Anthropic, Böckeler, Hashimoto 등), 관행(diff · 승인 · steer · 되감기 · plan · 비용), 읽기의 한계, 자율성 쪽 주장과 위험 사례(ai-wiki 요청 40), 웹 보완(인물 원문 · 실제 사고 · 사람을 잰 연구) |
 | [docs/eval-observation-lecture-plan.md](docs/eval-observation-lecture-plan.md) | 강의 "만든 다음: AI Agent 평가와 관찰" 기획안: 개요, 인터뷰 결정, 핵심 메시지, 수치 원칙, 30쪽 구성(장별 예시 · 근거), 대안, 남은 결정 |
 | [docs/eval-observation-deck.md](docs/eval-observation-deck.md) | 발표 "AI Agent 관찰과 평가" HTML 덱(33쪽): 만드는 방식, 검증, 남은 것 |
+| [docs/slide-writing-style-analysis.md](docs/slide-writing-style-analysis.md) | 사용자가 고친 발표 문구의 수정 전후, 문체 패턴(제목 · 하단 문구 · 낱말 · 근거 · 흐름), 발표 자료 작성 가이드화 검토 |
+| [docs/slide-writing-guide.md](docs/slide-writing-guide.md) | 발표 자료 작성 가이드(초안): 제목 · 하단 문구 · 카드 · 낱말 · 근거 · 흐름 · 강조 규칙과 예, 예외, 점검표 |
 | [docs/llm-judge-practice.md](docs/llm-judge-practice.md) | LLM Judge 실무 설계: 판정 만드는 법, 사람 라벨과 맞추기, 에이전트 · skill · MCP 판정, 쓰지 말아야 할 때, 쌍대 비교 · 여러 판정, 용어(보고–상태 정합성), 강의 반영안(ai-wiki 요청 41) |
 | [docs/llm-judge-evidence.md](docs/llm-judge-evidence.md) | LLM Judge 실제 도입 사례, 여러 출처가 함께 권하는 원칙, 효과가 측정된 기법, 판정 실패 유형, MCP 도구 판정(ai-wiki 요청 42) |
 | [docs/sources/ai-wiki-req42-llm-judge-gaps.md](docs/sources/ai-wiki-req42-llm-judge-gaps.md) | ai-wiki 요청 42 원 답변 사본 |
