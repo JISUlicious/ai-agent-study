@@ -1,5 +1,9 @@
 # 작업 기록
 
+- 2026-12-27: 사용자 결정으로 비개발자용 덱에서 "제품에서 찾는 위치" 쪽을 빼 20쪽으로 줄임. 메뉴 위치와 이름의 근거를 찾지 못함 (→ docs/agent-intro-deck.md, docs/agent-components-intro-plan.md)
+- 2026-12-27: 비개발자용 "AI Agent 구성요소와 동작 흐름" 덱 초안(21쪽)을 만들고 아티팩트로 올림. 사용자 결정으로 특정 제품 대신 범용으로 쓰고, 더 알아보기에서 Agent loop를 빼 4쪽 그림에 이름을 넣음. 제품 공통 문구는 ai-wiki에 확인해 고침 (→ docs/agent-intro-deck.md, docs/agent-components-intro-plan.md)
+- 2026-12-24: 비개발자용 기획안에서 꼭 알 필요가 없는 6개를 "더 알아보기" 두 쪽으로 옮기고, 흐름을 다섯 단계 · 21쪽으로 줄임 (→ docs/agent-components-intro-plan.md)
+- 2026-12-22: 비개발자용 "AI Agent 구성요소" 발표 기획안을 만들고 Claude Docs로 공유. 요청 한 건의 흐름을 따라 구성요소를 소개하는 26쪽 구성 (→ docs/agent-components-intro-plan.md)
 - 2026-12-22: 사용자 결정으로 "AI Agent 관찰과 평가" 덱은 그대로 두고, 작성 가이드는 다음에 만들 덱부터 적용하기로 함 (→ docs/slide-writing-guide.md)
 - 2026-12-22: 발표 자료 작성 가이드에 "AI Agent 구성요소" 덱 수정 사례를 반영하고, "AI Agent 관찰과 평가" 덱에 점검표를 대 봐 후보 4곳을 정리함(덱은 그대로) (→ docs/slide-writing-guide.md, docs/slide-writing-style-analysis.md, docs/eval-observation-deck.md)
 - 2026-12-18: 문체 분석을 바탕으로 발표 자료 작성 가이드 초안을 만듦 (→ docs/slide-writing-guide.md)
