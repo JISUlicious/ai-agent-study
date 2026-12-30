@@ -47,6 +47,7 @@
 | [docs/eval-observation-deck.md](docs/eval-observation-deck.md) | 발표 "AI Agent 관찰과 평가" HTML 덱(33쪽): 만드는 방식, 검증, 남은 것 |
 | [docs/agent-components-intro-plan.md](docs/agent-components-intro-plan.md) | 비개발자용 발표 "AI Agent 구성요소와 동작 흐름" 기획안: 동작 흐름, 흐름 후보 비교, 관통 예시, 20쪽 구성(더 알아보기 2쪽 포함), 구성요소 쪽의 틀, 정한 것 |
 | [docs/agent-intro-deck.md](docs/agent-intro-deck.md) | 비개발자용 발표 "AI Agent 구성요소와 동작 흐름" HTML 덱(20쪽): 만드는 방식, 화면의 약속, 기획안에서 달라진 것, 사실 확인, 남은 것 |
+| [docs/agent-intro-deck-review.md](docs/agent-intro-deck-review.md) | 비개발자용 "AI Agent 구성요소와 동작 흐름" 덱 초안의 검토 결과: 고칠 것 6개와 고칠 안, 다시 보니 문제가 아닌 지적, 사실 확인 |
 | [docs/slide-writing-style-analysis.md](docs/slide-writing-style-analysis.md) | 사용자가 고친 발표 문구의 수정 전후, 문체 패턴(제목 · 하단 문구 · 낱말 · 근거 · 흐름), 발표 자료 작성 가이드화 검토 |
 | [docs/slide-writing-guide.md](docs/slide-writing-guide.md) | 발표 자료 작성 가이드(초안): 제목 · 하단 문구 · 카드 · 낱말 · 근거 · 흐름 · 강조 규칙과 예, 예외, 점검표 |
 | [docs/llm-judge-practice.md](docs/llm-judge-practice.md) | LLM Judge 실무 설계: 판정 만드는 법, 사람 라벨과 맞추기, 에이전트 · skill · MCP 판정, 쓰지 말아야 할 때, 쌍대 비교 · 여러 판정, 용어(보고–상태 정합성), 강의 반영안(ai-wiki 요청 41) |

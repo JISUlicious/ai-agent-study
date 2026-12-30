@@ -87,7 +87,7 @@ slides.append("""<section id="cover" class="cover">
 page("AI Agent는 무엇이 다를까?", "도입", """<div class="cmp">
 <div class="cr"><div class="cn"><h3>채팅</h3><p>답변을 받음</p></div>
 <div class="cf"><span class="u">질문</span><i class="sa"></i><span class="a">LLM</span><i class="sa"></i><span class="u">답변</span></div>
-<p class="cd">자료 찾기, 문서 작성, 저장은 사용자가 직접</p></div>
+<p class="cd">다음에 할 일은 사용자가 정하고 이어서 요청</p></div>
 <div class="cr on"><div class="cn"><h3>AI Agent</h3><p>결과물을 받음</p></div>
 <div class="cf"><span class="u">요청</span><i class="sa"></i><div class="cl"><span class="a">자료 찾기</span><span class="a">파일 만들기</span><span class="a">점검하기</span></div><i class="sa"></i><span class="u">결과물</span></div>
 <p class="cd">필요한 작업을 스스로 정하고 이어서 진행</p></div>
@@ -121,7 +121,7 @@ comp("요청문", "요청", "말하지 않은 조건은 에이전트가 추측�
 
 comp("지시 파일", "요청", "같은 규칙을 대화마다 다시 설명", "늘 지킬 규칙을 작업 전에 전달",
      "글로 쓴 문서 하나. 제품에 따라 파일이나 설정 화면에 작성",
-     """<div class="note"><p class="nh">우리 팀 업무 규칙</p><ul><li>보고서는 표를 먼저, 설명은 뒤에</li><li>고객 이름과 연락처는 빼고 작성</li><li>파일 이름은 연월로 시작</li></ul></div>
+     """<div class="note"><p class="nh">우리 팀 업무 규칙</p><ul><li>보고서는 건수를 먼저, 설명은 뒤에</li><li>고객 이름과 연락처는 빼고 작성</li><li>파일 이름은 연월로 시작</li></ul></div>
 <div class="ar"></div><div class="res"><p>규칙을 다시 말하지 않아도<br>보고서에 그대로 적용</p></div>""",
      "대화가 바뀌어도 적용되는 규칙")
 
@@ -130,7 +130,7 @@ comp("Context window", "맥락 구성", "LLM이 한 번에 읽는 양에 한도�
      "이번 판단에 쓸 정보가 모이는 자리", "대화가 길어지면 앞 내용이 빠질 수 있음. 무관한 일은 새 대화로 분리",
      """<div class="cw"><div class="cwb"><span style="flex:12">지시 파일</span><span style="flex:10">메모리</span><span style="flex:13">Skill 본문</span><span style="flex:16">대화 내용</span><span class="hi" style="flex:30">가져온 고객 문의</span><span class="em" style="flex:17">남은 자리</span></div>
 <div class="cwl"><i></i><p>한 번에 읽을 수 있는 한도</p><i></i></div></div>""",
-     "이번 판단에 쓰이는 정보 전부")
+     "많이 넣기보다 필요한 정보만")
 
 comp("메모리", "맥락 구성", "대화가 끝나면<br>알게 된 내용이 남지 않음", "다음 대화에서도 쓸 내용을 보관",
      "지원하는 제품에서 켜고 사용.<br>저장과 관리 방법은 제품마다 다름",
@@ -153,14 +153,14 @@ comp("LLM", "판단", "모든 경우를 미리 규칙으로 정할 수 없음", 
 <div class="two"><p><b>할 일이 남음</b>“문의 목록을 가져오자”</p><p><b>끝났다고 판단</b>“보고서를 저장했습니다”</p></div>""",
      "다음 할 일을 정하는 모델")
 
-comp("Planning", "판단", "단계가 많으면 빠뜨리거나 순서를 어김", "할 일을 나누고 진행하면서 갱신",
+comp("Planning", "판단", "단계가 많으면<br>요구한 것을 빠뜨리기 쉬움", "할 일을 나누고 진행하면서 갱신",
      "“계획만 먼저 보여 줘”라고 요청.<br>계획 승인 기능이 있는 제품도 있음",
      """<div class="pl"><p class="d"><i>✓</i>문의 수집</p><p class="d"><i>✓</i>유형 분류</p><p class="n0"><i></i>건수 집계<small>진행 중</small></p><p><i></i>보고서 작성</p><p><i></i>폴더에 저장</p></div>""",
      "실행 전에 맞춰 보는 작업 순서")
 
 # ── 4. 실행 ───────────────────────────────────────────
 comp("도구와 서비스 연결", "실행", "LLM은 글만 만들 뿐,<br>파일을 열거나 회사 자료를 볼 수 없음",
-     ["Tool: 검색 · 계산 · 파일 작업", "MCP: 외부 서비스에 연결하는 표준"], "제품 설정에서 서비스를 연결하고 계정 접근을 허용",
+     ["Tool: 검색 · 계산 · 파일 작업", "MCP: 외부 서비스에 연결하는 표준"], "제품 설정에서 필요한 서비스만 연결하고 계정 접근을 허용",
      """<div class="llm">에이전트</div><div class="ar"></div><div class="tl2"><div><b>Tool</b><span>건수 계산</span><span>보고서 파일 작성</span></div>
 <div><b>MCP</b><span class="k">문의 관리 시스템</span><span class="k">팀 공유 폴더</span></div></div>""",
      "판단을 실제 작업으로 옮기는 수단")
@@ -168,8 +168,8 @@ comp("도구와 서비스 연결", "실행", "LLM은 글만 만들 뿐,<br>파�
 comp("권한과 승인", "실행", "잘못된 판단이 발송 · 삭제로 이어짐", "동작마다 허용 · 확인 · 금지를 구분",
      "승인 창에서 대상과 내용을 보고 결정.<br>묻지 않는 설정이 있는지도 확인",
      """<div class="pm"><p><b>허용</b>문의 조회, 건수 계산</p><p class="q0"><b>확인</b>공유 폴더에 저장</p><p><b>금지</b>문의 삭제</p></div><div class="ar"></div>
-<div class="dlg"><p>팀 공유 폴더에 저장할까요?</p><p class="f">11월 고객 문의 보고서</p><div><span class="y">허용</span><span>거부</span></div></div>""",
-     "되돌리기 어려운 동작 앞에 두는 확인 단계")
+<div class="dlg"><p>팀 공유 폴더에 저장할까요?</p><p class="f">2026-11 고객 문의 보고서</p><div><span class="y">허용</span><span>거부</span></div></div>""",
+     "중요한 동작 앞에 두는 확인 단계")
 
 # ── 5. 결과 확인 ──────────────────────────────────────
 comp("결과 확인", "결과 확인", "일이 남았는데 끝났다고 보고하거나, 업무 사정을 모르고 작성",

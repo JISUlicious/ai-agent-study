@@ -395,7 +395,7 @@ section.div { padding: 108px 120px; display: flex; flex-direction: column; justi
 <div class="cmp">
 <div class="cr"><div class="cn"><h3>채팅</h3><p>답변을 받음</p></div>
 <div class="cf"><span class="u">질문</span><i class="sa"></i><span class="a">LLM</span><i class="sa"></i><span class="u">답변</span></div>
-<p class="cd">자료 찾기, 문서 작성, 저장은 사용자가 직접</p></div>
+<p class="cd">다음에 할 일은 사용자가 정하고 이어서 요청</p></div>
 <div class="cr on"><div class="cn"><h3>AI Agent</h3><p>결과물을 받음</p></div>
 <div class="cf"><span class="u">요청</span><i class="sa"></i><div class="cl"><span class="a">자료 찾기</span><span class="a">파일 만들기</span><span class="a">점검하기</span></div><i class="sa"></i><span class="u">결과물</span></div>
 <p class="cd">필요한 작업을 스스로 정하고 이어서 진행</p></div>
@@ -444,7 +444,7 @@ section.div { padding: 108px 120px; display: flex; flex-direction: column; justi
 <div class="sh"><h2>지시 파일</h2><p class="meta">요청 · 07</p></div>
 <div class="strip"><span class="st on">요청</span><i class="sa"></i><div class="lp"><span class="st">맥락 구성</span><i class="sa"></i><span class="st">판단</span><i class="sa"></i><span class="st">실행</span></div><i class="sa"></i><span class="st">결과 확인</span></div>
 <div class="bd">
-<div class="tri"><div class="tc"><p class="lab">필요했던 이유</p><p>같은 규칙을 대화마다 다시 설명</p></div><div class="ar"></div><div class="tc"><p class="lab">하는 일</p><p>늘 지킬 규칙을 작업 전에 전달</p></div><div class="ar"></div><div class="tc"><p class="lab">구현과 사용</p><p>글로 쓴 문서 하나. 제품에 따라 파일이나 설정 화면에 작성</p></div></div><div class="exb"><p class="exl">예시</p><div class="exv"><div class="note"><p class="nh">우리 팀 업무 규칙</p><ul><li>보고서는 표를 먼저, 설명은 뒤에</li><li>고객 이름과 연락처는 빼고 작성</li><li>파일 이름은 연월로 시작</li></ul></div>
+<div class="tri"><div class="tc"><p class="lab">필요했던 이유</p><p>같은 규칙을 대화마다 다시 설명</p></div><div class="ar"></div><div class="tc"><p class="lab">하는 일</p><p>늘 지킬 규칙을 작업 전에 전달</p></div><div class="ar"></div><div class="tc"><p class="lab">구현과 사용</p><p>글로 쓴 문서 하나. 제품에 따라 파일이나 설정 화면에 작성</p></div></div><div class="exb"><p class="exl">예시</p><div class="exv"><div class="note"><p class="nh">우리 팀 업무 규칙</p><ul><li>보고서는 건수를 먼저, 설명은 뒤에</li><li>고객 이름과 연락처는 빼고 작성</li><li>파일 이름은 연월로 시작</li></ul></div>
 <div class="ar"></div><div class="res"><p>규칙을 다시 말하지 않아도<br>보고서에 그대로 적용</p></div></div></div>
 </div>
 <div class="nl"></div><p class="cap">대화가 바뀌어도 적용되는 규칙</p>
@@ -456,7 +456,7 @@ section.div { padding: 108px 120px; display: flex; flex-direction: column; justi
 <div class="tri"><div class="tc"><p class="lab">필요했던 이유</p><p>LLM이 한 번에 읽는 양에 한도가 있고, 많이 넣을수록 필요한 정보를 놓치기 쉬움</p></div><div class="ar"></div><div class="tc"><p class="lab">하는 일</p><p>이번 판단에 쓸 정보가 모이는 자리</p></div><div class="ar"></div><div class="tc"><p class="lab">구현과 사용</p><p>대화가 길어지면 앞 내용이 빠질 수 있음. 무관한 일은 새 대화로 분리</p></div></div><div class="exb"><p class="exl">예시</p><div class="exv"><div class="cw"><div class="cwb"><span style="flex:12">지시 파일</span><span style="flex:10">메모리</span><span style="flex:13">Skill 본문</span><span style="flex:16">대화 내용</span><span class="hi" style="flex:30">가져온 고객 문의</span><span class="em" style="flex:17">남은 자리</span></div>
 <div class="cwl"><i></i><p>한 번에 읽을 수 있는 한도</p><i></i></div></div></div></div>
 </div>
-<div class="nl"></div><p class="cap">이번 판단에 쓰이는 정보 전부</p>
+<div class="nl"></div><p class="cap">많이 넣기보다 필요한 정보만</p>
 </section>
 <section id="s09" class="step cp">
 <div class="sh"><h2>메모리</h2><p class="meta">맥락 구성 · 09</p></div>
@@ -490,7 +490,7 @@ section.div { padding: 108px 120px; display: flex; flex-direction: column; justi
 <div class="sh"><h2>Planning</h2><p class="meta">판단 · 12</p></div>
 <div class="strip"><span class="st">요청</span><i class="sa"></i><div class="lp"><span class="st">맥락 구성</span><i class="sa"></i><span class="st on">판단</span><i class="sa"></i><span class="st">실행</span></div><i class="sa"></i><span class="st">결과 확인</span></div>
 <div class="bd">
-<div class="tri"><div class="tc"><p class="lab">필요했던 이유</p><p>단계가 많으면 빠뜨리거나 순서를 어김</p></div><div class="ar"></div><div class="tc"><p class="lab">하는 일</p><p>할 일을 나누고 진행하면서 갱신</p></div><div class="ar"></div><div class="tc"><p class="lab">구현과 사용</p><p>“계획만 먼저 보여 줘”라고 요청.<br>계획 승인 기능이 있는 제품도 있음</p></div></div><div class="exb"><p class="exl">예시</p><div class="exv"><div class="pl"><p class="d"><i>✓</i>문의 수집</p><p class="d"><i>✓</i>유형 분류</p><p class="n0"><i></i>건수 집계<small>진행 중</small></p><p><i></i>보고서 작성</p><p><i></i>폴더에 저장</p></div></div></div>
+<div class="tri"><div class="tc"><p class="lab">필요했던 이유</p><p>단계가 많으면<br>요구한 것을 빠뜨리기 쉬움</p></div><div class="ar"></div><div class="tc"><p class="lab">하는 일</p><p>할 일을 나누고 진행하면서 갱신</p></div><div class="ar"></div><div class="tc"><p class="lab">구현과 사용</p><p>“계획만 먼저 보여 줘”라고 요청.<br>계획 승인 기능이 있는 제품도 있음</p></div></div><div class="exb"><p class="exl">예시</p><div class="exv"><div class="pl"><p class="d"><i>✓</i>문의 수집</p><p class="d"><i>✓</i>유형 분류</p><p class="n0"><i></i>건수 집계<small>진행 중</small></p><p><i></i>보고서 작성</p><p><i></i>폴더에 저장</p></div></div></div>
 </div>
 <div class="nl"></div><p class="cap">실행 전에 맞춰 보는 작업 순서</p>
 </section>
@@ -498,7 +498,7 @@ section.div { padding: 108px 120px; display: flex; flex-direction: column; justi
 <div class="sh"><h2>도구와 서비스 연결</h2><p class="meta">실행 · 13</p></div>
 <div class="strip"><span class="st">요청</span><i class="sa"></i><div class="lp"><span class="st">맥락 구성</span><i class="sa"></i><span class="st">판단</span><i class="sa"></i><span class="st on">실행</span></div><i class="sa"></i><span class="st">결과 확인</span></div>
 <div class="bd">
-<div class="tri"><div class="tc"><p class="lab">필요했던 이유</p><p>LLM은 글만 만들 뿐,<br>파일을 열거나 회사 자료를 볼 수 없음</p></div><div class="ar"></div><div class="tc"><p class="lab">하는 일</p><p>Tool: 검색 · 계산 · 파일 작업</p><p>MCP: 외부 서비스에 연결하는 표준</p></div><div class="ar"></div><div class="tc"><p class="lab">구현과 사용</p><p>제품 설정에서 서비스를 연결하고 계정 접근을 허용</p></div></div><div class="exb"><p class="exl">예시</p><div class="exv"><div class="llm">에이전트</div><div class="ar"></div><div class="tl2"><div><b>Tool</b><span>건수 계산</span><span>보고서 파일 작성</span></div>
+<div class="tri"><div class="tc"><p class="lab">필요했던 이유</p><p>LLM은 글만 만들 뿐,<br>파일을 열거나 회사 자료를 볼 수 없음</p></div><div class="ar"></div><div class="tc"><p class="lab">하는 일</p><p>Tool: 검색 · 계산 · 파일 작업</p><p>MCP: 외부 서비스에 연결하는 표준</p></div><div class="ar"></div><div class="tc"><p class="lab">구현과 사용</p><p>제품 설정에서 필요한 서비스만 연결하고 계정 접근을 허용</p></div></div><div class="exb"><p class="exl">예시</p><div class="exv"><div class="llm">에이전트</div><div class="ar"></div><div class="tl2"><div><b>Tool</b><span>건수 계산</span><span>보고서 파일 작성</span></div>
 <div><b>MCP</b><span class="k">문의 관리 시스템</span><span class="k">팀 공유 폴더</span></div></div></div></div>
 </div>
 <div class="nl"></div><p class="cap">판단을 실제 작업으로 옮기는 수단</p>
@@ -508,9 +508,9 @@ section.div { padding: 108px 120px; display: flex; flex-direction: column; justi
 <div class="strip"><span class="st">요청</span><i class="sa"></i><div class="lp"><span class="st">맥락 구성</span><i class="sa"></i><span class="st">판단</span><i class="sa"></i><span class="st on">실행</span></div><i class="sa"></i><span class="st">결과 확인</span></div>
 <div class="bd">
 <div class="tri"><div class="tc"><p class="lab">필요했던 이유</p><p>잘못된 판단이 발송 · 삭제로 이어짐</p></div><div class="ar"></div><div class="tc"><p class="lab">하는 일</p><p>동작마다 허용 · 확인 · 금지를 구분</p></div><div class="ar"></div><div class="tc"><p class="lab">구현과 사용</p><p>승인 창에서 대상과 내용을 보고 결정.<br>묻지 않는 설정이 있는지도 확인</p></div></div><div class="exb"><p class="exl">예시</p><div class="exv"><div class="pm"><p><b>허용</b>문의 조회, 건수 계산</p><p class="q0"><b>확인</b>공유 폴더에 저장</p><p><b>금지</b>문의 삭제</p></div><div class="ar"></div>
-<div class="dlg"><p>팀 공유 폴더에 저장할까요?</p><p class="f">11월 고객 문의 보고서</p><div><span class="y">허용</span><span>거부</span></div></div></div></div>
+<div class="dlg"><p>팀 공유 폴더에 저장할까요?</p><p class="f">2026-11 고객 문의 보고서</p><div><span class="y">허용</span><span>거부</span></div></div></div></div>
 </div>
-<div class="nl"></div><p class="cap">되돌리기 어려운 동작 앞에 두는 확인 단계</p>
+<div class="nl"></div><p class="cap">중요한 동작 앞에 두는 확인 단계</p>
 </section>
 <section id="s15" class="step cp">
 <div class="sh"><h2>결과 확인</h2><p class="meta">결과 확인 · 15</p></div>
