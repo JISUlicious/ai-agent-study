@@ -46,7 +46,7 @@
 | [docs/eval-observation-lecture-plan.md](docs/eval-observation-lecture-plan.md) | 강의 "만든 다음: AI Agent 평가와 관찰" 기획안: 개요, 인터뷰 결정, 핵심 메시지, 수치 원칙, 30쪽 구성(장별 예시 · 근거), 대안, 남은 결정 |
 | [docs/eval-observation-deck.md](docs/eval-observation-deck.md) | 발표 "AI Agent 관찰과 평가" HTML 덱(33쪽): 만드는 방식, 검증, 남은 것 |
 | [docs/agent-components-intro-plan.md](docs/agent-components-intro-plan.md) | 비개발자용 발표 "AI Agent 구성요소와 동작 흐름" 기획안: 동작 흐름, 흐름 후보 비교, 관통 예시, 20쪽 구성(더 알아보기 2쪽 포함), 구성요소 쪽의 틀, 정한 것 |
-| [docs/agent-intro-deck.md](docs/agent-intro-deck.md) | 비개발자용 발표 "AI Agent 구성요소와 동작 흐름" HTML 덱(20쪽): 만드는 방식, 화면의 약속, 기획안에서 달라진 것, 사실 확인, 남은 것 |
+| [docs/agent-intro-deck.md](docs/agent-intro-deck.md) | 비개발자용 발표 "AI Agent 구성요소와 동작 흐름" HTML · PDF 덱(20쪽): 만드는 방식, 화면의 약속, 기획안에서 달라진 것, 사실 확인, 남은 것 |
 | [docs/agent-intro-deck-review.md](docs/agent-intro-deck-review.md) | 비개발자용 "AI Agent 구성요소와 동작 흐름" 덱 초안의 검토 결과: 고칠 것 6개와 고칠 안, 다시 보니 문제가 아닌 지적, 사실 확인 |
 | [docs/slide-writing-style-analysis.md](docs/slide-writing-style-analysis.md) | 사용자가 고친 발표 문구의 수정 전후, 문체 패턴(제목 · 하단 문구 · 낱말 · 근거 · 흐름), 발표 자료 작성 가이드화 검토 |
 | [docs/slide-writing-guide.md](docs/slide-writing-guide.md) | 발표 자료 작성 가이드(초안): 제목 · 하단 문구 · 카드 · 낱말 · 근거 · 흐름 · 강조 규칙과 예, 예외, 점검표 |

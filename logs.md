@@ -1,5 +1,6 @@
 # 작업 기록
 
+- 2026-12-30: 사용자 요청으로 비개발자용 "AI Agent 구성요소와 동작 흐름" 덱의 배포용 PDF(20쪽)를 만들어 HTML과 함께 GitHub에 올림 (→ README.md, docs/agent-intro-deck.md)
 - 2026-12-30: 비개발자용 구성요소 덱 초안을 커밋하고, 직접 다시 읽기 · 독립 검토 · ai-wiki 확인으로 검토함. 처음 꼽은 18개를 사용자 의견으로 다시 검증해 6개로 줄이고 덱에 반영함 (→ docs/agent-intro-deck-review.md)
 - 2026-12-27: 사용자 결정으로 비개발자용 덱에서 "제품에서 찾는 위치" 쪽을 빼 20쪽으로 줄임. 메뉴 위치와 이름의 근거를 찾지 못함 (→ docs/agent-intro-deck.md, docs/agent-components-intro-plan.md)
 - 2026-12-27: 비개발자용 "AI Agent 구성요소와 동작 흐름" 덱 초안(21쪽)을 만들고 아티팩트로 올림. 사용자 결정으로 특정 제품 대신 범용으로 쓰고, 더 알아보기에서 Agent loop를 빼 4쪽 그림에 이름을 넣음. 제품 공통 문구는 ai-wiki에 확인해 고침 (→ docs/agent-intro-deck.md, docs/agent-components-intro-plan.md)

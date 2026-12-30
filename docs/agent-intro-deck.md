@@ -4,14 +4,16 @@
 
 ## 상태
 
-- 2026-12-27: 첫 초안. [agent-intro-slides.html](../agent-intro-slides.html). PDF는 아직 만들지 않았습니다.
-- 아티팩트(비공개): https://claude.ai/artifact/MEcrTp1T1L9N4m7Dy2Xvkn . 덱을 고치면 `build.py` 실행 후 같은 아티팩트에 다시 올립니다.
+- 2026-12-27: 첫 초안. [agent-intro-slides.html](../agent-intro-slides.html).
+- 2026-12-30: 배포용 PDF. [agent-intro-slides.pdf](../agent-intro-slides.pdf) (20쪽, 더 알아보기 2쪽 포함).
+- 아티팩트(비공개): https://claude.ai/artifact/MEcrTp1T1L9N4m7Dy2Xvkn . 덱을 고치면 `build.py` 실행 후 같은 아티팩트에 다시 올리고, PDF도 다시 내보냅니다.
 
 ## 만드는 방식
 
 - 원본은 스크립트: `python3 tools/agent_intro_slides/build.py`가 저장소 루트에 `agent-intro-slides.html`을 씁니다. 이 덱에만 쓰는 모양은 `tools/agent_intro_slides/extra.css`에 있습니다.
 - 디자인과 조작 기능은 `tools/skill_mcp_slides/`의 `common.css`, `controls.html`, `theme.css`를 읽어 씁니다. 앞선 세 덱과 모양을 맞추기 위해서입니다. 리허설 타이머만 쪽마다 160초로 바꿉니다(발표 45분을 표지 뒤 본문 17쪽으로 나눔).
 - 글자는 카드 본문 29px, 예시 27px로 앞선 덱(23~24px)보다 키웠습니다. 용어가 낯선 청중이라 한 쪽의 글을 줄이고 크게 보여 주는 쪽을 골랐습니다.
+- PDF는 로컬 서버로 띄운 HTML(`?print=1`)을 헤드리스 Chrome `--print-to-pdf`로 인쇄합니다. 앞선 덱들과 같은 방식입니다. Chrome이 예전 화면을 재사용한 적이 있어, 주소 뒤에 매번 다른 값(`&t=시각`)을 붙입니다.
 
 ## 화면의 약속
 
@@ -53,10 +55,10 @@
 
 - 표지의 발표자와 날짜(Jisu Hong · Dec. 2026)는 앞선 덱을 따른 가정입니다.
 - 검토에서 나온 말로 보충할 내용은 [agent-intro-deck-review.md](agent-intro-deck-review.md)에 있습니다.
-- PDF는 내용이 정해진 뒤 만듭니다.
 
 ## 변경 이력
 
+- 2026-12-30: 배포용 PDF를 만들어 저장소에 올림. 20쪽을 그림으로 확인하고, 검토에서 고친 문구 6개가 들어간 것을 확인
 - 2026-12-30: 검토 결과 6개 반영. 2쪽 채팅 설명, 7쪽 규칙 예시, 8 · 14쪽 하단 문구, 12쪽 필요했던 이유, 13쪽 구현과 사용, 14쪽 파일 이름
 - 2026-12-27: 사용자 결정으로 17쪽 "제품에서 찾는 위치"를 빼 20쪽. 아래 이력의 쪽 번호는 빼기 전 기준
 - 2026-12-27: ai-wiki 상세 답변에 맞춰 7 · 9 · 12 · 17 · 20 · 21쪽 문구 수정
